@@ -1,15 +1,8 @@
 @use 'styles/mixins/breakpoints';
+@use 'styles/mixins/layout';
 
 .TagsView {
-    padding: 32px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
+    @include layout.pageContainer;
 }
 
 .TagsView__grid {

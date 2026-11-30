@@ -4,16 +4,8 @@
 
 .TaskView {
     @include layout.flexColumn;
+    @include layout.pageContainer;
     min-height: 100%;
-    padding: 32px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
 }
 
 .TaskView__selectAllWrapper {

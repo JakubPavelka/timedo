@@ -1,15 +1,8 @@
 @use 'styles/mixins/breakpoints';
+@use 'styles/mixins/layout';
 
 .ProjectsView {
-    padding: 32px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
+    @include layout.pageContainer;
 }
 
 .ProjectsView__grid {

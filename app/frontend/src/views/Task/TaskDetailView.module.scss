@@ -3,18 +3,10 @@
 @use 'styles/mixins/breakpoints';
 
 .TaskDetailView {
-    padding: 32px;
+    @include layout.pageContainer;
     display: flex;
     flex-direction: column;
     gap: 16px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
 }
 
 .TaskDetailView__header {
