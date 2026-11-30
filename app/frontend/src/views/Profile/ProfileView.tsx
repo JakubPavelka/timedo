@@ -24,12 +24,14 @@ export const ProfileView = () => {
 
     return (
         <div className={styles.ProfileView}>
-            <ProfileHeader />
-            <div className={styles.ProfileView__flexWrapper}>
-                <ProfilePersonalInfo onSubmit={handleChangeProfileData} />
-                <ProfileAppPreferences />
-                {/*<ProfileConnectedAccounts />*/}
-                <ProfileSecurity />
+            <div className={styles.ProfileView__inner}>
+                <ProfileHeader />
+                <div className={styles.ProfileView__flexWrapper}>
+                    <ProfilePersonalInfo onSubmit={handleChangeProfileData} />
+                    <ProfileAppPreferences />
+                    {/*<ProfileConnectedAccounts />*/}
+                    <ProfileSecurity />
+                </div>
             </div>
         </div>
     );
