@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/store/authStore';
 import { Avatar } from '@/components/ui/Avatar/Avatar';
+import { formatMonthYear } from '@/utils/formatMonthYear';
 import styles from './ProfileHeader.module.scss';
 
 export const ProfileHeader = () => {
@@ -8,10 +9,7 @@ export const ProfileHeader = () => {
     const { user } = useAuthStore();
 
     const memberSince = user?.createdAt
-        ? new Intl.DateTimeFormat(i18n.language, {
-              month: 'long',
-              year: 'numeric',
-          }).format(new Date(user.createdAt))
+        ? formatMonthYear(new Date(user.createdAt), i18n.language)
         : null;
 
     return (
