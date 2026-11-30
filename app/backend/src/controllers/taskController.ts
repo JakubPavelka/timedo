@@ -265,7 +265,7 @@ const getTask = async (req: Request, res: Response) => {
         ]);
 
         if (!task || task.userId !== req.user!.id) {
-            return res.status(404).json({ message: 'Task not found' });
+            return res.status(404).json({ message: 'Task not found', code: 'TASK_NOT_FOUND' });
         }
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
