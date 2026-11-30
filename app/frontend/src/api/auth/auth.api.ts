@@ -57,7 +57,7 @@ export const authApi = {
         lastName: string | null;
         createdAt: string;
     }> => {
-        const response = await apiClient.get('/api/auth/me');
+        const response = await apiClient.get('/api/auth/me', { skipAuthRedirect: true });
         return response.data.data.user;
     },
 
