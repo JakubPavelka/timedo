@@ -1,0 +1,34 @@
+@use 'styles/mixins/layout';
+@use 'styles/typography';
+
+.EmptyState {
+    @include layout.flexColumn;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    text-align: center;
+}
+
+.EmptyState__icon {
+    @include layout.centerXY;
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    border-radius: 16px;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+}
+
+.EmptyState__title {
+    @include typography.text-xl;
+    margin-bottom: 8px;
+}
+
+.EmptyState__description {
+    @include typography.text-md(var(--text-2));
+    max-width: 360px;
+}
+
+.EmptyState__action {
+    margin-top: 24px;
+}

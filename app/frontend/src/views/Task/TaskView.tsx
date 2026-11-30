@@ -19,6 +19,7 @@ import { Pagination } from '@/components/ui/Pagination/Pagination';
 import { useCreateTimeEntry } from '@/hooks/api/useTimeEntry';
 import { EntryType } from '@timedo/shared/src/schemas/timeEntrySchema';
 import { useTimerMode } from '@/hooks/useTimerMode';
+import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
 import styles from './TaskView.module.scss';
 
 export const TaskView = () => {
@@ -170,19 +171,19 @@ export const TaskView = () => {
                 </>
             ) : (
                 <div className={styles.TaskView__emptyWrapper}>
-                    <div className={styles.TaskView__emptyIcon}>
-                        <FilePlus2 width={24} height={24} />
-                    </div>
-                    <p className={styles.TaskView__noTaskTitle}>{t('Task.noTasks')}</p>
-                    <p className={styles.TaskView__noTaskDescription}>
-                        {t('Task.noTasksDescription')}
-                    </p>
-                    <Button onClick={openModal}>
-                        <span className={styles.TaskView__buttonWrapper}>
-                            <Plus width={16} height={16} />
-                            <span>{t('Task.newTask')}</span>
-                        </span>
-                    </Button>
+                    <EmptyState
+                        icon={<FilePlus2 width={24} height={24} />}
+                        title={t('Task.noTasks')}
+                        description={t('Task.noTasksDescription')}
+                        action={
+                            <Button onClick={openModal}>
+                                <span className={styles.TaskView__buttonWrapper}>
+                                    <Plus width={16} height={16} />
+                                    <span>{t('Task.newTask')}</span>
+                                </span>
+                            </Button>
+                        }
+                    />
                 </div>
             )}
             <div className={styles.TaskView__paginationWrapper}>
