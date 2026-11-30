@@ -347,6 +347,11 @@
             "title": "Task not found",
             "description": "This task doesn't exist or has been deleted. Please check the URL.",
             "button": "Back to tasks"
+        },
+        "LoadError": {
+            "title": "Couldn't load the task",
+            "description": "Something went wrong on our side. Please try again.",
+            "button": "Try again"
         }
     },
     "Pagination": {

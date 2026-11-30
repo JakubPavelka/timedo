@@ -347,6 +347,11 @@
             "title": "Úkol nebyl nalezen",
             "description": "Úkol neexistuje nebo byl smazán. Zkontrolujte prosím adresu.",
             "button": "Zpět na úkoly"
+        },
+        "LoadError": {
+            "title": "Úkol se nepodařilo načíst",
+            "description": "Něco se pokazilo na naší straně. Zkuste to prosím znovu.",
+            "button": "Zkusit znovu"
         }
     },
     "Pagination": {
