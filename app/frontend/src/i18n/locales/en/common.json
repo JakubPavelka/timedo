@@ -342,7 +342,12 @@
         "markAsDoneSuccess": "Task marked as done",
         "markAsDoneError": "Failed to mark task as done, please try again",
         "reopenTaskSuccess": "Task reopened",
-        "reopenTaskError": "Failed to reopen task, please try again"
+        "reopenTaskError": "Failed to reopen task, please try again",
+        "NotFound": {
+            "title": "Task not found",
+            "description": "This task doesn't exist or has been deleted. Please check the URL.",
+            "button": "Back to tasks"
+        }
     },
     "Pagination": {
         "page": "Page"

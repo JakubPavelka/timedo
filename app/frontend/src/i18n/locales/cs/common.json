@@ -342,7 +342,12 @@
         "markAsDoneSuccess": "Úkol byl označen jako hotový",
         "markAsDoneError": "Nepodařilo se označit úkol jako hotový, zkuste to prosím znovu",
         "reopenTaskSuccess": "Úkol byl znovu otevřen",
-        "reopenTaskError": "Nepodařilo se znovu otevřít úkol, zkuste to prosím znovu"
+        "reopenTaskError": "Nepodařilo se znovu otevřít úkol, zkuste to prosím znovu",
+        "NotFound": {
+            "title": "Úkol nebyl nalezen",
+            "description": "Úkol neexistuje nebo byl smazán. Zkontrolujte prosím adresu.",
+            "button": "Zpět na úkoly"
+        }
     },
     "Pagination": {
         "page": "Stránka"
