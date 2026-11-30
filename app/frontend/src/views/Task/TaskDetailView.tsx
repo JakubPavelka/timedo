@@ -1,5 +1,13 @@
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Check, Settings, Trash2, X } from 'lucide-react';
+import {
+    ArrowLeft,
+    Check,
+    CloudAlert,
+    FileXCorner,
+    Settings,
+    Trash2,
+    X,
+} from 'lucide-react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Route } from '@/routes/dashboard/tasks/$taskId';
 import { useDeleteTask, useGetTask, useUpdateTask } from '@/hooks/api/useTask';
@@ -7,6 +15,7 @@ import { useDelayedPending } from '@/hooks/useDelayedPending';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button/Button';
+import { ApiError } from '@/api/ApiError';
 import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { TaskDetailTitle } from '@/components/features/Task/Detail/TaskDetailTitle/TaskDetailTitle';
 import { TaskDetailDescription } from '@/components/features/Task/Detail/TaskDetailDescription/TaskDetailDescription';
@@ -28,13 +37,15 @@ import { useTimerMode } from '@/hooks/useTimerMode';
 import { EntryType } from '@timedo/shared/src/schemas/timeEntrySchema';
 import { useCreateTimeEntry } from '@/hooks/api/useTimeEntry';
 import { formatDurationShort } from '@/utils/formatDurationShort';
+import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
 import styles from './TaskDetailView.module.scss';
 
 export const TaskDetailView = () => {
     const { t } = useTranslation();
     const { taskId } = Route.useParams();
     const setTimerMode = useTimerMode((s) => s.setTimerMode);
-    const { data: task, isPending } = useGetTask(taskId);
+    const { data: task, isPending, error, refetch, isFetching } = useGetTask(taskId);
+    const isNotFound = error instanceof ApiError && error.code === 'TASK_NOT_FOUND';
     const showSkeleton = useDelayedPending(isPending, 150);
     const { mutate: deleteTask, isPending: isDeleting } = useDeleteTask(taskId);
     const { mutate: updateTask } = useUpdateTask(taskId);
@@ -133,6 +144,41 @@ export const TaskDetailView = () => {
             )
         );
     };
+
+    const handleBackToTasks = () =>
+        navigate({ to: '/dashboard/tasks', search: (prev) => prev });
+
+    const handleRetry = () => refetch();
+
+    if (isNotFound) {
+        return (
+            <EmptyState
+                icon={<FileXCorner width={24} height={24} />}
+                title={t('TaskDetail.NotFound.title')}
+                description={t('TaskDetail.NotFound.description')}
+                action={
+                    <Button onClick={handleBackToTasks}>
+                        {t('TaskDetail.NotFound.button')}
+                    </Button>
+                }
+            />
+        );
+    }
+
+    if (error) {
+        return (
+            <EmptyState
+                icon={<CloudAlert width={24} height={24} />}
+                title={t('TaskDetail.LoadError.title')}
+                description={t('TaskDetail.LoadError.description')}
+                action={
+                    <Button onClick={handleRetry} isLoading={isFetching}>
+                        {t('TaskDetail.LoadError.button')}
+                    </Button>
+                }
+            />
+        );
+    }
 
     return (
         <div className={styles.TaskDetailView}>
