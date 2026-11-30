@@ -4,6 +4,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuthStore } from '@/store/authStore';
 import { checkAuth } from '@/utils/checkAuth';
+import { hideSplash } from '@/utils/hideSplash';
 import { Button } from '@/components/ui/Button/Button';
 import { SearchX } from 'lucide-react';
 import LogoBlue from '@/assets/images/logo-dark-square.svg?react';
@@ -17,6 +18,10 @@ export const NotFoundView = () => {
     const user = useAuthStore((s) => s.user);
     const isAuthenticated = !!user;
     const [isAuthResolved, setIsAuthResolved] = useState(isAuthenticated);
+
+    useEffect(() => {
+        hideSplash();
+    }, []);
 
     useEffect(() => {
         if (isAuthResolved) {
