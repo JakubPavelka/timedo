@@ -5,12 +5,7 @@ import clsx from 'clsx';
 import { Spinner } from '../Spinner/Spinner';
 
 type ButtonVariant =
-    | 'primary'
-    | 'secondary'
-    | 'outline'
-    | 'danger'
-    | 'outline-danger'
-    | 'outline-success';
+    'primary' | 'secondary' | 'outline' | 'danger' | 'outline-danger' | 'outline-success';
 
 type ButtonProps = {
     havePlayIcon?: boolean;
@@ -42,16 +37,16 @@ export const Button = (props: ButtonProps) => {
             )}
             type={type ?? 'button'}
             disabled={isLoading || disabled}
+            aria-busy={isLoading}
             {...rest}
         >
             {havePlayIcon && (
                 <Play className={styles.Button_playIcon} width={10} height={10} />
             )}
-            {isLoading ? (
-                <Spinner size={'md'} className={styles.Button__spinner} />
-            ) : (
-                <span className={styles.Button__text}>{children}</span>
-            )}
+            <span className={clsx(styles.Button__text, isLoading && styles['--hidden'])}>
+                {children}
+            </span>
+            {isLoading && <Spinner size={'md'} className={styles.Button__spinner} />}
         </button>
     );
 };
