@@ -81,9 +81,7 @@ export const authApi = {
         }
     },
 
-    changePassword: async (
-        data: Omit<ChangePasswordData, 'newPasswordAgain'>
-    ): Promise<void> => {
+    changePassword: async (data: ChangePasswordData): Promise<void> => {
         try {
             await apiClient.put('/api/auth/me/password', data);
         } catch (err) {
