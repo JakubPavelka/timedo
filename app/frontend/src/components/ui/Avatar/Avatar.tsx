@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import styles from './Avatar.module.scss';
 
-export type AvatarSize = 'sm' | 'lg';
+export type AvatarSize = 'sm' | 'md' | 'lg';
 
 type AvatarProps = {
     firstName: string;
