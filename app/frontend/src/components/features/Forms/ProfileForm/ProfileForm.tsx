@@ -8,15 +8,15 @@ import {
     type ProfileData,
 } from '@timedo/shared/src/schemas/profileSchema';
 import { useAuthStore } from '@/store/authStore';
-import { Button } from '@/components/ui/Button/Button';
-import { Check } from 'lucide-react';
 import clsx from 'clsx';
-import { motion } from 'motion/react';
 import styles from './ProfileForm.module.scss';
+
+export const PROFILE_FORM_ID = 'profile-form';
 
 type ProfileFormProps = {
     isEditing: boolean;
     onSubmit: (data: ProfileData) => void;
+    onCancel: () => void;
 };
 
 type ProfileFormRowProps = {
@@ -57,11 +57,23 @@ export const ProfileForm = (props: ProfileFormProps) => {
         }
     }, [props.isEditing, reset]);
 
-    const onSubmitHandler = handleSubmit((data) => props.onSubmit(data));
+    const onSubmitHandler = handleSubmit((data) => {
+        if (!isDirty) {
+            props.onCancel();
+            return;
+        }
+        props.onSubmit(data);
+    });
 
-    const renderValue = (value?: string | null) =>
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLFormElement>) => {
+        if (e.key === 'Escape') {
+            props.onCancel();
+        }
+    };
+
+    const renderValue = (value?: string | null, className?: string) =>
         value ? (
-            <p className={styles.ProfileForm__value}>{value}</p>
+            <p className={clsx(styles.ProfileForm__value, className)}>{value}</p>
         ) : (
             <p className={clsx(styles.ProfileForm__value, styles['--empty'])}>
                 {t('Profile.PersonalInfo.notFilled')}
@@ -69,7 +81,12 @@ export const ProfileForm = (props: ProfileFormProps) => {
         );
 
     return (
-        <form className={styles.ProfileForm} onSubmit={onSubmitHandler}>
+        <form
+            id={PROFILE_FORM_ID}
+            className={styles.ProfileForm}
+            onSubmit={onSubmitHandler}
+            onKeyDown={handleKeyDown}
+        >
             <ProfileFormRow
                 label={t('Profile.PersonalInfo.firstName')}
                 htmlFor={props.isEditing ? 'firstName' : undefined}
@@ -113,6 +130,7 @@ export const ProfileForm = (props: ProfileFormProps) => {
                                 id={'lastName'}
                                 onChange={onChange}
                                 value={value ?? ''}
+                                placeholder={t('Profile.PersonalInfo.notFilled')}
                                 autoComplete={'family-name'}
                             />
                         )}
@@ -128,24 +146,11 @@ export const ProfileForm = (props: ProfileFormProps) => {
             </ProfileFormRow>
 
             <ProfileFormRow label={t('Profile.PersonalInfo.email')}>
-                {renderValue(user?.email)}
+                {renderValue(
+                    user?.email,
+                    props.isEditing ? styles['--disabled'] : undefined
+                )}
             </ProfileFormRow>
-
-            {props.isEditing && (
-                <motion.div
-                    className={styles.ProfileForm__actions}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.3 }}
-                >
-                    <Button type={'submit'} disabled={!isDirty}>
-                        <span className={styles.ProfileForm__submitButtonText}>
-                            <Check width={16} height={16} />
-                            <span>{t('General.saveChanges')}</span>
-                        </span>
-                    </Button>
-                </motion.div>
-            )}
         </form>
     );
 };
