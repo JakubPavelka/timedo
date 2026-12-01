@@ -34,6 +34,7 @@
         "timeUnderControl": "Tvůj čas pod kontrolou",
         "cancel": "Zrušit",
         "edit": "Upravit",
+        "save": "Uložit",
         "saveChanges": "Uložit změny",
         "connect": "Propojit",
         "connected": "Připojeno",
@@ -153,8 +154,8 @@
             "notFilled": "Nevyplněno"
         },
         "AppPreferences": {
-            "title": "Předvolby aplikace",
-            "description": "Ukládá se hned, bez potvrzení.",
+            "title": "Předvolby",
+            "description": "Ukládá se hned",
             "Theme": {
                 "title": "Vzhled",
                 "description": "Platí jen v tomto prohlížeči",

@@ -34,6 +34,7 @@
         "timeUnderControl": "Your time under control",
         "cancel": "Cancel",
         "edit": "Edit",
+        "save": "Save",
         "saveChanges": "Save changes",
         "connect": "Connect",
         "connected": "Connected",
@@ -153,8 +154,8 @@
             "notFilled": "Not filled in"
         },
         "AppPreferences": {
-            "title": "App preferences",
-            "description": "Saved instantly, no confirmation needed.",
+            "title": "Preferences",
+            "description": "Saved instantly",
             "Theme": {
                 "title": "Theme",
                 "description": "Applies only in this browser",
