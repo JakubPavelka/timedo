@@ -6,13 +6,15 @@ type OptionItemProps = {
     description?: string;
     rightActions?: React.ReactNode;
     stackOnMobile?: boolean;
+    className?: string;
 };
 
 export const OptionItem = (props: OptionItemProps) => (
     <div
         className={clsx(
             styles.OptionItem,
-            props.stackOnMobile && styles['--stackMobile']
+            props.stackOnMobile && styles['--stackMobile'],
+            props.className
         )}
     >
         <div className={styles.OptionItem__textWrapper}>
