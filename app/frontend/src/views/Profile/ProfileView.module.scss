@@ -18,6 +18,8 @@
 .ProfileView__inner {
     @include layout.flexColumn;
     max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
     gap: 32px;
 
     @include breakpoints.mobile {
