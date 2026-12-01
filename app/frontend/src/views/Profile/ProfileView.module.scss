@@ -1,19 +1,26 @@
 @use 'styles/mixins/layout';
+@use 'styles/mixins/breakpoints';
 
 .ProfileView {
     @include layout.flexColumn;
     @include layout.pageContainer;
-    gap: 24px;
 }
 
 .ProfileView__flexWrapper {
     @include layout.flexColumn;
-    align-items: flex-start;
-    gap: 24px;
+    gap: 32px;
+
+    @include breakpoints.mobile {
+        gap: 24px;
+    }
 }
 
 .ProfileView__inner {
     @include layout.flexColumn;
     max-width: 720px;
     gap: 32px;
+
+    @include breakpoints.mobile {
+        gap: 24px;
+    }
 }
