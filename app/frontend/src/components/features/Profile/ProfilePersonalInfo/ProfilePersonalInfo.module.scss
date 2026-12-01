@@ -4,35 +4,32 @@
 .ProfilePersonalInfo {
     @include layout.flexColumn;
     width: 100%;
-    gap: 12px;
 }
 
-.ProfilePersonalInfo__topWrapper {
-    @include layout.spaceBetweenY;
-}
-
-.ProfilePersonalInfo__icon {
-    color: var(--accent-text);
-}
-
-.ProfilePersonalInfo__button {
+.ProfilePersonalInfo__actions {
     @include layout.centerY;
+    gap: 16px;
+}
+
+.ProfilePersonalInfo__actionButton,
+.ProfilePersonalInfo__cancelButton {
+    @include typography.text-sm(var(--accent-text));
+    font-weight: 600;
     background-color: transparent;
-    color: var(--text-2);
     cursor: pointer;
-    gap: 6px;
-    transition: color 0.2s;
+    transition: opacity 0.2s;
 
     &:hover {
-        color: var(--text);
+        opacity: 0.75;
+    }
 
-        .ProfilePersonalInfo__editText {
-            color: var(--text);
-        }
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
     }
 }
 
-.ProfilePersonalInfo__editText {
-    @include typography.text-sm(var(--text-2));
-    transition: color 0.2s;
+.ProfilePersonalInfo__cancelButton {
+    color: var(--text-2);
+    font-weight: 400;
 }
