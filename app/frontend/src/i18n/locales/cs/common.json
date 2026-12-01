@@ -187,14 +187,19 @@
             "newPassword": "Nové heslo",
             "newPasswordAgain": "Nové heslo znovu",
             "changePasswordModalTitle": "Změnit heslo",
-            "changePasswordModalDescription": "Zadejte současné heslo a zvolte nové.",
             "changePasswordSuccess": "Heslo bylo úspěšně změněno",
             "changePasswordError": "Nepodařilo se změnit heslo, zkuste to prosím znovu",
             "deleteAccountTitle": "Smazat účet",
             "deleteAccountDescription": "Trvale odstraní data i historii času",
             "deleteAccountModalDescription": "Váš účet bude trvale odstraněn a ztratíte veškerá data. Tato akce je nevratná.",
             "deleteAccountConfirmWord": "SMAZAT",
-            "deleteAccountConfirmLabel": "Pro potvrzení napište {{word}}"
+            "deleteAccountConfirmLabel": "Pro potvrzení napište {{word}}",
+            "PasswordRules": {
+                "min": "Alespoň 8 znaků",
+                "uppercase": "Velké písmeno",
+                "special": "Speciální znak",
+                "match": "Hesla se shodují"
+            }
         },
         "memberSince": "účet od {{date}}"
     },

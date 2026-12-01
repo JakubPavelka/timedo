@@ -187,14 +187,19 @@
             "newPassword": "New password",
             "newPasswordAgain": "Confirm new password",
             "changePasswordModalTitle": "Change password",
-            "changePasswordModalDescription": "Enter your current password and choose a new one.",
             "changePasswordSuccess": "Password changed successfully",
             "changePasswordError": "Failed to change password, please try again",
             "deleteAccountTitle": "Delete account",
             "deleteAccountDescription": "Permanently deletes all data and time history",
             "deleteAccountModalDescription": "Your account will be permanently deleted and you will lose all data. This action is irreversible.",
             "deleteAccountConfirmWord": "DELETE",
-            "deleteAccountConfirmLabel": "Type {{word}} to confirm"
+            "deleteAccountConfirmLabel": "Type {{word}} to confirm",
+            "PasswordRules": {
+                "min": "At least 8 characters",
+                "uppercase": "Uppercase letter",
+                "special": "Special character",
+                "match": "Passwords match"
+            }
         },
         "memberSince": "member since {{date}}"
     },
