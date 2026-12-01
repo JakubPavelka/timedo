@@ -194,6 +194,7 @@
             "deleteAccountModalDescription": "Your account will be permanently deleted and you will lose all data. This action is irreversible.",
             "deleteAccountConfirmWord": "DELETE",
             "deleteAccountConfirmLabel": "Type {{word}} to confirm",
+            "deleteAccountError": "Failed to delete account, please try again",
             "PasswordRules": {
                 "min": "At least 8 characters",
                 "uppercase": "Uppercase letter",

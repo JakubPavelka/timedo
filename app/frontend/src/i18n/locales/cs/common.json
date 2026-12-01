@@ -194,6 +194,7 @@
             "deleteAccountModalDescription": "Váš účet bude trvale odstraněn a ztratíte veškerá data. Tato akce je nevratná.",
             "deleteAccountConfirmWord": "SMAZAT",
             "deleteAccountConfirmLabel": "Pro potvrzení napište {{word}}",
+            "deleteAccountError": "Nepodařilo se smazat účet, zkuste to prosím znovu",
             "PasswordRules": {
                 "min": "Alespoň 8 znaků",
                 "uppercase": "Velké písmeno",
