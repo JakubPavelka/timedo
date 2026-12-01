@@ -3,7 +3,6 @@
 .ProfileSecurity {
     @include layout.flexColumn;
     width: 100%;
-    gap: 12px;
 }
 
 .ProfileSecurity__iconAccent {
@@ -15,5 +14,11 @@
 }
 
 .ProfileSecurity__button {
-    padding-block: 6px;
+    padding: 6px 14px;
+    flex-shrink: 0;
+}
+
+.ProfileSecurity__deleteItem {
+    margin-top: 24px;
+    border-bottom: none;
 }

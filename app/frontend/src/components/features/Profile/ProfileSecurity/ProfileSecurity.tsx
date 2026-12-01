@@ -1,4 +1,3 @@
-import { Card } from '@/components/ui/Card/Card';
 import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
 import { useTranslation } from 'react-i18next';
 import { UserRoundX } from 'lucide-react';
@@ -41,34 +40,33 @@ export const ProfileSecurity = () => {
     return (
         <section className={styles.ProfileSecurity}>
             <SectionHeader title={t('Profile.Security.title')} />
-            <Card flush>
-                <OptionItem
-                    title={t('Profile.Security.password')}
-                    description={t('Profile.Security.passwordDescription')}
-                    rightActions={
-                        <Button
-                            className={styles.ProfileSecurity__button}
-                            onClick={handleOpenChangePasswordModal}
-                            variant={'outline'}
-                        >
-                            {t('General.change')}
-                        </Button>
-                    }
-                />
-                <OptionItem
-                    title={t('Profile.Security.deleteAccountTitle')}
-                    description={t('Profile.Security.deleteAccountDescription')}
-                    rightActions={
-                        <Button
-                            className={styles.ProfileSecurity__button}
-                            onClick={handleOpenModal}
-                            variant={'outline-danger'}
-                        >
-                            {t('General.delete')}
-                        </Button>
-                    }
-                />
-            </Card>
+            <OptionItem
+                title={t('Profile.Security.password')}
+                description={t('Profile.Security.passwordDescription')}
+                rightActions={
+                    <Button
+                        className={styles.ProfileSecurity__button}
+                        onClick={handleOpenChangePasswordModal}
+                        variant={'outline'}
+                    >
+                        {t('Profile.Security.changePasswordModalTitle')}
+                    </Button>
+                }
+            />
+            <OptionItem
+                title={t('Profile.Security.deleteAccountTitle')}
+                description={t('Profile.Security.deleteAccountDescription')}
+                className={styles.ProfileSecurity__deleteItem}
+                rightActions={
+                    <Button
+                        className={styles.ProfileSecurity__button}
+                        onClick={handleOpenModal}
+                        variant={'outline-danger'}
+                    >
+                        {t('Profile.Security.deleteAccountTitle')}
+                    </Button>
+                }
+            />
             <ConfirmModal
                 isOpen={showDeleteModal}
                 onClose={handleCloseModal}
