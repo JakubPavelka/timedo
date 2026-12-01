@@ -1,5 +1,4 @@
 import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
-import { Card } from '@/components/ui/Card/Card';
 import { useTranslation } from 'react-i18next';
 import { OptionItem } from '@/components/ui/OptionItem/OptionItem';
 import { SegmentedControl } from '@/components/ui/SegmentedControl/SegmentedControl';
@@ -65,14 +64,20 @@ export const ProfileAppPreferences = () => {
                 title={t('Profile.AppPreferences.title')}
                 description={t('Profile.AppPreferences.description')}
             />
-            <Card flush>
-                <OptionItem
-                    stackOnMobile
-                    title={t('Profile.AppPreferences.Theme.title')}
-                    description={t('Profile.AppPreferences.Theme.description')}
-                    rightActions={<SegmentedControl items={themeSegmentedData} />}
-                />
-                {/*
+            <OptionItem
+                stackOnMobile
+                title={t('Profile.AppPreferences.Theme.title')}
+                description={t('Profile.AppPreferences.Theme.description')}
+                rightActions={
+                    <div className={styles.ProfileAppPreferences__segmented}>
+                        <SegmentedControl
+                            variant={'compact'}
+                            items={themeSegmentedData}
+                        />
+                    </div>
+                }
+            />
+            {/*
                 <OptionItem
                     stackOnMobile
                     title={t('Profile.AppPreferences.Timer.title')}
@@ -92,13 +97,19 @@ export const ProfileAppPreferences = () => {
                     }
                 />
                 */}
-                <OptionItem
-                    stackOnMobile
-                    title={t('Profile.AppPreferences.Language.title')}
-                    description={t('Profile.AppPreferences.Language.description')}
-                    rightActions={<SegmentedControl items={languageSegmentedData} />}
-                />
-            </Card>
+            <OptionItem
+                stackOnMobile
+                title={t('Profile.AppPreferences.Language.title')}
+                description={t('Profile.AppPreferences.Language.description')}
+                rightActions={
+                    <div className={styles.ProfileAppPreferences__segmented}>
+                        <SegmentedControl
+                            variant={'compact'}
+                            items={languageSegmentedData}
+                        />
+                    </div>
+                }
+            />
         </section>
     );
 };

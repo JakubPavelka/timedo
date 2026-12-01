@@ -3,7 +3,6 @@
 .ProfileAppPreferences {
     @include layout.flexColumn;
     width: 100%;
-    gap: 12px;
 }
 
 .ProfileAppPreferences__iconAccent {
@@ -12,4 +11,8 @@
 
 .ProfileAppPreferences__icon {
     color: var(--text-2);
+}
+
+.ProfileAppPreferences__segmented button {
+    min-width: 112px;
 }
