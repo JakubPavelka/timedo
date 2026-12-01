@@ -16,24 +16,20 @@
     @include layout.flexColumn;
     min-width: 0;
     margin-left: 16px;
+    gap: 2px;
 }
 
 .ProfileHeader__name {
-    @include typography.text-lg(var(--text));
+    @include typography.text-xl(var(--text));
     font-weight: 700;
-
-    @include breakpoints.mobile {
-        @include typography.text-md(var(--text));
-    }
 }
 
 .ProfileHeader__meta {
-    @include typography.text-md(var(--text-2));
+    @include typography.text-sm(var(--text-2));
     display: flex;
     min-width: 0;
 
     @include breakpoints.mobile {
-        @include typography.text-sm(var(--text-2));
         flex-direction: column;
     }
 }

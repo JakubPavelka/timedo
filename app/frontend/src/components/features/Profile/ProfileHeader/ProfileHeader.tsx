@@ -19,7 +19,7 @@ export const ProfileHeader = () => {
                     <Avatar
                         firstName={user.firstName}
                         lastName={user.lastName}
-                        size={'lg'}
+                        size={'md'}
                     />
                 )}
                 <div className={styles.ProfileHeader__informationWrapper}>
