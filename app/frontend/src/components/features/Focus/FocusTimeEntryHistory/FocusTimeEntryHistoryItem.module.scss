@@ -107,10 +107,6 @@
     }
 }
 
-.FocusTimeEntryHistoryItem__deleteModalIcon {
-    color: var(--danger);
-}
-
 .FocusTimeEntryHistoryItem__rightSide {
     @include layout.centerY;
     gap: 16px;

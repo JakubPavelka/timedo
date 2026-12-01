@@ -315,12 +315,12 @@ export const TaskDetailView = () => {
                 isOpen={showDeleteModal}
                 onClose={handleCloseDeleteModal}
                 onConfirm={handleDeleteTask}
+                isLoading={isDeleting}
+                confirmIcon={<Trash2 width={16} height={16} />}
                 variant={'danger'}
                 title={t('TaskDetail.deleteTaskModalTitle')}
                 description={t('TaskDetail.deleteTaskModalDescription')}
-                icon={<Trash2 width={18} height={18} />}
                 confirmText={t('General.delete')}
-                confirmIcon={<Trash2 width={16} height={16} />}
             />
         </div>
     );

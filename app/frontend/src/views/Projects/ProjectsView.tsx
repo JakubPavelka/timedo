@@ -9,8 +9,8 @@ import { AddCard } from '@/components/ui/AddCard/AddCard';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { Trash } from 'lucide-react';
+import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import { LabelColorModal } from '@/components/ui/Modal/LabelColorModal/LabelColorModal';
@@ -29,7 +29,7 @@ export const ProjectsView = () => {
     const [editingProject, setEditingProject] = useState<ProjectWithTasks | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
     const { data: projects } = useGetProjectsWithTasks();
-    const { mutate: deleteProject } = useDeleteProject();
+    const { mutate: deleteProject, isPending: isDeleting } = useDeleteProject();
     const { mutate: updateProject } = useUpdateProject();
     const { mutate: createProject } = useCreateProject();
 
@@ -117,15 +117,9 @@ export const ProjectsView = () => {
                     description={t('Projects.DeleteModal.description')}
                     confirmText={t('General.delete')}
                     onConfirm={handleProjectDelete}
-                    variant={'danger'}
+                    isLoading={isDeleting}
                     confirmIcon={<Trash width={16} height={16} />}
-                    icon={
-                        <Trash
-                            className={styles.ProjectsView__deleteIcon}
-                            width={18}
-                            height={18}
-                        />
-                    }
+                    variant={'danger'}
                 />
             )}
             {!!editingProject && (

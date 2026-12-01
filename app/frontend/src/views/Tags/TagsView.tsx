@@ -9,8 +9,8 @@ import { AddCard } from '@/components/ui/AddCard/AddCard';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { Trash } from 'lucide-react';
+import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import { LabelColorModal } from '@/components/ui/Modal/LabelColorModal/LabelColorModal';
@@ -26,7 +26,7 @@ export const TagsView = () => {
     const [editingTag, setEditingTag] = useState<TagWithTasks | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
     const { data: tags } = useGetTagsWithTasks();
-    const { mutate: deleteTag } = useDeleteTag();
+    const { mutate: deleteTag, isPending: isDeleting } = useDeleteTag();
     const { mutate: updateTag } = useUpdateTag();
     const { mutate: createTag } = useCreateTag();
 
@@ -111,15 +111,9 @@ export const TagsView = () => {
                     description={t('Tags.DeleteModal.description')}
                     confirmText={t('General.delete')}
                     onConfirm={handleTagDelete}
-                    variant={'danger'}
+                    isLoading={isDeleting}
                     confirmIcon={<Trash width={16} height={16} />}
-                    icon={
-                        <Trash
-                            className={styles.TagsView__deleteIcon}
-                            width={18}
-                            height={18}
-                        />
-                    }
+                    variant={'danger'}
                 />
             )}
             {!!editingTag && (

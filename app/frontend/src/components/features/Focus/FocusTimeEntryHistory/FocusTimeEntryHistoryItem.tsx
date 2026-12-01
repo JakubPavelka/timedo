@@ -109,6 +109,7 @@ const FocusTimeEntryHistoryItemEdit = (props: FocusTimeEntryHistoryItemEditProps
 export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps) => {
     const { t } = useTranslation();
     const [showDeleteModal, setShowDeleteModal] = useState(false);
+    const [isDeleting, setIsDeleting] = useState(false);
 
     const handleDeleteClick = (e: React.MouseEvent<HTMLDivElement>) => {
         e.preventDefault();
@@ -121,11 +122,14 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
     const handleCloseDeleteModal = () => setShowDeleteModal(false);
 
     const handleConfirmDelete = async () => {
+        setIsDeleting(true);
         try {
             await props?.onDeleteClick?.();
             handleCloseDeleteModal();
         } catch {
             //
+        } finally {
+            setIsDeleting(false);
         }
     };
 
@@ -214,18 +218,12 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
                     isOpen={showDeleteModal}
                     onClose={handleCloseDeleteModal}
                     onConfirm={handleConfirmDelete}
+                    isLoading={isDeleting}
+                    confirmIcon={<Trash2 width={16} height={16} />}
                     variant={'danger'}
                     title={t('Focus.timeEntryDeleteModalTitle')}
                     description={t('Focus.timeEntryDeleteModalDescription')}
-                    icon={
-                        <Trash2
-                            className={styles.FocusTimeEntryHistoryItem__deleteModalIcon}
-                            width={18}
-                            height={18}
-                        />
-                    }
                     confirmText={t('General.delete')}
-                    confirmIcon={<Trash2 width={16} height={16} />}
                 />
             )}
         </>
