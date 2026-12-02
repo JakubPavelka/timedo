@@ -439,6 +439,11 @@
             "description": "Změň název nebo barvu projektu.",
             "success": "Projekt byl úspěšně upraven",
             "error": "Nepodařilo se upravit projekt, zkuste to prosím znovu"
+        },
+        "Empty": {
+            "title": "Zatím nemáte žádný projekt",
+            "description": "Projekt seskupí úkoly a odpracovaný čas, třeba podle klienta nebo oblasti. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na něm strávili.",
+            "button": "Vytvořit první projekt"
         }
     },
     "Tags": {
@@ -463,6 +468,11 @@
             "description": "Změň název nebo barvu tagu.",
             "success": "Tag byl úspěšně upraven",
             "error": "Nepodařilo se upravit tag, zkuste to prosím znovu"
+        },
+        "Empty": {
+            "title": "Zatím nemáte žádný tag",
+            "description": "Tag označí úkoly napříč projekty, třeba „schůzka“ nebo „bug“, a podle něj si je vyfiltrujete. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na nich strávili.",
+            "button": "Vytvořit první tag"
         }
     },
     "NotFound": {
