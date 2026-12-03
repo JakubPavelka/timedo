@@ -181,6 +181,7 @@
         },
         "Security": {
             "title": "Security",
+            "description": "Password and account management.",
             "password": "Password",
             "passwordDescription": "At least 8 characters, one uppercase letter and one special character",
             "currentPassword": "Current password",

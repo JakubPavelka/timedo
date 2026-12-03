@@ -181,6 +181,7 @@
         },
         "Security": {
             "title": "Zabezpečení",
+            "description": "Heslo a správa účtu.",
             "password": "Heslo",
             "passwordDescription": "Alespoň 8 znaků, velké písmeno a speciální znak",
             "currentPassword": "Současné heslo",
