@@ -25,35 +25,29 @@
 
 .ProgressTable {
     @include layout.flexColumn;
+    gap: 2px;
 }
 
 .ProgressTable__headerRow {
     @include tableGrid;
     padding: 0 12px 12px;
-    border-bottom: 1px solid var(--border-focused);
-
-    @include breakpoints.tablet {
-        padding: 0px 10px 10px;
-    }
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
 }
 
 .ProgressTable__tableRow {
     @include tableGrid;
     position: relative;
-    padding: 16px 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 14px 12px;
+    border-radius: 10px;
     transition: background-color 0.2s;
 
     &:hover {
-        background-color: var(--surface-2);
+        background-color: var(--surface);
     }
 
     @include breakpoints.tablet {
-        padding: 12px 10px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 10px;
+        padding: 12px;
     }
 }
 
@@ -76,11 +70,11 @@
     text-overflow: ellipsis;
     cursor: pointer;
 
-    // Stretches the click area over the whole row.
     &::after {
         content: '';
         position: absolute;
         inset: 0;
+        border-radius: 10px;
     }
 
     &:focus-visible {
@@ -101,29 +95,36 @@
 .ProgressTable__addButton {
     @include components.button-reset;
     @include layout.centerY;
-    padding: 16px 12px;
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 10px;
     color: var(--text-2);
-    max-width: fit-content;
     gap: 8px;
     cursor: pointer;
-    transition: color 0.2s;
+    transition:
+        color 0.2s,
+        background-color 0.2s;
 
     &:hover,
     &:focus-visible {
         color: var(--text);
+        background-color: var(--surface);
+        outline: none;
     }
 
     @include breakpoints.tablet {
-        padding: 12px 10px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 10px;
+        padding: 12px;
     }
 }
 
 .ProgressTable__addButtonText {
     @include typography.text-md(inherit);
+}
+
+.ProgressTable__hash {
+    @include typography.text-md(inherit);
+    font-weight: 700;
+    flex-shrink: 0;
 }
 
 .ProgressTable__dot {
@@ -160,6 +161,10 @@
     @include breakpoints.mobile {
         max-width: none;
     }
+}
+
+.ProgressTable__emptyText {
+    @include typography.text-sm(var(--text-2));
 }
 
 .ProgressTable__tasksCount {

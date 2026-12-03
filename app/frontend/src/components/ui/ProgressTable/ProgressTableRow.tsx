@@ -50,10 +50,19 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     styles.ProgressTable__nameCell
                 )}
             >
-                <span
-                    style={{ backgroundColor: props.color }}
-                    className={styles.ProgressTable__dot}
-                />
+                {isInTags ? (
+                    <span
+                        style={{ color: props.color }}
+                        className={styles.ProgressTable__hash}
+                    >
+                        #
+                    </span>
+                ) : (
+                    <span
+                        style={{ backgroundColor: props.color }}
+                        className={styles.ProgressTable__dot}
+                    />
+                )}
                 <button
                     type={'button'}
                     className={styles.ProgressTable__rowLink}
@@ -87,7 +96,7 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     </>
                 )}
                 {!hasTasks && (
-                    <p className={styles.ProgressTable__grayText}>
+                    <p className={styles.ProgressTable__emptyText}>
                         {t('ProgressTable.noTasks')}
                     </p>
                 )}
