@@ -1,21 +1,5 @@
-@use 'styles/mixins/breakpoints';
 @use 'styles/mixins/layout';
 
 .TagsView {
     @include layout.pageContainer;
-}
-
-.TagsView__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-auto-rows: minmax(116px, auto);
-    gap: 24px;
-
-    @include breakpoints.tablet {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    @include breakpoints.mobile {
-        grid-template-columns: 1fr;
-    }
 }

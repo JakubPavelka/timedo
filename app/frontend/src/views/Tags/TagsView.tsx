@@ -1,11 +1,9 @@
-import { ProgressCard } from '@/components/ui/ProgressCard/ProgressCard';
 import {
     useCreateTag,
     useDeleteTag,
     useGetTagsWithTasks,
     useUpdateTag,
 } from '@/hooks/api/useTag';
-import { AddCard } from '@/components/ui/AddCard/AddCard';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
@@ -17,6 +15,9 @@ import { LabelColorModal } from '@/components/ui/Modal/LabelColorModal/LabelColo
 import { TagSchema, type TagData } from '@timedo/shared/src/schemas/tagsSchema';
 import type { TagWithTasks } from '@/api/tag/tag.api';
 import { PRESET_COLORS } from '@/data/labelColorData';
+import { EmptyIntro } from '@/components/ui/EmptyIntro/EmptyIntro';
+import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
+import { ProgressTable } from '@/components/ui/ProgressTable/ProgressTable';
 import styles from './TagsView.module.scss';
 
 export const TagsView = () => {
@@ -29,6 +30,7 @@ export const TagsView = () => {
     const { mutate: deleteTag, isPending: isDeleting } = useDeleteTag();
     const { mutate: updateTag } = useUpdateTag();
     const { mutate: createTag } = useCreateTag();
+    const isEmpty = tags?.length === 0;
 
     const handleShowEditModal = (tag: TagWithTasks) => setEditingTag(tag);
     const handleHideEditModal = () => setEditingTag(null);
@@ -86,22 +88,24 @@ export const TagsView = () => {
     return (
         <>
             <div className={styles.TagsView}>
-                <div className={styles.TagsView__grid}>
-                    {tags?.map((tag) => (
-                        <ProgressCard
-                            key={tag.id}
-                            title={tag.label}
-                            color={tag.color}
-                            tasksDone={tag.tasksDone}
-                            totalTasks={tag.totalTasks}
-                            duration={tag.duration}
-                            onDelete={() => handleShowDeleteModal(tag.id)}
-                            onEdit={() => handleShowEditModal(tag)}
-                            onClick={() => handleTagClick(tag.id)}
-                        />
-                    ))}
-                    <AddCard text={t('Tags.newTag')} onClick={handleShowCreateModal} />
-                </div>
+                <PageHeader title={t('Tags.tags')} />
+                {isEmpty ? (
+                    <EmptyIntro
+                        title={t('Tags.Empty.title')}
+                        description={t('Tags.Empty.description')}
+                        buttonText={t('Tags.Empty.button')}
+                        onClick={handleShowCreateModal}
+                    />
+                ) : (
+                    <ProgressTable
+                        items={tags ?? []}
+                        usedIn={'tags'}
+                        onItemClick={(tag) => handleTagClick(tag.id)}
+                        onItemEdit={handleShowEditModal}
+                        onItemDelete={(tag) => handleShowDeleteModal(tag.id)}
+                        onAddClick={handleShowCreateModal}
+                    />
+                )}
             </div>
             {!!deletingTagId && (
                 <ConfirmModal
