@@ -5,6 +5,7 @@ import { Priority, Status } from '@timedo/shared/src/schemas/taskSchema';
 import { PriorityIcon } from '@/components/ui/PriorityIcon/PriorityIcon';
 import { Pill, type PillTone, type PillVariant } from '@/components/ui/Pill/Pill';
 import { Checkbox } from '@/components/ui/Checkbox/Checkbox';
+import { ProgressBar } from '@/components/ui/ProgressBar/ProgressBar';
 import { TaskListItemActions } from '@/components/features/Task/TaskListItemActions/TaskListItemActions';
 import { useTranslation } from 'react-i18next';
 import type { Tag } from '@/store/tagStore';
@@ -55,13 +56,10 @@ export const TaskListItem = (props: TaskListItem) => {
 
     const workedTime = props.workedTime ?? 0;
     const hasEstimate = !!props.estimatedTime && props.estimatedTime > 0;
-    const progressPercent = hasEstimate
-        ? Math.min(100, Math.round((workedTime / props.estimatedTime!) * 100))
-        : 0;
     const isOverEstimate = hasEstimate && workedTime > props.estimatedTime!;
     const showProgress = workedTime > 0 || hasEstimate;
 
-    const handleTrackClick = (e: MouseEvent<HTMLDivElement>) => {
+    const handleTrackClick = (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         e.stopPropagation();
         props.onTrackClick?.(props.id);
@@ -121,24 +119,20 @@ export const TaskListItem = (props: TaskListItem) => {
                             : formatDurationShort(workedTime)}
                     </p>
                     {hasEstimate && (
-                        <div className={styles.TaskListItem__progressTrack}>
-                            <div
-                                className={clsx(styles.TaskListItem__progressBar, {
-                                    [styles['TaskListItem__progressBar--over']]:
-                                        isOverEstimate,
-                                })}
-                                style={{ width: `${progressPercent}%` }}
-                            />
-                        </div>
+                        <ProgressBar
+                            size={'sm'}
+                            value={workedTime}
+                            max={props.estimatedTime!}
+                            tone={isOverEstimate ? 'danger' : 'success'}
+                        />
                     )}
                 </div>
             )}
             {props.isTracked && (
-                <div
+                <button
+                    type={'button'}
                     className={styles.TaskListItem__rightIcon}
                     onClick={handleTrackClick}
-                    role={'button'}
-                    tabIndex={0}
                     aria-label={t('TaskDetail.RightSide.startTimer')}
                 >
                     <Play
@@ -146,7 +140,7 @@ export const TaskListItem = (props: TaskListItem) => {
                         width={16}
                         height={16}
                     />
-                </div>
+                </button>
             )}
         </div>
     );

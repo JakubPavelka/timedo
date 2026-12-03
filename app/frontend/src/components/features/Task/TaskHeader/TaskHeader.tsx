@@ -29,7 +29,7 @@ export const TaskHeader = (props: TaskHeader) => {
     const { t } = useTranslation();
     const projects = useProjectStore((s) => s.projects);
     const tags = useTagStore((s) => s.tags);
-    const { mutate: deleteTasks } = useDeleteTasks();
+    const { mutate: deleteTasks, isPending: isDeleting } = useDeleteTasks();
     const {
         status,
         priority: priorityParam,
@@ -357,12 +357,12 @@ export const TaskHeader = (props: TaskHeader) => {
                     isOpen={showDeleteModal}
                     onClose={handleCloseDeleteModal}
                     onConfirm={handleDeleteTasks}
+                    isLoading={isDeleting}
+                    confirmIcon={<Trash2 width={16} height={16} />}
                     variant={'danger'}
                     title={t('Task.deleteTasksModalTitle')}
                     description={t('Task.deleteTasksModalDescription')}
-                    icon={<Trash2 width={18} height={18} />}
                     confirmText={t('General.delete')}
-                    confirmIcon={<Trash2 width={16} height={16} />}
                 />
             )}
         </>

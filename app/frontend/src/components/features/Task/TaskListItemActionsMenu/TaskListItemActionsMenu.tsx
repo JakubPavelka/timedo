@@ -12,12 +12,12 @@ import {
     Hash,
     Trash2,
 } from 'lucide-react';
-import clsx from 'clsx';
 import {
     PriorityIcon,
     type PriorityLevel,
 } from '@/components/ui/PriorityIcon/PriorityIcon';
 import { Checkbox } from '@/components/ui/Checkbox/Checkbox';
+import { Menu, MenuDivider, MenuItem } from '@/components/ui/Menu/Menu';
 import { PRIORITY } from '@/data/priorityData';
 import { useProjectStore } from '@/store/projectStore';
 import { useTagStore } from '@/store/tagStore';
@@ -34,6 +34,13 @@ type TaskListItemActionsMenuProps = {
 };
 
 type MenuView = 'main' | 'priority' | 'status' | 'project' | 'tags';
+
+const VIEW_TITLE: Record<Exclude<MenuView, 'main'>, string> = {
+    priority: 'Task.changePriority',
+    status: 'Task.changeStatus',
+    project: 'Task.changeProject',
+    tags: 'Task.changeTags',
+};
 
 const STATUS_OPTIONS = [
     {
@@ -129,129 +136,95 @@ export const TaskListItemActionsMenu = (props: TaskListItemActionsMenuProps) => 
 
     if (view === 'main') {
         return (
-            <div className={styles.TaskListItemActionsMenu}>
-                <div
-                    className={styles.TaskListItemActionsMenu__item}
+            <Menu>
+                <MenuItem
+                    icon={<BarChart3 width={16} height={16} />}
+                    suffix={<ChevronRight width={14} height={14} />}
                     onClick={handleShowPriority}
                 >
-                    <BarChart3 width={16} height={16} />
-                    <span>{t('Task.changePriority')}</span>
-                    <ChevronRight
-                        width={14}
-                        height={14}
-                        className={styles.TaskListItemActionsMenu__chevron}
-                    />
-                </div>
-                <div
-                    className={styles.TaskListItemActionsMenu__item}
+                    {t('Task.changePriority')}
+                </MenuItem>
+                <MenuItem
+                    icon={<CircleDot width={16} height={16} />}
+                    suffix={<ChevronRight width={14} height={14} />}
                     onClick={handleShowStatus}
                 >
-                    <CircleDot width={16} height={16} />
-                    <span>{t('Task.changeStatus')}</span>
-                    <ChevronRight
-                        width={14}
-                        height={14}
-                        className={styles.TaskListItemActionsMenu__chevron}
-                    />
-                </div>
-                <div
-                    className={styles.TaskListItemActionsMenu__item}
+                    {t('Task.changeStatus')}
+                </MenuItem>
+                <MenuItem
+                    icon={<Folder width={16} height={16} />}
+                    suffix={<ChevronRight width={14} height={14} />}
                     onClick={handleShowProject}
                 >
-                    <Folder width={16} height={16} />
-                    <span>{t('Task.changeProject')}</span>
-                    <ChevronRight
-                        width={14}
-                        height={14}
-                        className={styles.TaskListItemActionsMenu__chevron}
-                    />
-                </div>
-                <div
-                    className={styles.TaskListItemActionsMenu__item}
+                    {t('Task.changeProject')}
+                </MenuItem>
+                <MenuItem
+                    icon={<Hash width={16} height={16} />}
+                    suffix={<ChevronRight width={14} height={14} />}
                     onClick={handleShowTags}
                 >
-                    <Hash width={16} height={16} />
-                    <span>{t('Task.changeTags')}</span>
-                    <ChevronRight
-                        width={14}
-                        height={14}
-                        className={styles.TaskListItemActionsMenu__chevron}
-                    />
-                </div>
-                <div className={styles.TaskListItemActionsMenu__divider} />
-                <div
-                    className={clsx(
-                        styles.TaskListItemActionsMenu__item,
-                        styles['TaskListItemActionsMenu__item--danger']
-                    )}
+                    {t('Task.changeTags')}
+                </MenuItem>
+                <MenuDivider />
+                <MenuItem
+                    danger
+                    icon={<Trash2 width={16} height={16} />}
                     onClick={props.onDeleteClick}
                 >
-                    <Trash2 width={16} height={16} />
-                    <span>{t('TaskDetail.deleteTask')}</span>
-                </div>
-            </div>
+                    {t('TaskDetail.deleteTask')}
+                </MenuItem>
+            </Menu>
         );
     }
 
     return (
-        <div className={styles.TaskListItemActionsMenu}>
-            <div
-                className={styles.TaskListItemActionsMenu__header}
+        <Menu>
+            <MenuItem
+                bold
+                icon={<ArrowLeft width={16} height={16} />}
                 onClick={handleShowMain}
             >
-                <ArrowLeft width={14} height={14} />
-                <span>
-                    {t(
-                        view === 'priority'
-                            ? 'Task.changePriority'
-                            : view === 'status'
-                              ? 'Task.changeStatus'
-                              : view === 'project'
-                                ? 'Task.changeProject'
-                                : 'Task.changeTags'
-                    )}
-                </span>
-            </div>
-            <div className={styles.TaskListItemActionsMenu__divider} />
+                {t(VIEW_TITLE[view])}
+            </MenuItem>
+            <MenuDivider />
 
             {view === 'priority' &&
                 PRIORITY.map((prio) => (
-                    <div
+                    <MenuItem
                         key={prio.value}
-                        className={styles.TaskListItemActionsMenu__item}
+                        icon={<PriorityIcon level={prio.value as PriorityLevel} />}
                         onClick={() => handleSelectPriority(prio.value as PriorityLevel)}
                     >
-                        <PriorityIcon level={prio.value as PriorityLevel} />
-                        <span>{t(`Task.Priority.${prio.value.toLowerCase()}`)}</span>
-                    </div>
+                        {t(`Task.Priority.${prio.value.toLowerCase()}`)}
+                    </MenuItem>
                 ))}
 
             {view === 'status' &&
                 STATUS_OPTIONS.map((statusOption) => (
-                    <div
+                    <MenuItem
                         key={statusOption.value}
-                        className={styles.TaskListItemActionsMenu__item}
+                        icon={statusOption.icon}
                         onClick={() => handleSelectStatus(statusOption.value)}
                     >
-                        {statusOption.icon}
-                        <span>{t(statusOption.label)}</span>
-                    </div>
+                        {t(statusOption.label)}
+                    </MenuItem>
                 ))}
 
             {view === 'project' &&
                 (projects.length > 0 ? (
                     projects.map((project) => (
-                        <div
+                        <MenuItem
                             key={project.id}
-                            className={styles.TaskListItemActionsMenu__item}
+                            icon={
+                                <span
+                                    className={styles.TaskListItemActionsMenu__dot}
+                                    style={{ backgroundColor: project.color }}
+                                />
+                            }
                             onClick={() => handleSelectProject(project.id)}
                         >
-                            <span
-                                className={styles.TaskListItemActionsMenu__dot}
-                                style={{ backgroundColor: project.color }}
-                            />
-                            <span>{project.label}</span>
-                        </div>
+                            {project.label}
+                        </MenuItem>
                     ))
                 ) : (
                     <p className={styles.TaskListItemActionsMenu__emptyText}>
@@ -288,6 +261,6 @@ export const TaskListItemActionsMenu = (props: TaskListItemActionsMenuProps) => 
                         {t('Task.Modal.noTags')}
                     </p>
                 ))}
-        </div>
+        </Menu>
     );
 };

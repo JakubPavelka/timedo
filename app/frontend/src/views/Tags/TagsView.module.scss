@@ -1,32 +1,10 @@
-@use 'styles/mixins/breakpoints';
+@use 'styles/mixins/layout';
 
 .TagsView {
-    padding: 32px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
+    @include layout.pageContainer;
 }
 
-.TagsView__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-auto-rows: minmax(116px, auto);
-    gap: 24px;
-
-    @include breakpoints.tablet {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    @include breakpoints.mobile {
-        grid-template-columns: 1fr;
-    }
-}
-
-.TagsView__deleteIcon {
-    color: var(--danger);
+.TagsView__buttonWrapper {
+    @include layout.centerXY;
+    gap: 8px;
 }

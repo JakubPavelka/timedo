@@ -24,3 +24,9 @@
     justify-content: space-between;
     align-items: center;
 }
+
+@mixin pageContainer {
+    max-width: 1200px;
+    margin-inline: auto;
+    width: 100%;
+}

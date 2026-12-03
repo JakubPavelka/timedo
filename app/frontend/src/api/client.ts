@@ -45,7 +45,10 @@ apiClient.interceptors.response.use(
                 return apiClient(originalRequest);
             } catch (refreshError) {
                 useAuthStore.getState().setUser(null);
-                if (!publicRoutes.includes(router.state.location.pathname)) {
+                if (
+                    !originalRequest.skipAuthRedirect &&
+                    !publicRoutes.includes(router.state.location.pathname)
+                ) {
                     router.navigate({ to: '/login', replace: true });
                 }
                 return Promise.reject(refreshError);

@@ -1,17 +1,20 @@
 @use 'styles/mixins/layout';
 @use 'styles/typography';
-@use 'styles/mixins/breakpoints';
 
-.SectionHeader__flexWrapper {
-    @include layout.flexColumn;
-    gap: 2px;
+.SectionHeader {
+    @include layout.spaceBetweenY;
+    gap: 16px;
+    min-height: 44px;
+    padding: 8px;
+    border-bottom: 1px solid var(--border);
 }
 
 .SectionHeader__title {
-    @include typography.text-md;
+    @include typography.text-sm;
     font-weight: 700;
 }
 
 .SectionHeader__description {
-    @include typography.text-sm(var(--text-2));
+    @include typography.text-xs(var(--text-2));
+    text-align: right;
 }

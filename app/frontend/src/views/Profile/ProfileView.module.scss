@@ -3,48 +3,26 @@
 
 .ProfileView {
     @include layout.flexColumn;
-    max-width: 800px;
-    margin-inline: auto;
-    padding: 32px;
-    gap: 24px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
+    @include layout.pageContainer;
 }
 
 .ProfileView__flexWrapper {
     @include layout.flexColumn;
-    align-items: flex-start;
-    gap: 24px;
+    gap: 32px;
 
-    @include breakpoints.tablet {
-        flex-direction: column;
+    @include breakpoints.mobile {
+        gap: 24px;
     }
 }
 
-.ProfileView__leftSide {
+.ProfileView__inner {
     @include layout.flexColumn;
-    gap: 24px;
-    max-width: 600px;
+    max-width: 720px;
     width: 100%;
+    margin-inline: auto;
+    gap: 32px;
 
-    @include breakpoints.tablet {
-        max-width: 100%;
-    }
-}
-
-.ProfileView__rightSide {
-    @include layout.flexColumn;
-    gap: 24px;
-    max-width: 550px;
-    width: 100%;
-
-    @include breakpoints.tablet {
-        max-width: 100%;
+    @include breakpoints.mobile {
+        gap: 24px;
     }
 }

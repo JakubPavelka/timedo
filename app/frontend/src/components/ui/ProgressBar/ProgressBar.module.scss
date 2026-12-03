@@ -1,0 +1,37 @@
+.ProgressBar {
+    --progress-height: 6px;
+    width: 100%;
+    height: var(--progress-height);
+    border-radius: calc(var(--progress-height) / 2);
+    background-color: var(--surface-3);
+    overflow: hidden;
+}
+
+.ProgressBar--sm {
+    --progress-height: 4px;
+}
+
+.ProgressBar--md {
+    --progress-height: 6px;
+}
+
+.ProgressBar--lg {
+    --progress-height: 8px;
+}
+
+.ProgressBar--success {
+    --progress-tone: var(--success);
+}
+
+.ProgressBar--danger {
+    --progress-tone: var(--danger);
+}
+
+.ProgressBar__fill {
+    height: 100%;
+    border-radius: inherit;
+    background-color: var(--progress-color, var(--progress-tone));
+    transition:
+        width 0.2s,
+        background-color 0.2s;
+}

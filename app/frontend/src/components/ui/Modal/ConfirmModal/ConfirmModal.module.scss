@@ -1,59 +1,73 @@
 @use 'styles/mixins/layout';
-@use 'styles/colors';
 @use 'styles/typography';
+@use 'styles/mixins/breakpoints';
 
 .ConfirmModal {
-    padding: 24px;
+    @include layout.flexColumn;
+    padding: 28px;
     border-radius: 20px;
     background-color: var(--surface);
-    width: min(400px, 90vw);
-}
-
-.ConfirmModal__iconWrapper {
-    @include layout.centerXY;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    margin-bottom: 15px;
-
-    &.--danger {
-        background-color: var(--danger-soft);
-    }
-
-    &.--primary {
-        background-color: var(--accent-soft);
-    }
+    width: min(440px, 90vw);
 }
 
 .ConfirmModal__title {
     @include typography.text-xl;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
-.ConfirmModal__text {
-    @include typography.text-md(var(--text-2));
-}
-
-.ConfirmModal__confirmationWrapper {
-    @include layout.flexColumn;
-    gap: 8px;
-    margin-top: 20px;
-}
-
-.ConfirmModal__confirmationLabel {
+.ConfirmModal__description {
     @include typography.text-sm(var(--text-2));
-    font-weight: 600;
+}
+
+.ConfirmModal__field {
+    @include layout.flexColumn;
+    margin-top: 24px;
+}
+
+.ConfirmModal__label {
+    @include typography.text-sm(var(--text-2));
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.ConfirmModal__input input {
+    padding-block: 9px;
+
+    @include breakpoints.mobile {
+        padding-block: 7px;
+    }
+}
+
+.ConfirmModal__button {
+    padding-block: 9px;
+
+    @include breakpoints.mobile {
+        padding-block: 7px;
+    }
+
+    &.--outline {
+        padding-block: 8px;
+
+        @include breakpoints.mobile {
+            padding-block: 6px;
+        }
+    }
+}
+
+.ConfirmModal__buttonText {
+    @include layout.centerXY;
+    gap: 8px;
 }
 
 .ConfirmModal__buttonsWrapper {
     @include layout.centerY;
     justify-content: flex-end;
     gap: 8px;
-    margin-top: 32px;
-}
+    margin-top: 24px;
 
-.ConfirmModal__buttonText {
-    @include layout.centerXY;
-    gap: 8px;
+    &.--divider {
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+    }
 }

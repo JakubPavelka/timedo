@@ -20,7 +20,7 @@ const ENTRIES_LIMIT = 20;
 export const TaskDetailTimeEntries = (props: TaskDetailTimeEntriesProps) => {
     const { t, i18n } = useTranslation();
     const { data } = useGetTimeEntries(ENTRIES_LIMIT, undefined, props.taskId);
-    const { mutateAsync: deleteTimeEntry } = useDeleteTimeEntry();
+    const { mutateAsync: deleteTimeEntry, isPending: isDeleting } = useDeleteTimeEntry();
     const [entryToDeleteId, setEntryToDeleteId] = useState<string | undefined>();
 
     const entries = data?.entries ?? [];
@@ -92,15 +92,14 @@ export const TaskDetailTimeEntries = (props: TaskDetailTimeEntriesProps) => {
                                 <p className={styles.TaskDetailTimeEntries__duration}>
                                     {formatDurationShort(duration)}
                                 </p>
-                                <div
+                                <button
+                                    type={'button'}
                                     className={styles.TaskDetailTimeEntries__deleteIcon}
                                     onClick={handleDeleteClick(entry.id)}
-                                    role={'button'}
-                                    tabIndex={0}
                                     aria-label={t('General.delete')}
                                 >
                                     <Trash2 width={16} height={16} />
-                                </div>
+                                </button>
                             </div>
                         </li>
                     );
@@ -110,12 +109,12 @@ export const TaskDetailTimeEntries = (props: TaskDetailTimeEntriesProps) => {
                 isOpen={!!entryToDeleteId}
                 onClose={handleCloseDeleteModal}
                 onConfirm={handleConfirmDelete}
+                isLoading={isDeleting}
+                confirmIcon={<Trash2 width={16} height={16} />}
                 variant={'danger'}
                 title={t('Focus.timeEntryDeleteModalTitle')}
                 description={t('Focus.timeEntryDeleteModalDescription')}
-                icon={<Trash2 width={18} height={18} />}
                 confirmText={t('General.delete')}
-                confirmIcon={<Trash2 width={16} height={16} />}
             />
         </div>
     );

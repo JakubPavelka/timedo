@@ -1,19 +1,6 @@
 @use 'styles/mixins/layout';
 
-.ProfileSecurity {
-    @include layout.flexColumn;
-    width: 100%;
-    gap: 12px;
-}
-
-.ProfileSecurity__iconAccent {
-    color: var(--accent-text);
-}
-
-.ProfileSecurity__iconDanger {
-    color: var(--danger);
-}
-
 .ProfileSecurity__button {
-    padding-block: 6px;
+    padding: 6px 14px;
+    flex-shrink: 0;
 }

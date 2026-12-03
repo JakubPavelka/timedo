@@ -34,6 +34,7 @@
         "timeUnderControl": "Your time under control",
         "cancel": "Cancel",
         "edit": "Edit",
+        "save": "Save",
         "saveChanges": "Save changes",
         "connect": "Connect",
         "connected": "Connected",
@@ -153,8 +154,8 @@
             "notFilled": "Not filled in"
         },
         "AppPreferences": {
-            "title": "App preferences",
-            "description": "Saved instantly, no confirmation needed.",
+            "title": "Preferences",
+            "description": "Saved instantly",
             "Theme": {
                 "title": "Theme",
                 "description": "Applies only in this browser",
@@ -180,20 +181,27 @@
         },
         "Security": {
             "title": "Security",
+            "description": "Password and account management.",
             "password": "Password",
             "passwordDescription": "At least 8 characters, one uppercase letter and one special character",
             "currentPassword": "Current password",
             "newPassword": "New password",
             "newPasswordAgain": "Confirm new password",
             "changePasswordModalTitle": "Change password",
-            "changePasswordModalDescription": "Enter your current password and choose a new one.",
             "changePasswordSuccess": "Password changed successfully",
             "changePasswordError": "Failed to change password, please try again",
             "deleteAccountTitle": "Delete account",
             "deleteAccountDescription": "Permanently deletes all data and time history",
             "deleteAccountModalDescription": "Your account will be permanently deleted and you will lose all data. This action is irreversible.",
             "deleteAccountConfirmWord": "DELETE",
-            "deleteAccountConfirmLabel": "Type {{word}} to confirm"
+            "deleteAccountConfirmLabel": "Type {{word}} to confirm",
+            "deleteAccountError": "Failed to delete account, please try again",
+            "PasswordRules": {
+                "min": "At least 8 characters",
+                "uppercase": "Uppercase letter",
+                "special": "Special character",
+                "match": "Passwords match"
+            }
         },
         "memberSince": "member since {{date}}"
     },
@@ -342,7 +350,17 @@
         "markAsDoneSuccess": "Task marked as done",
         "markAsDoneError": "Failed to mark task as done, please try again",
         "reopenTaskSuccess": "Task reopened",
-        "reopenTaskError": "Failed to reopen task, please try again"
+        "reopenTaskError": "Failed to reopen task, please try again",
+        "NotFound": {
+            "title": "Task not found",
+            "description": "This task doesn't exist or has been deleted. Please check the URL.",
+            "button": "Back to tasks"
+        },
+        "LoadError": {
+            "title": "Couldn't load the task",
+            "description": "Something went wrong on our side. Please try again.",
+            "button": "Try again"
+        }
     },
     "Pagination": {
         "page": "Page"
@@ -397,12 +415,19 @@
     "Header": {
         "activeTimer": "Go to running timer"
     },
-    "ProgressCard": {
-        "done": "{{tasksDone}}/{{allTasks}} done"
+    "ProgressTable": {
+        "name": "Name",
+        "tasks": "Tasks",
+        "worked": "Tracked",
+        "noTasks": "No tasks",
+        "actions": "Actions",
+        "taskCount_one": "{{count}} task",
+        "taskCount_other": "{{count}} tasks"
     },
     "Projects": {
         "projects": "Projects",
         "newProject": "New project",
+        "addProject": "Add project",
         "CreateModal": {
             "title": "Create project",
             "description": "Name the project and choose a color.",
@@ -422,11 +447,17 @@
             "description": "Change the name or color of the project.",
             "success": "Project was successfully updated",
             "error": "Failed to update project, please try again"
+        },
+        "Empty": {
+            "title": "You don't have any projects yet",
+            "description": "A project groups tasks and tracked time, for example by client or area. For each one, you'll see how many tasks are done and how many hours you've spent on it.",
+            "button": "Create first project"
         }
     },
     "Tags": {
         "tags": "Tags",
         "newTag": "New tag",
+        "addTag": "Add tag",
         "CreateModal": {
             "title": "Create tag",
             "description": "Name the tag and choose a color.",
@@ -446,6 +477,11 @@
             "description": "Change the name or color of the tag.",
             "success": "Tag was successfully updated",
             "error": "Failed to update tag, please try again"
+        },
+        "Empty": {
+            "title": "You don't have any tags yet",
+            "description": "A tag labels tasks across projects, for example “meeting” or “bug”, and lets you filter them. For each one, you'll see how many tasks are done and how many hours you've spent on them.",
+            "button": "Create first tag"
         }
     },
     "NotFound": {

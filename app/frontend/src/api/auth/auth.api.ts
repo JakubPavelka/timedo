@@ -57,7 +57,7 @@ export const authApi = {
         lastName: string | null;
         createdAt: string;
     }> => {
-        const response = await apiClient.get('/api/auth/me');
+        const response = await apiClient.get('/api/auth/me', { skipAuthRedirect: true });
         return response.data.data.user;
     },
 
@@ -81,9 +81,7 @@ export const authApi = {
         }
     },
 
-    changePassword: async (
-        data: Omit<ChangePasswordData, 'newPasswordAgain'>
-    ): Promise<void> => {
+    changePassword: async (data: ChangePasswordData): Promise<void> => {
         try {
             await apiClient.put('/api/auth/me/password', data);
         } catch (err) {

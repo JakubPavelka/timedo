@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from '@tanstack/react-router';
 import { useTheme } from '@/hooks/useTheme';
 import { useAuthStore } from '@/store/authStore';
+import { checkAuth } from '@/utils/checkAuth';
+import { hideSplash } from '@/utils/hideSplash';
 import { Button } from '@/components/ui/Button/Button';
 import { SearchX } from 'lucide-react';
 import LogoBlue from '@/assets/images/logo-dark-square.svg?react';
@@ -14,9 +17,24 @@ export const NotFoundView = () => {
     const navigate = useNavigate();
     const user = useAuthStore((s) => s.user);
     const isAuthenticated = !!user;
+    const [isAuthResolved, setIsAuthResolved] = useState(isAuthenticated);
+
+    useEffect(() => {
+        hideSplash();
+    }, []);
+
+    useEffect(() => {
+        if (isAuthResolved) {
+            return;
+        }
+        checkAuth().finally(() => setIsAuthResolved(true));
+    }, [isAuthResolved]);
 
     const handleBackClick = () =>
-        navigate({ to: isAuthenticated ? '/dashboard/focus' : '/login' });
+        navigate({
+            to: isAuthenticated ? '/dashboard/focus' : '/login',
+            replace: true,
+        });
 
     return (
         <div className={styles.NotFoundView}>
@@ -36,7 +54,7 @@ export const NotFoundView = () => {
                 <p className={styles.NotFoundView__description}>
                     {t('NotFound.description')}
                 </p>
-                <Button onClick={handleBackClick}>
+                <Button onClick={handleBackClick} isLoading={!isAuthResolved}>
                     {t(
                         isAuthenticated ? 'NotFound.backButtonApp' : 'NotFound.backButton'
                     )}

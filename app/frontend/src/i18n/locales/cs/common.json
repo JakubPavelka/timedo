@@ -34,6 +34,7 @@
         "timeUnderControl": "Tvůj čas pod kontrolou",
         "cancel": "Zrušit",
         "edit": "Upravit",
+        "save": "Uložit",
         "saveChanges": "Uložit změny",
         "connect": "Propojit",
         "connected": "Připojeno",
@@ -153,8 +154,8 @@
             "notFilled": "Nevyplněno"
         },
         "AppPreferences": {
-            "title": "Předvolby aplikace",
-            "description": "Ukládá se hned, bez potvrzení.",
+            "title": "Předvolby",
+            "description": "Ukládá se hned",
             "Theme": {
                 "title": "Vzhled",
                 "description": "Platí jen v tomto prohlížeči",
@@ -180,20 +181,27 @@
         },
         "Security": {
             "title": "Zabezpečení",
+            "description": "Heslo a správa účtu.",
             "password": "Heslo",
             "passwordDescription": "Alespoň 8 znaků, velké písmeno a speciální znak",
             "currentPassword": "Současné heslo",
             "newPassword": "Nové heslo",
             "newPasswordAgain": "Nové heslo znovu",
             "changePasswordModalTitle": "Změnit heslo",
-            "changePasswordModalDescription": "Zadejte současné heslo a zvolte nové.",
             "changePasswordSuccess": "Heslo bylo úspěšně změněno",
             "changePasswordError": "Nepodařilo se změnit heslo, zkuste to prosím znovu",
             "deleteAccountTitle": "Smazat účet",
             "deleteAccountDescription": "Trvale odstraní data i historii času",
             "deleteAccountModalDescription": "Váš účet bude trvale odstraněn a ztratíte veškerá data. Tato akce je nevratná.",
             "deleteAccountConfirmWord": "SMAZAT",
-            "deleteAccountConfirmLabel": "Pro potvrzení napište {{word}}"
+            "deleteAccountConfirmLabel": "Pro potvrzení napište {{word}}",
+            "deleteAccountError": "Nepodařilo se smazat účet, zkuste to prosím znovu",
+            "PasswordRules": {
+                "min": "Alespoň 8 znaků",
+                "uppercase": "Velké písmeno",
+                "special": "Speciální znak",
+                "match": "Hesla se shodují"
+            }
         },
         "memberSince": "účet od {{date}}"
     },
@@ -342,7 +350,17 @@
         "markAsDoneSuccess": "Úkol byl označen jako hotový",
         "markAsDoneError": "Nepodařilo se označit úkol jako hotový, zkuste to prosím znovu",
         "reopenTaskSuccess": "Úkol byl znovu otevřen",
-        "reopenTaskError": "Nepodařilo se znovu otevřít úkol, zkuste to prosím znovu"
+        "reopenTaskError": "Nepodařilo se znovu otevřít úkol, zkuste to prosím znovu",
+        "NotFound": {
+            "title": "Úkol nebyl nalezen",
+            "description": "Úkol neexistuje nebo byl smazán. Zkontrolujte prosím adresu.",
+            "button": "Zpět na úkoly"
+        },
+        "LoadError": {
+            "title": "Úkol se nepodařilo načíst",
+            "description": "Něco se pokazilo na naší straně. Zkuste to prosím znovu.",
+            "button": "Zkusit znovu"
+        }
     },
     "Pagination": {
         "page": "Stránka"
@@ -397,12 +415,21 @@
     "Header": {
         "activeTimer": "Přejít na běžící časovač"
     },
-    "ProgressCard": {
-        "done": "{{tasksDone}}/{{allTasks}} hotovo"
+    "ProgressTable": {
+        "name": "Název",
+        "tasks": "Úkoly",
+        "worked": "Odpracováno",
+        "noTasks": "Žádné úkoly",
+        "actions": "Akce",
+        "taskCount_one": "{{count}} úkol",
+        "taskCount_few": "{{count}} úkoly",
+        "taskCount_many": "{{count}} úkolu",
+        "taskCount_other": "{{count}} úkolů"
     },
     "Projects": {
         "projects": "Projekty",
         "newProject": "Nový projekt",
+        "addProject": "Přidat projekt",
         "CreateModal": {
             "title": "Vytvořit projekt",
             "description": "Pojmenuj projekt a vyber barvu.",
@@ -422,11 +449,17 @@
             "description": "Změň název nebo barvu projektu.",
             "success": "Projekt byl úspěšně upraven",
             "error": "Nepodařilo se upravit projekt, zkuste to prosím znovu"
+        },
+        "Empty": {
+            "title": "Zatím nemáte žádný projekt",
+            "description": "Projekt seskupí úkoly a odpracovaný čas, třeba podle klienta nebo oblasti. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na něm strávili.",
+            "button": "Vytvořit první projekt"
         }
     },
     "Tags": {
         "tags": "Tagy",
         "newTag": "Nový tag",
+        "addTag": "Přidat tag",
         "CreateModal": {
             "title": "Vytvořit tag",
             "description": "Pojmenuj tag a vyber barvu.",
@@ -446,6 +479,11 @@
             "description": "Změň název nebo barvu tagu.",
             "success": "Tag byl úspěšně upraven",
             "error": "Nepodařilo se upravit tag, zkuste to prosím znovu"
+        },
+        "Empty": {
+            "title": "Zatím nemáte žádný tag",
+            "description": "Tag označí úkoly napříč projekty, třeba „schůzka“ nebo „bug“, a podle něj si je vyfiltrujete. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na nich strávili.",
+            "button": "Vytvořit první tag"
         }
     },
     "NotFound": {
