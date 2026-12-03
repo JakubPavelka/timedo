@@ -1,0 +1,56 @@
+@use 'styles/typography';
+@use 'styles/mixins/layout';
+@use 'styles/mixins/breakpoints';
+
+.SettingsSection {
+    container-type: inline-size;
+    padding-block: 32px;
+    border-top: 1px solid var(--border);
+
+    &:first-child {
+        border-top: none;
+        padding-top: 0;
+    }
+
+    @include breakpoints.mobile {
+        padding-block: 24px;
+    }
+}
+
+.SettingsSection__grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+}
+
+@container (max-width: 680px) {
+    .SettingsSection__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+.SettingsSection__aside {
+    @include layout.flexColumn;
+    gap: 4px;
+}
+
+.SettingsSection__title {
+    @include typography.text-md;
+    font-weight: 700;
+}
+
+.SettingsSection__description {
+    @include typography.text-sm(var(--text-2));
+}
+
+.SettingsSection__actions {
+    @include layout.centerY;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.SettingsSection__content {
+    @include layout.flexColumn;
+    min-width: 0;
+}
