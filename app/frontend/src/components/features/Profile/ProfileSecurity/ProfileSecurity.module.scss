@@ -1,16 +1,6 @@
 @use 'styles/mixins/layout';
 
-.ProfileSecurity {
-    @include layout.flexColumn;
-    width: 100%;
-}
-
 .ProfileSecurity__button {
     padding: 6px 14px;
     flex-shrink: 0;
-}
-
-.ProfileSecurity__deleteItem {
-    margin-top: 24px;
-    border-bottom: none;
 }

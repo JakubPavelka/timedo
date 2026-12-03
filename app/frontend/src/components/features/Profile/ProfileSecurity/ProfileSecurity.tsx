@@ -1,4 +1,4 @@
-import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
+import { SettingsSection } from '@/components/ui/SettingsSection/SettingsSection';
 import { useTranslation } from 'react-i18next';
 import { OptionItem } from '@/components/ui/OptionItem/OptionItem';
 import { Button } from '@/components/ui/Button/Button';
@@ -44,8 +44,10 @@ export const ProfileSecurity = () => {
     const deleteConfirmationWord = t('Profile.Security.deleteAccountConfirmWord');
 
     return (
-        <section className={styles.ProfileSecurity}>
-            <SectionHeader title={t('Profile.Security.title')} />
+        <SettingsSection
+            title={t('Profile.Security.title')}
+            description={t('Profile.Security.description')}
+        >
             <OptionItem
                 title={t('Profile.Security.password')}
                 description={t('Profile.Security.passwordDescription')}
@@ -62,7 +64,6 @@ export const ProfileSecurity = () => {
             <OptionItem
                 title={t('Profile.Security.deleteAccountTitle')}
                 description={t('Profile.Security.deleteAccountDescription')}
-                className={styles.ProfileSecurity__deleteItem}
                 rightActions={
                     <Button
                         className={styles.ProfileSecurity__button}
@@ -93,6 +94,6 @@ export const ProfileSecurity = () => {
                 isOpen={showChangePasswordModal}
                 onClose={handleCloseChangePasswordModal}
             />
-        </section>
+        </SettingsSection>
     );
 };

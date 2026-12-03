@@ -1,10 +1,5 @@
 @use 'styles/mixins/layout';
 
-.ProfileAppPreferences {
-    @include layout.flexColumn;
-    width: 100%;
-}
-
 .ProfileAppPreferences__iconAccent {
     color: var(--accent-text);
 }

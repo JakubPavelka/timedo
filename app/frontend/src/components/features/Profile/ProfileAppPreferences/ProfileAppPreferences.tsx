@@ -1,4 +1,4 @@
-import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
+import { SettingsSection } from '@/components/ui/SettingsSection/SettingsSection';
 import { useTranslation } from 'react-i18next';
 import { OptionItem } from '@/components/ui/OptionItem/OptionItem';
 import { SegmentedControl } from '@/components/ui/SegmentedControl/SegmentedControl';
@@ -59,11 +59,10 @@ export const ProfileAppPreferences = () => {
     ];
 
     return (
-        <section className={styles.ProfileAppPreferences}>
-            <SectionHeader
-                title={t('Profile.AppPreferences.title')}
-                description={t('Profile.AppPreferences.description')}
-            />
+        <SettingsSection
+            title={t('Profile.AppPreferences.title')}
+            description={t('Profile.AppPreferences.description')}
+        >
             <OptionItem
                 stackOnMobile
                 title={t('Profile.AppPreferences.Theme.title')}
@@ -110,6 +109,6 @@ export const ProfileAppPreferences = () => {
                     </div>
                 }
             />
-        </section>
+        </SettingsSection>
     );
 };
