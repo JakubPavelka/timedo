@@ -419,6 +419,7 @@
         "tasks": "Úkoly",
         "worked": "Odpracováno",
         "noTasks": "Žádné úkoly",
+        "actions": "Akce",
         "taskCount_one": "{{count}} úkol",
         "taskCount_few": "{{count}} úkoly",
         "taskCount_many": "{{count}} úkolu",
