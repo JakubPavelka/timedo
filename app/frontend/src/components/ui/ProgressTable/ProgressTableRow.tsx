@@ -111,6 +111,7 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     <button
                         type={'button'}
                         className={styles.ProgressTable__actionButton}
+                        aria-label={t('ProgressTable.actions')}
                     >
                         <Ellipsis width={16} height={16} />
                     </button>
