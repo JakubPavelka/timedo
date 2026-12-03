@@ -302,6 +302,12 @@
     border-radius: 999px;
 }
 
+.Sidebar__itemHash {
+    flex-shrink: 0;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .Sidebar__profileWrapper {
     margin-top: auto;
     padding-top: 8px;

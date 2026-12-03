@@ -422,13 +422,14 @@ export const Sidebar = (props: SidebarProps) => {
                                                                         >
                                                                             <span
                                                                                 className={
-                                                                                    styles.Sidebar__itemDot
+                                                                                    styles.Sidebar__itemHash
                                                                                 }
                                                                                 style={{
-                                                                                    backgroundColor:
-                                                                                        tag.color,
+                                                                                    color: tag.color,
                                                                                 }}
-                                                                            />
+                                                                            >
+                                                                                #
+                                                                            </span>
                                                                             <span
                                                                                 className={
                                                                                     styles.Sidebar__itemText
