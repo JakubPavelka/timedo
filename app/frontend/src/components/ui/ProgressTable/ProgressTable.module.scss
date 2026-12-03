@@ -56,14 +56,14 @@
 }
 
 .ProgressTable__rowText {
-    @include typography.text-md;
-    font-weight: 700;
+    @include typography.text-md-numeric;
+    font-weight: 500;
 }
 
 .ProgressTable__rowLink {
     @include components.button-reset;
     @include typography.text-md;
-    font-weight: 700;
+    font-weight: 500;
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
