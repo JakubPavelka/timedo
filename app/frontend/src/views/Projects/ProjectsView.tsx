@@ -7,7 +7,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
-import { Trash } from 'lucide-react';
+import { Plus, Trash } from 'lucide-react';
+import { Button } from '@/components/ui/Button/Button';
 import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/getErrorMessage';
@@ -91,7 +92,19 @@ export const ProjectsView = () => {
     return (
         <>
             <div className={styles.ProjectsView}>
-                <PageHeader title={t('Projects.projects')} />
+                <PageHeader
+                    title={t('Projects.projects')}
+                    rightActions={
+                        !isEmpty && (
+                            <Button onClick={handleShowCreateModal}>
+                                <span className={styles.ProjectsView__buttonWrapper}>
+                                    <Plus width={16} height={16} />
+                                    <span>{t('Projects.newProject')}</span>
+                                </span>
+                            </Button>
+                        )
+                    }
+                />
                 {isEmpty ? (
                     <EmptyIntro
                         title={t('Projects.Empty.title')}

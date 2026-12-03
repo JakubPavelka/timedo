@@ -5,6 +5,11 @@
     @include layout.pageContainer;
 }
 
+.ProjectsView__buttonWrapper {
+    @include layout.centerXY;
+    gap: 8px;
+}
+
 .ProjectsView__grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
