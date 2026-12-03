@@ -26,7 +26,6 @@ export type ProgressTableRowProps = ProgressTableItem & {
 };
 
 export const ProgressTableRow = (props: ProgressTableRowProps) => {
-    const isInProjects = props.usedIn === 'projects';
     const isInTags = props.usedIn === 'tags';
     const hasTasks = props.totalTasks > 0;
     const hasDuration = props.duration > 0;
@@ -51,13 +50,10 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     styles.ProgressTable__nameCell
                 )}
             >
-                {isInTags && <span style={{ color: props.color }}>#</span>}
-                {isInProjects && (
-                    <span
-                        style={{ backgroundColor: props.color }}
-                        className={styles.ProgressTable__dot}
-                    />
-                )}
+                <span
+                    style={{ backgroundColor: props.color }}
+                    className={styles.ProgressTable__dot}
+                />
                 <p className={styles.ProgressTable__rowText}>{props.label}</p>
             </div>
             <div
@@ -66,7 +62,12 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     styles.ProgressTable__tasksWrapper
                 )}
             >
-                {hasTasks ? (
+                {hasTasks && isInTags && (
+                    <p className={styles.ProgressTable__tasksCount}>
+                        {t('ProgressTable.taskCount', { count: props.totalTasks })}
+                    </p>
+                )}
+                {hasTasks && !isInTags && (
                     <>
                         <ProgressBar
                             className={styles.ProgressTable__progressBar}
@@ -78,7 +79,8 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                             {props.tasksDone}/{props.totalTasks}
                         </p>
                     </>
-                ) : (
+                )}
+                {!hasTasks && (
                     <p className={styles.ProgressTable__grayText}>
                         {t('ProgressTable.noTasks')}
                     </p>
