@@ -7,10 +7,24 @@
     gap: 6px;
 }
 
-.EmptyIntro__dots {
+.EmptyIntro__symbols {
     @include layout.centerY;
     gap: 8px;
+    min-height: 20px;
     margin-bottom: 6px;
+    user-select: none;
+}
+
+.EmptyIntro__symbol--orange {
+    --symbol-color: var(--warning);
+}
+
+.EmptyIntro__symbol--purple {
+    --symbol-color: var(--highlight);
+}
+
+.EmptyIntro__symbol--green {
+    --symbol-color: var(--info);
 }
 
 .EmptyIntro__dot {
@@ -18,19 +32,13 @@
     height: 12px;
     border-radius: 999px;
     display: inline-block;
-    user-select: none;
+    background-color: var(--symbol-color);
+}
 
-    &--orange {
-        background-color: var(--warning);
-    }
-
-    &--purple {
-        background-color: var(--highlight);
-    }
-
-    &--green {
-        background-color: var(--info);
-    }
+.EmptyIntro__hash {
+    @include typography.text-lg(var(--symbol-color));
+    font-weight: 700;
+    line-height: 1;
 }
 
 .EmptyIntro__title {
