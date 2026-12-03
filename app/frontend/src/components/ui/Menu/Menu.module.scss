@@ -44,6 +44,24 @@
     }
 }
 
+.Menu__item--bold {
+    font-weight: 600;
+}
+
+.Menu__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.Menu__suffix {
+    @include layout.centerXY;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--text-2);
+}
+
 .Menu__icon {
     @include layout.centerXY;
     flex-shrink: 0;
