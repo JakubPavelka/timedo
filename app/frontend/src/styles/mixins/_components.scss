@@ -30,7 +30,7 @@
     text-align: left;
 }
 
-@mixin reveal-icon-button($hover-color: var(--accent-text)) {
+@mixin icon-button($hover-color: var(--accent-text)) {
     @include button-reset;
     @include layout.centerXY;
     flex-shrink: 0;
@@ -39,7 +39,6 @@
     border-radius: 6px;
     color: var(--text-2);
     cursor: pointer;
-    opacity: var(--actions-trigger-opacity, 0);
     transition:
         opacity 0.15s,
         background-color 0.2s,
@@ -49,6 +48,11 @@
         background-color: var(--surface-3);
         color: $hover-color;
     }
+}
+
+@mixin reveal-icon-button($hover-color: var(--accent-text)) {
+    @include icon-button($hover-color);
+    opacity: var(--actions-trigger-opacity, 0);
 
     &:focus-visible {
         opacity: 1;
