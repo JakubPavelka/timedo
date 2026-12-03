@@ -104,6 +104,7 @@ export const TagsView = () => {
                 />
                 {isEmpty ? (
                     <EmptyIntro
+                        symbol={'hash'}
                         title={t('Tags.Empty.title')}
                         description={t('Tags.Empty.description')}
                         buttonText={t('Tags.Empty.button')}
