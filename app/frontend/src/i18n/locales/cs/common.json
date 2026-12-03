@@ -414,9 +414,6 @@
     "Header": {
         "activeTimer": "Přejít na běžící časovač"
     },
-    "ProgressCard": {
-        "done": "{{tasksDone}}/{{allTasks}} hotovo"
-    },
     "ProgressTable": {
         "name": "Název",
         "tasks": "Úkoly",

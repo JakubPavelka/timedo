@@ -414,9 +414,6 @@
     "Header": {
         "activeTimer": "Go to running timer"
     },
-    "ProgressCard": {
-        "done": "{{tasksDone}}/{{allTasks}} done"
-    },
     "ProgressTable": {
         "name": "Name",
         "tasks": "Tasks",
