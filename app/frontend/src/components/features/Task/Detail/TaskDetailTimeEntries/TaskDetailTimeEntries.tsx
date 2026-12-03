@@ -92,15 +92,14 @@ export const TaskDetailTimeEntries = (props: TaskDetailTimeEntriesProps) => {
                                 <p className={styles.TaskDetailTimeEntries__duration}>
                                     {formatDurationShort(duration)}
                                 </p>
-                                <div
+                                <button
+                                    type={'button'}
                                     className={styles.TaskDetailTimeEntries__deleteIcon}
                                     onClick={handleDeleteClick(entry.id)}
-                                    role={'button'}
-                                    tabIndex={0}
                                     aria-label={t('General.delete')}
                                 >
                                     <Trash2 width={16} height={16} />
-                                </div>
+                                </button>
                             </div>
                         </li>
                     );

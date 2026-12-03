@@ -111,7 +111,7 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
 
-    const handleDeleteClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const handleDeleteClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         e.stopPropagation();
         setShowDeleteModal(true);
@@ -191,15 +191,14 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
                                 </p>
                             )}
                         </div>
-                        <div
+                        <button
+                            type={'button'}
                             className={styles.FocusTimeEntryHistoryItem__deleteIcon}
                             onClick={handleDeleteClick}
-                            role={'button'}
-                            tabIndex={0}
                             aria-label={t('General.delete')}
                         >
                             <Trash2 width={16} height={16} />
-                        </div>
+                        </button>
                     </div>
                 </div>
                 {props.isExpanded && (

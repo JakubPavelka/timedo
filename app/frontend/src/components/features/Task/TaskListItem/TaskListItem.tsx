@@ -59,7 +59,7 @@ export const TaskListItem = (props: TaskListItem) => {
     const isOverEstimate = hasEstimate && workedTime > props.estimatedTime!;
     const showProgress = workedTime > 0 || hasEstimate;
 
-    const handleTrackClick = (e: MouseEvent<HTMLDivElement>) => {
+    const handleTrackClick = (e: MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
         e.stopPropagation();
         props.onTrackClick?.(props.id);
@@ -129,11 +129,10 @@ export const TaskListItem = (props: TaskListItem) => {
                 </div>
             )}
             {props.isTracked && (
-                <div
+                <button
+                    type={'button'}
                     className={styles.TaskListItem__rightIcon}
                     onClick={handleTrackClick}
-                    role={'button'}
-                    tabIndex={0}
                     aria-label={t('TaskDetail.RightSide.startTimer')}
                 >
                     <Play
@@ -141,7 +140,7 @@ export const TaskListItem = (props: TaskListItem) => {
                         width={16}
                         height={16}
                     />
-                </div>
+                </button>
             )}
         </div>
     );
