@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pencil, Trash } from 'lucide-react';
 import { formatDuration } from '@/utils/formatDuration';
+import { ProgressBar } from '@/components/ui/ProgressBar/ProgressBar';
 import styles from './ProgressCard.module.scss';
 
 type ProgressCardProps = {
@@ -19,7 +20,6 @@ export const ProgressCard = (props: ProgressCardProps) => {
 
     const tasksDone = props.tasksDone ?? 0;
     const totalTasks = props.totalTasks ?? 0;
-    const progressPercent = totalTasks > 0 ? (tasksDone / totalTasks) * 100 : 0;
 
     const handleDeleteClick = (e: React.MouseEvent) => {
         e.stopPropagation();
@@ -62,12 +62,12 @@ export const ProgressCard = (props: ProgressCardProps) => {
                     </div>
                 )}
             </div>
-            <div className={styles.ProgressCard__progressTrack}>
-                <div
-                    className={styles.ProgressCard__progressBar}
-                    style={{ width: `${progressPercent}%`, backgroundColor: props.color }}
-                />
-            </div>
+            <ProgressBar
+                size={'lg'}
+                value={tasksDone}
+                max={totalTasks}
+                color={props.color}
+            />
             <div className={styles.ProgressCard__bottomWrapper}>
                 <p className={styles.ProgressCard__tasks}>
                     {t('ProgressCard.done', { tasksDone, allTasks: totalTasks })}
