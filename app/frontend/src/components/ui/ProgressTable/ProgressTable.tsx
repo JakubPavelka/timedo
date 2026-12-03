@@ -6,12 +6,12 @@ import styles from './ProgressTable.module.scss';
 
 export type UsedIn = 'tags' | 'projects' | 'other';
 
-type ProgressTableProps = {
-    items: ProgressTableItem[];
+type ProgressTableProps<T extends ProgressTableItem> = {
+    items: T[];
     usedIn: UsedIn;
-    onItemClick: (item: ProgressTableItem) => void;
-    onItemEdit: (item: ProgressTableItem) => void;
-    onItemDelete: (item: ProgressTableItem) => void;
+    onItemClick: (item: T) => void;
+    onItemEdit: (item: T) => void;
+    onItemDelete: (item: T) => void;
     onAddClick: () => void;
 };
 
@@ -21,7 +21,9 @@ const addLabelKey: Record<UsedIn, string> = {
     other: '',
 };
 
-export const ProgressTable = (props: ProgressTableProps) => {
+export const ProgressTable = <T extends ProgressTableItem>(
+    props: ProgressTableProps<T>
+) => {
     const { t } = useTranslation();
 
     return (
