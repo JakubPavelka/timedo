@@ -54,7 +54,13 @@ export const ProgressTableRow = (props: ProgressTableRowProps) => {
                     style={{ backgroundColor: props.color }}
                     className={styles.ProgressTable__dot}
                 />
-                <p className={styles.ProgressTable__rowText}>{props.label}</p>
+                <button
+                    type={'button'}
+                    className={styles.ProgressTable__rowLink}
+                    onClick={props.onClick}
+                >
+                    {props.label}
+                </button>
             </div>
             <div
                 className={clsx(
