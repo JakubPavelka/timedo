@@ -452,7 +452,7 @@
         },
         "Empty": {
             "title": "Zatím nemáte žádný projekt",
-            "description": "Projekt seskupí úkoly a odpracovaný čas, třeba podle klienta nebo oblasti. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na něm strávili.",
+            "description": "Projekt seskupí úkoly a odpracovaný čas, třeba podle klienta nebo oblasti. U každého pak uvidíte, kolik úkolů je hotových a kolik času jste na něm strávili.",
             "button": "Vytvořit první projekt"
         }
     },
@@ -482,7 +482,7 @@
         },
         "Empty": {
             "title": "Zatím nemáte žádný tag",
-            "description": "Tag označí úkoly napříč projekty, třeba „schůzka“ nebo „bug“, a podle něj si je vyfiltrujete. U každého pak uvidíte, kolik úkolů je hotových a kolik hodin jste na nich strávili.",
+            "description": "Tag označí úkoly napříč projekty, třeba „schůzka“ nebo „bug“, a podle něj si je vyfiltrujete. U každého pak uvidíte, kolik úkolů je hotových a kolik času jste na nich strávili.",
             "button": "Vytvořit první tag"
         }
     },

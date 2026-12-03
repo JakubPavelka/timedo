@@ -450,7 +450,7 @@
         },
         "Empty": {
             "title": "You don't have any projects yet",
-            "description": "A project groups tasks and tracked time, for example by client or area. For each one, you'll see how many tasks are done and how many hours you've spent on it.",
+            "description": "A project groups tasks and tracked time, for example by client or area. For each one, you'll see how many tasks are done and how much time you've spent on it.",
             "button": "Create first project"
         }
     },
@@ -480,7 +480,7 @@
         },
         "Empty": {
             "title": "You don't have any tags yet",
-            "description": "A tag labels tasks across projects, for example “meeting” or “bug”, and lets you filter them. For each one, you'll see how many tasks are done and how many hours you've spent on them.",
+            "description": "A tag labels tasks across projects, for example “meeting” or “bug”, and lets you filter them. For each one, you'll see how many tasks are done and how much time you've spent on them.",
             "button": "Create first tag"
         }
     },
