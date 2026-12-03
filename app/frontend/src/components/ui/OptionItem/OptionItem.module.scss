@@ -4,9 +4,12 @@
 
 .OptionItem {
     @include layout.spaceBetweenY;
-    padding: 16px 8px;
+    padding-block: 12px;
     gap: 16px;
-    border-bottom: 1px solid var(--border);
+
+    &:first-child {
+        padding-top: 0;
+    }
 
     &.--stackMobile {
         @include breakpoints.mobile {

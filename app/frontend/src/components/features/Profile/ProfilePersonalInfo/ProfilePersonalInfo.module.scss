@@ -1,35 +1,36 @@
 @use 'styles/mixins/layout';
-@use 'styles/typography';
+@use 'styles/mixins/breakpoints';
 
-.ProfilePersonalInfo {
-    @include layout.flexColumn;
-    width: 100%;
-}
-
-.ProfilePersonalInfo__actions {
-    @include layout.centerY;
+.ProfilePersonalInfo__layout {
+    display: flex;
+    align-items: flex-start;
     gap: 16px;
-}
 
-.ProfilePersonalInfo__actionButton,
-.ProfilePersonalInfo__cancelButton {
-    @include typography.text-sm(var(--accent-text));
-    font-weight: 600;
-    background-color: transparent;
-    cursor: pointer;
-    transition: opacity 0.2s;
-
-    &:hover {
-        opacity: 0.75;
-    }
-
-    &:disabled {
-        opacity: 0.5;
-        cursor: not-allowed;
+    @include breakpoints.mobile {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
 
-.ProfilePersonalInfo__cancelButton {
-    color: var(--text-2);
-    font-weight: 400;
+.ProfilePersonalInfo__form {
+    flex: 1;
+    min-width: 0;
+}
+
+.ProfilePersonalInfo__button {
+    padding: 6px 14px;
+    flex-shrink: 0;
+}
+
+.ProfilePersonalInfo__formActions {
+    @include layout.centerY;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+
+    @include breakpoints.mobile {
+        > * {
+            flex: 1;
+        }
+    }
 }

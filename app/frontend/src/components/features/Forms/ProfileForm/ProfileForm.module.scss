@@ -14,11 +14,14 @@ $error-spacing: 6px;
 
 .ProfileForm__row {
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-columns: 140px minmax(0, 1fr);
     align-items: start;
     gap: 16px;
-    padding: 16px 8px;
-    border-bottom: 1px solid var(--border);
+    padding-block: 10px;
+
+    &:first-child {
+        padding-top: 0;
+    }
 
     @include breakpoints.mobile {
         grid-template-columns: 96px minmax(0, 1fr);
