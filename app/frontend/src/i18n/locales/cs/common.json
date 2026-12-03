@@ -417,9 +417,20 @@
     "ProgressCard": {
         "done": "{{tasksDone}}/{{allTasks}} hotovo"
     },
+    "ProgressTable": {
+        "name": "Název",
+        "tasks": "Úkoly",
+        "worked": "Odpracováno",
+        "noTasks": "Žádné úkoly",
+        "taskCount_one": "{{count}} úkol",
+        "taskCount_few": "{{count}} úkoly",
+        "taskCount_many": "{{count}} úkolu",
+        "taskCount_other": "{{count}} úkolů"
+    },
     "Projects": {
         "projects": "Projekty",
         "newProject": "Nový projekt",
+        "addProject": "Přidat projekt",
         "CreateModal": {
             "title": "Vytvořit projekt",
             "description": "Pojmenuj projekt a vyber barvu.",
@@ -449,6 +460,7 @@
     "Tags": {
         "tags": "Tagy",
         "newTag": "Nový tag",
+        "addTag": "Přidat tag",
         "CreateModal": {
             "title": "Vytvořit tag",
             "description": "Pojmenuj tag a vyber barvu.",
