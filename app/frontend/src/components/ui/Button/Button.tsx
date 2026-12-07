@@ -5,7 +5,13 @@ import clsx from 'clsx';
 import { Spinner } from '../Spinner/Spinner';
 
 type ButtonVariant =
-    'primary' | 'secondary' | 'outline' | 'danger' | 'outline-danger' | 'outline-success';
+    | 'primary'
+    | 'secondary'
+    | 'outline'
+    | 'ghost'
+    | 'danger'
+    | 'outline-danger'
+    | 'outline-success';
 
 type ButtonProps = {
     havePlayIcon?: boolean;

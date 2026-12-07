@@ -47,6 +47,17 @@
     }
 }
 
+.Button--ghost {
+    background-color: transparent;
+    color: var(--text);
+    padding-inline: 12px;
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--surface-2);
+    }
+}
+
 .Button--danger {
     background-color: var(--danger);
     color: var(--white);
