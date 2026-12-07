@@ -95,6 +95,17 @@ export const TaskHeader = (props: TaskHeader) => {
         });
     };
 
+    const handleClearFilters = () => {
+        navigate({
+            search: (prev) => ({
+                ...prev,
+                priority: undefined,
+                project: undefined,
+                tag: undefined,
+            }),
+        });
+    };
+
     const handleStatusChange = (nextStatus: string | undefined) => {
         navigate({ search: (prev) => ({ ...prev, status: nextStatus }) });
     };
@@ -189,7 +200,11 @@ export const TaskHeader = (props: TaskHeader) => {
                         />
                     </div>
 
-                    <Filter align={'right'} activeFilters={activeFilters}>
+                    <Filter
+                        align={'right'}
+                        activeFilters={activeFilters}
+                        onClear={handleClearFilters}
+                    >
                         <div className={styles.TaskHeader__filterMenu}>
                             <p className={styles.TaskHeader__filterTitle}>
                                 {t('Task.Modal.priority')}

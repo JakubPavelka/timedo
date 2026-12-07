@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ListFilter } from 'lucide-react';
+import { ListFilter, X } from 'lucide-react';
 import { Button } from '../Button/Button';
 import { Popover } from '../Popover/Popover';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +11,7 @@ type FilterProps = {
     align?: 'left' | 'right' | 'middle';
     activeFilters?: number;
     className?: string;
+    onClear?: () => void;
 };
 
 export const Filter = ({
@@ -18,6 +19,7 @@ export const Filter = ({
     align = 'left',
     activeFilters = 0,
     className,
+    onClear,
 }: FilterProps) => {
     const { t } = useTranslation();
     const hasActiveFilters = activeFilters > 0;
@@ -44,6 +46,21 @@ export const Filter = ({
             }
         >
             {children}
+            {hasActiveFilters && onClear && (
+                <div className={styles.Filter__footer}>
+                    <Button
+                        fullWidth
+                        variant={'ghost'}
+                        className={styles.Filter__clearButton}
+                        onClick={onClear}
+                    >
+                        <span className={styles.Filter__clearLabel}>
+                            <X width={14} height={14} />
+                            {t('Task.Filter.cancelFilter')}
+                        </span>
+                    </Button>
+                </div>
+            )}
         </Popover>
     );
 };
