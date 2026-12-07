@@ -36,14 +36,7 @@ export const Tabs = (props: TabsProps) => (
                     >
                         {tab.label}
                     </span>
-                    <span
-                        className={clsx(
-                            styles.Tabs__count,
-                            tab.isActive && styles['Tabs__count--active']
-                        )}
-                    >
-                        {tab.count}
-                    </span>
+                    <span className={styles.Tabs__count}>{tab.count}</span>
                 </button>
             );
         })}

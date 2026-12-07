@@ -8,8 +8,9 @@
 }
 
 .Tabs__tab {
-    @include layout.centerY;
     @include components.button-reset;
+    display: flex;
+    align-items: baseline;
     padding-block: 4px;
     gap: 4px;
     cursor: pointer;
@@ -50,10 +51,6 @@
 }
 
 .Tabs__count {
-    @include typography.text-md(var(--text-2));
-    transition: color 0.3s;
-
-    &--active {
-        color: var(--text);
-    }
+    @include typography.text-sm(var(--text-2));
+    font-variant-numeric: tabular-nums;
 }
