@@ -5,7 +5,7 @@ import {
     useQueryClient,
 } from '@tanstack/react-query';
 import { taskApi } from '@/api/task/task.api';
-import { useTaskStore, type Task } from '@/store/taskStore';
+import type { Task } from '@/store/taskStore';
 import type {
     UpdateTaskData,
     UpdateTasksData,
@@ -32,23 +32,10 @@ export const useGetTasks = (
     search: string | undefined,
     tag: string[] | undefined
 ) => {
-    const setTasks = useTaskStore((s) => s.setTasks);
-
     return useQuery({
         queryKey: ['tasks', limit, offset, priority, status, project, search, tag],
-        queryFn: async () => {
-            const { tasks, total, statusCounts } = await taskApi.getTasks(
-                limit,
-                offset,
-                priority,
-                status,
-                project,
-                search,
-                tag
-            );
-            setTasks(tasks);
-            return { tasks, total, statusCounts };
-        },
+        queryFn: () =>
+            taskApi.getTasks(limit, offset, priority, status, project, search, tag),
         placeholderData: keepPreviousData,
         retry: false,
     });

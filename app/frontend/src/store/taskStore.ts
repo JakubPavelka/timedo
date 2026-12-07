@@ -1,4 +1,3 @@
-import { create } from 'zustand';
 import type { Status, Priority } from '@timedo/shared/src/schemas/taskSchema';
 
 export type Task = {
@@ -26,13 +25,3 @@ export type Task = {
     workedTime: number;
     estimatedTime: number | null;
 };
-
-type TaskStore = {
-    tasks: Task[];
-    setTasks: (tasks: Task[]) => void;
-};
-
-export const useTaskStore = create<TaskStore>()((set) => ({
-    tasks: [],
-    setTasks: (tasks) => set({ tasks }),
-}));

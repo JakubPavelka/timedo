@@ -6,6 +6,7 @@ import type {
     UpdateTaskData,
     UpdateTasksData,
 } from '@timedo/shared/src/schemas/taskSchema';
+import type { Task } from '@/store/taskStore';
 
 export type StatusCounts = Record<'ACTIVE' | 'TODO' | 'DONE', number>;
 
@@ -35,7 +36,7 @@ export const taskApi = {
                 params: { limit, offset, priority, status, project, search, tag },
             });
             return {
-                tasks: response.data.data,
+                tasks: response.data.data as Task[],
                 total: response.data.total as number,
                 statusCounts: response.data.statusCounts as StatusCounts,
             };
