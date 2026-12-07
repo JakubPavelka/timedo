@@ -218,6 +218,8 @@
         },
         "newTask": "Nový úkol",
         "selectAll": "Vybrat vše",
+        "select": "Vybrat",
+        "deselect": "Zrušit výběr",
         "actions": "Hromadná akce ({{count}})",
         "Priority": {
             "lowPriority": "Nízká priorita",

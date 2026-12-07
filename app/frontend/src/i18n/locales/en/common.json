@@ -218,6 +218,8 @@
         },
         "newTask": "New task",
         "selectAll": "Select all",
+        "select": "Select",
+        "deselect": "Deselect",
         "actions": "Bulk actions",
         "Priority": {
             "lowPriority": "Low priority",
