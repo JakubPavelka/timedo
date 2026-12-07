@@ -1,13 +1,12 @@
+import clsx from 'clsx';
 import { TaskHeader } from '@/components/features/Task/TaskHeader/TaskHeader';
 import { NewTaskDialog } from '@/components/features/Task/NewTaskDialog/NewTaskDialog';
 import { useEffect, useState } from 'react';
 import { useGetTasks } from '@/hooks/api/useTask';
-import { useDelayedPending } from '@/hooks/useDelayedPending';
 import { useNewTaskModal } from '@/hooks/useNewTaskModal';
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import { useTranslation } from 'react-i18next';
-import { useTaskStore } from '@/store/taskStore';
 import { TaskListItem } from '@/components/features/Task/TaskListItem/TaskListItem';
 import { TaskListItemSkeleton } from '@/components/features/Task/TaskListItemSkeleton/TaskListItemSkeleton';
 import { Link, useNavigate } from '@tanstack/react-router';
@@ -31,7 +30,6 @@ export const TaskView = () => {
         handleCreateTask,
     } = useNewTaskModal();
     const [selectedTaskIds, setSelectedTaskIds] = useState<Set<string>>(new Set());
-    const tasks = useTaskStore((s) => s.tasks);
     const { mutate: createTimeEntry } = useCreateTimeEntry();
     const { priority, status, project, search, tag, offset, limit } = Route.useSearch();
     const priorityFilter = priority ? priority.split(',') : undefined;
@@ -55,8 +53,8 @@ export const TaskView = () => {
         search,
         tagFilter
     );
-    const isPending = isFirstLoad || isPlaceholderData;
-    const showSkeleton = useDelayedPending(isPending);
+    const tasks = data?.tasks ?? [];
+    const isRefreshingList = isPlaceholderData;
     const total = data?.total ?? 0;
     const statusCounts = data?.statusCounts;
     const currentPage = Math.floor(currentOffset / currentLimit) + 1;
@@ -64,11 +62,11 @@ export const TaskView = () => {
     const lastPageOffset = (maxPage - 1) * currentLimit;
 
     useEffect(() => {
-        if (isPending || currentOffset <= lastPageOffset) {
+        if (isFirstLoad || isRefreshingList || currentOffset <= lastPageOffset) {
             return;
         }
         navigate({ search: (prev) => ({ ...prev, offset: lastPageOffset }) });
-    }, [isPending, currentOffset, lastPageOffset, navigate]);
+    }, [isFirstLoad, isRefreshingList, currentOffset, lastPageOffset, navigate]);
 
     const visibleSelectedTaskIds = new Set(
         tasks.filter((task) => selectedTaskIds.has(task.id)).map((task) => task.id)
@@ -148,14 +146,20 @@ export const TaskView = () => {
                 onUnselectAll={handleUnselectAll}
                 statusCounts={statusCounts}
             />
-            {showSkeleton ? (
+            {isFirstLoad ? (
                 <div className={styles.TaskView__tasksWrapper}>
                     {Array.from({ length: currentLimit }).map((_, index) => (
                         <TaskListItemSkeleton key={index} />
                     ))}
                 </div>
-            ) : isPending ? null : tasks.length > 0 ? (
-                <div className={styles.TaskView__tasksWrapper}>
+            ) : tasks.length > 0 ? (
+                <div
+                    className={clsx(
+                        styles.TaskView__tasksWrapper,
+                        isRefreshingList && styles['TaskView__tasksWrapper--refreshing']
+                    )}
+                    aria-busy={isRefreshingList}
+                >
                     {tasks.map((task) => (
                         <Link
                             className={styles.TaskView__taskLink}

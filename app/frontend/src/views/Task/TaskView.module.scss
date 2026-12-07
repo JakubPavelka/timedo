@@ -13,9 +13,16 @@
     gap: 4px;
     margin-block: 16px;
 
+    transition: opacity 0.2s;
+
     @include breakpoints.mobile {
         margin-block: 8px;
     }
+}
+
+.TaskView__tasksWrapper--refreshing {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 .TaskView__taskLink:hover {

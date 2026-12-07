@@ -11,7 +11,6 @@ import {
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Route } from '@/routes/dashboard/tasks/$taskId';
 import { useDeleteTask, useGetTask, useUpdateTask } from '@/hooks/api/useTask';
-import { useDelayedPending } from '@/hooks/useDelayedPending';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/Button/Button';
@@ -46,7 +45,6 @@ export const TaskDetailView = () => {
     const setTimerMode = useTimerMode((s) => s.setTimerMode);
     const { data: task, isPending, error, refetch, isFetching } = useGetTask(taskId);
     const isNotFound = error instanceof ApiError && error.code === 'TASK_NOT_FOUND';
-    const showSkeleton = useDelayedPending(isPending, 150);
     const { mutate: deleteTask, isPending: isDeleting } = useDeleteTask(taskId);
     const { mutate: updateTask } = useUpdateTask(taskId);
     const { mutate: createTimeEntry } = useCreateTimeEntry();
@@ -96,12 +94,8 @@ export const TaskDetailView = () => {
         );
     };
 
-    if (showSkeleton) {
-        return <TaskDetailSkeleton />;
-    }
-
     if (isPending) {
-        return null;
+        return <TaskDetailSkeleton />;
     }
 
     const isDone = task?.status === 'DONE';
