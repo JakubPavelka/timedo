@@ -1,4 +1,9 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+    keepPreviousData,
+    useMutation,
+    useQuery,
+    useQueryClient,
+} from '@tanstack/react-query';
 import { taskApi } from '@/api/task/task.api';
 import { useTaskStore, type Task } from '@/store/taskStore';
 import type {
@@ -32,7 +37,7 @@ export const useGetTasks = (
     return useQuery({
         queryKey: ['tasks', limit, offset, priority, status, project, search, tag],
         queryFn: async () => {
-            const { tasks, total } = await taskApi.getTasks(
+            const { tasks, total, statusCounts } = await taskApi.getTasks(
                 limit,
                 offset,
                 priority,
@@ -42,8 +47,9 @@ export const useGetTasks = (
                 tag
             );
             setTasks(tasks);
-            return { tasks, total };
+            return { tasks, total, statusCounts };
         },
+        placeholderData: keepPreviousData,
         retry: false,
     });
 };

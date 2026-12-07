@@ -135,16 +135,17 @@ const getTasks = async (req: Request, res: Response) => {
               ).map((task) => task.id)
             : undefined;
 
-        const where = {
+        const countsWhere = {
             userId: req.user!.id,
             ...(priority?.length && { priority: { in: priority } }),
-            ...(status && { status }),
             ...(project?.length && { projectId: { in: project } }),
             ...(tag?.length && { tags: { some: { id: { in: tag } } } }),
             ...(matchingTaskIds && { id: { in: matchingTaskIds } }),
         };
 
-        const [tasks, total] = await Promise.all([
+        const where = { ...countsWhere, ...(status && { status }) };
+
+        const [tasks, total, statusGroups] = await Promise.all([
             prisma.task.findMany({
                 where,
                 orderBy: { createdAt: 'desc' },
@@ -182,6 +183,11 @@ const getTasks = async (req: Request, res: Response) => {
                 },
             }),
             prisma.task.count({ where }),
+            prisma.task.groupBy({
+                by: ['status'],
+                where: countsWhere,
+                _count: { _all: true },
+            }),
         ]);
 
         const taskIds = tasks.map((task) => task.id);
@@ -203,9 +209,14 @@ const getTasks = async (req: Request, res: Response) => {
             workedTime: workedTimeMap.get(task.id) ?? 0,
         }));
 
+        const statusCounts = { ACTIVE: 0, TODO: 0, DONE: 0 };
+        for (const group of statusGroups) {
+            statusCounts[group.status] = group._count._all;
+        }
+
         return res
             .status(200)
-            .json({ status: 'success', data: tasksWithWorkedTime, total });
+            .json({ status: 'success', data: tasksWithWorkedTime, total, statusCounts });
     } catch (err) {
         req.log.error(err, 'Failed to get tasks');
         return res.status(500).json({ message: 'Failed to get tasks' });
@@ -265,7 +276,9 @@ const getTask = async (req: Request, res: Response) => {
         ]);
 
         if (!task || task.userId !== req.user!.id) {
-            return res.status(404).json({ message: 'Task not found', code: 'TASK_NOT_FOUND' });
+            return res
+                .status(404)
+                .json({ message: 'Task not found', code: 'TASK_NOT_FOUND' });
         }
 
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
