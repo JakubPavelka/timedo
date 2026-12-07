@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import { useTaskStore } from '@/store/taskStore';
 import { TaskListItem } from '@/components/features/Task/TaskListItem/TaskListItem';
 import { TaskListItemSkeleton } from '@/components/features/Task/TaskListItemSkeleton/TaskListItemSkeleton';
-import { Checkbox } from '@/components/ui/Checkbox/Checkbox';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Route } from '@/routes/dashboard/tasks/index';
 import { FilePlus2, Plus } from 'lucide-react';
@@ -20,6 +19,7 @@ import { useCreateTimeEntry } from '@/hooks/api/useTimeEntry';
 import { EntryType } from '@timedo/shared/src/schemas/timeEntrySchema';
 import { useTimerMode } from '@/hooks/useTimerMode';
 import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
 import styles from './TaskView.module.scss';
 
 export const TaskView = () => {
@@ -42,7 +42,11 @@ export const TaskView = () => {
     const setTimerMode = useTimerMode((s) => s.setTimerMode);
     const currentLimit = limit ?? 10;
     const currentOffset = offset ?? 0;
-    const { isPending, data } = useGetTasks(
+    const {
+        isPending: isFirstLoad,
+        isPlaceholderData,
+        data,
+    } = useGetTasks(
         currentLimit,
         currentOffset,
         priorityFilter,
@@ -51,8 +55,10 @@ export const TaskView = () => {
         search,
         tagFilter
     );
+    const isPending = isFirstLoad || isPlaceholderData;
     const showSkeleton = useDelayedPending(isPending);
     const total = data?.total ?? 0;
+    const statusCounts = data?.statusCounts;
     const currentPage = Math.floor(currentOffset / currentLimit) + 1;
     const maxPage = Math.max(Math.ceil(total / currentLimit), 1);
     const lastPageOffset = (maxPage - 1) * currentLimit;
@@ -124,10 +130,23 @@ export const TaskView = () => {
 
     return (
         <div className={styles.TaskView}>
+            <PageHeader
+                title={t('Sidebar.tasks')}
+                rightActions={
+                    <Button onClick={openModal}>
+                        <span className={styles.TaskView__buttonWrapper}>
+                            <Plus width={16} height={16} />
+                            <span>{t('Task.newTask')}</span>
+                        </span>
+                    </Button>
+                }
+            />
             <TaskHeader
-                onNewTaskClick={openModal}
                 selectedTasks={visibleSelectedTaskIds}
+                allTasksSelected={allTasksSelected}
+                onToggleSelectAll={handleToggleSelectAll}
                 onUnselectAll={handleUnselectAll}
+                statusCounts={statusCounts}
             />
             {showSkeleton ? (
                 <div className={styles.TaskView__tasksWrapper}>
@@ -136,39 +155,31 @@ export const TaskView = () => {
                     ))}
                 </div>
             ) : isPending ? null : tasks.length > 0 ? (
-                <>
-                    <Checkbox
-                        className={styles.TaskView__selectAllWrapper}
-                        label={t('Task.selectAll')}
-                        checked={allTasksSelected}
-                        onChange={handleToggleSelectAll}
-                    />
-                    <div className={styles.TaskView__tasksWrapper}>
-                        {tasks.map((task) => (
-                            <Link
-                                className={styles.TaskView__taskLink}
-                                key={task.id}
-                                to={task.id}
-                                search={(prev) => prev}
-                            >
-                                <TaskListItem
-                                    id={task.id}
-                                    priority={task.priority}
-                                    status={task.status}
-                                    title={task.title}
-                                    project={task.project ?? undefined}
-                                    tags={task.tags}
-                                    selected={selectedTaskIds.has(task.id)}
-                                    isTracked={task.isTracked}
-                                    workedTime={task.workedTime}
-                                    estimatedTime={task.estimatedTime}
-                                    onSelectChange={handleSelectChange}
-                                    onTrackClick={handleTrackClick}
-                                />
-                            </Link>
-                        ))}
-                    </div>
-                </>
+                <div className={styles.TaskView__tasksWrapper}>
+                    {tasks.map((task) => (
+                        <Link
+                            className={styles.TaskView__taskLink}
+                            key={task.id}
+                            to={task.id}
+                            search={(prev) => prev}
+                        >
+                            <TaskListItem
+                                id={task.id}
+                                priority={task.priority}
+                                status={task.status}
+                                title={task.title}
+                                project={task.project ?? undefined}
+                                tags={task.tags}
+                                selected={selectedTaskIds.has(task.id)}
+                                isTracked={task.isTracked}
+                                workedTime={task.workedTime}
+                                estimatedTime={task.estimatedTime}
+                                onSelectChange={handleSelectChange}
+                                onTrackClick={handleTrackClick}
+                            />
+                        </Link>
+                    ))}
+                </div>
             ) : (
                 <div className={styles.TaskView__emptyWrapper}>
                     <EmptyState

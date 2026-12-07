@@ -1,7 +1,6 @@
 import { Input } from '@/components/ui/Input/Input';
-import { SegmentedControl } from '@/components/ui/SegmentedControl/SegmentedControl';
 import { Button } from '@/components/ui/Button/Button';
-import { Plus, Search, Trash2, X } from 'lucide-react';
+import { Search, Trash2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Filter } from '@/components/ui/Filter/Filter';
 import { useProjectStore } from '@/store/projectStore';
@@ -17,12 +16,16 @@ import { getErrorMessage } from '@/utils/getErrorMessage';
 import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
 import { BulkActionsMenu } from '@/components/features/Task/BulkActionsMenu/BulkActionsMenu';
 import { useTagStore } from '@/store/tagStore';
+import { Tabs, type TabItem } from '@/components/ui/Tabs/Tabs';
+import type { StatusCounts } from '@/api/task/task.api';
 import styles from './TaskHeader.module.scss';
 
 type TaskHeader = {
-    onNewTaskClick: () => void;
     selectedTasks: Set<string>;
+    allTasksSelected: boolean;
+    onToggleSelectAll: () => void;
     onUnselectAll: () => void;
+    statusCounts: StatusCounts | undefined;
 };
 
 export const TaskHeader = (props: TaskHeader) => {
@@ -116,25 +119,36 @@ export const TaskHeader = (props: TaskHeader) => {
         });
     }, [debouncedSearch, navigate]);
 
-    const statusSegmentedData = [
+    const counts = props.statusCounts;
+    const allCount = counts ? counts.ACTIVE + counts.TODO + counts.DONE : 0;
+
+    const tabItems: TabItem[] = [
         {
-            title: t('Task.Status.all'),
+            id: 'ALL',
+            label: t('Task.Status.all'),
             isActive: status === undefined,
+            count: allCount,
             onClick: () => handleStatusChange(undefined),
         },
         {
-            title: t('Task.Status.active'),
+            id: 'ACTIVE',
+            label: t('Task.Status.active'),
             isActive: status === 'ACTIVE',
+            count: counts?.ACTIVE ?? 0,
             onClick: () => handleStatusChange('ACTIVE'),
         },
         {
-            title: t('Task.Status.todo'),
+            id: 'TODO',
+            label: t('Task.Status.todo'),
             isActive: status === 'TODO',
+            count: counts?.TODO ?? 0,
             onClick: () => handleStatusChange('TODO'),
         },
         {
-            title: t('Task.Status.done'),
+            id: 'DONE',
+            label: t('Task.Status.done'),
             isActive: status === 'DONE',
+            count: counts?.DONE ?? 0,
             onClick: () => handleStatusChange('DONE'),
         },
     ];
@@ -153,7 +167,9 @@ export const TaskHeader = (props: TaskHeader) => {
     return (
         <>
             <div className={styles.TaskHeader}>
-                <div className={styles.TaskHeader__leftSide}>
+                <Tabs tabs={tabItems} />
+
+                <div className={styles.TaskHeader__rightSide}>
                     <div className={styles.TaskHeader__searchInput}>
                         <Input
                             id={'task-search'}
@@ -173,14 +189,7 @@ export const TaskHeader = (props: TaskHeader) => {
                         />
                     </div>
 
-                    <div className={styles.TaskHeader__statusWrapper}>
-                        <SegmentedControl items={statusSegmentedData} />
-                    </div>
-
-                    <Filter
-                        className={styles.TaskHeader__filterWrapper}
-                        activeFilters={activeFilters}
-                    >
+                    <Filter align={'right'} activeFilters={activeFilters}>
                         <div className={styles.TaskHeader__filterMenu}>
                             <p className={styles.TaskHeader__filterTitle}>
                                 {t('Task.Modal.priority')}
@@ -316,15 +325,17 @@ export const TaskHeader = (props: TaskHeader) => {
                             )}
                         </div>
                     </Filter>
-                </div>
 
-                <div className={styles.TaskHeader__rightSide}>
+                    <Button variant={'ghost'} onClick={props.onToggleSelectAll}>
+                        {props.allTasksSelected ? t('Task.deselect') : t('Task.select')}
+                    </Button>
+
                     {props.selectedTasks.size > 0 && (
                         <Popover
                             ref={bulkActionsPopoverRef}
                             align={'right'}
                             trigger={
-                                <Button variant={'outline'}>
+                                <Button variant={'ghost'}>
                                     <span className={styles.TaskHeader__buttonWrapper}>
                                         {t('Task.actions', {
                                             count: props.selectedTasks.size,
@@ -341,15 +352,6 @@ export const TaskHeader = (props: TaskHeader) => {
                             />
                         </Popover>
                     )}
-                    <Button
-                        onClick={props.onNewTaskClick}
-                        className={styles.TaskHeader__newTaskButton}
-                    >
-                        <span className={styles.TaskHeader__buttonWrapper}>
-                            <Plus width={16} height={16} />
-                            <span>{t('Task.newTask')}</span>
-                        </span>
-                    </Button>
                 </div>
             </div>
             {showDeleteModal && (
