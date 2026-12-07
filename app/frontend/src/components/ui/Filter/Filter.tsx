@@ -28,8 +28,8 @@ export const Filter = ({
             className={className}
             trigger={
                 <Button
+                    variant={'ghost'}
                     className={clsx(hasActiveFilters && styles.Filter__activeButton)}
-                    variant={'outline'}
                 >
                     <span className={styles.Filter__buttonWrapper}>
                         <ListFilter width={16} height={16} />

@@ -4,11 +4,9 @@
 .Filter__buttonWrapper {
     @include layout.centerXY;
     gap: 8px;
-    font-weight: 400;
 }
 
 .Filter__activeButton {
-    border-color: var(--accent-text);
     color: var(--accent-text);
 }
 
