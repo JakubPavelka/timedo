@@ -30,7 +30,7 @@ export const ProjectsView = () => {
     const [deletingProjectId, setDeletingProjectId] = useState<string | null>(null);
     const [editingProject, setEditingProject] = useState<ProjectWithTasks | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
-    const { data: projects } = useGetProjectsWithTasks();
+    const { data: projects, isPending } = useGetProjectsWithTasks();
     const { mutate: deleteProject, isPending: isDeleting } = useDeleteProject();
     const { mutate: updateProject } = useUpdateProject();
     const { mutate: createProject } = useCreateProject();
@@ -114,6 +114,7 @@ export const ProjectsView = () => {
                     />
                 ) : (
                     <ProgressTable
+                        isLoading={isPending}
                         items={projects ?? []}
                         usedIn={'projects'}
                         onItemClick={(p) => handleProjectClick(p.id)}

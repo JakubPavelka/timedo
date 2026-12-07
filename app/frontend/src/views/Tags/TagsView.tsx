@@ -27,7 +27,7 @@ export const TagsView = () => {
     const [deletingTagId, setDeletingTagId] = useState<string | null>(null);
     const [editingTag, setEditingTag] = useState<TagWithTasks | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
-    const { data: tags } = useGetTagsWithTasks();
+    const { data: tags, isPending } = useGetTagsWithTasks();
     const { mutate: deleteTag, isPending: isDeleting } = useDeleteTag();
     const { mutate: updateTag } = useUpdateTag();
     const { mutate: createTag } = useCreateTag();
@@ -112,6 +112,7 @@ export const TagsView = () => {
                     />
                 ) : (
                     <ProgressTable
+                        isLoading={isPending}
                         items={tags ?? []}
                         usedIn={'tags'}
                         onItemClick={(tag) => handleTagClick(tag.id)}
