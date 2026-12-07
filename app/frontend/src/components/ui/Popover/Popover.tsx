@@ -9,13 +9,21 @@ import {
 } from 'react';
 import clsx from 'clsx';
 import { AnimatePresence, motion } from 'motion/react';
+import {
+    autoUpdate,
+    flip,
+    offset,
+    shift,
+    useFloating,
+    type Placement,
+} from '@floating-ui/react-dom';
 import styles from './Popover.module.scss';
 
 type PopoverProps = {
     trigger: ReactNode;
     children: ReactNode;
-    align?: 'left' | 'right' | 'middle';
-    side?: 'top' | 'bottom';
+    align?: Align;
+    side?: Side;
     className?: string;
     triggerClassName?: string;
     contentClassName?: string;
@@ -28,7 +36,27 @@ export type PopoverHandle = {
     close: () => void;
 };
 
-const getPanelAnimation = (side: 'top' | 'bottom') => {
+type Align = 'left' | 'right' | 'middle';
+type Side = 'top' | 'bottom';
+
+const VIEWPORT_PADDING = 8;
+
+const toPlacement = (side: Side, align: Align): Placement => {
+    if (align === 'middle') {
+        return side;
+    }
+    return `${side}-${align === 'left' ? 'start' : 'end'}`;
+};
+
+const fromPlacement = (placement: Placement): { side: Side; align: Align } => {
+    const [side, alignment] = placement.split('-');
+    return {
+        side: side === 'top' ? 'top' : 'bottom',
+        align: alignment === 'start' ? 'left' : alignment === 'end' ? 'right' : 'middle',
+    };
+};
+
+const getPanelAnimation = (side: Side) => {
     const y = side === 'top' ? 4 : -4;
 
     return {
@@ -54,6 +82,25 @@ export const Popover = ({
     const [isOpen, setIsOpen] = useState(false);
     const wrapperRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLDivElement>(null);
+    const [referenceEl, setReferenceEl] = useState<HTMLDivElement | null>(null);
+    const [floatingEl, setFloatingEl] = useState<HTMLDivElement | null>(null);
+    const { floatingStyles, placement } = useFloating({
+        open: isOpen,
+        elements: { reference: referenceEl, floating: floatingEl },
+        placement: toPlacement(side, align),
+        middleware: [
+            offset(6),
+            flip({ padding: VIEWPORT_PADDING }),
+            shift({ padding: VIEWPORT_PADDING }),
+        ],
+        whileElementsMounted: autoUpdate,
+    });
+    const finalPosition = fromPlacement(placement);
+
+    const setTriggerRef = useCallback((node: HTMLDivElement | null) => {
+        triggerRef.current = node;
+        setReferenceEl(node);
+    }, []);
 
     const updateOpen = useCallback(
         (open: boolean) => {
@@ -105,7 +152,7 @@ export const Popover = ({
     return (
         <div className={clsx(styles.Popover, className)} ref={wrapperRef}>
             <div
-                ref={triggerRef}
+                ref={setTriggerRef}
                 className={clsx(styles.Popover__trigger, triggerClassName)}
                 role={'button'}
                 tabIndex={0}
@@ -119,21 +166,18 @@ export const Popover = ({
             <AnimatePresence>
                 {isOpen && (
                     <div
-                        className={clsx(
-                            styles.Popover__content,
-                            styles[`Popover__content--${align}`],
-                            styles[`Popover__content--${side}`],
-                            contentClassName
-                        )}
+                        ref={setFloatingEl}
+                        style={floatingStyles}
+                        className={clsx(styles.Popover__content, contentClassName)}
                     >
                         <motion.div
                             className={clsx(
                                 styles.Popover__panel,
-                                styles[`Popover__panel--${align}`],
-                                styles[`Popover__panel--${side}`],
+                                styles[`Popover__panel--${finalPosition.align}`],
+                                styles[`Popover__panel--${finalPosition.side}`],
                                 panelClassName
                             )}
-                            {...getPanelAnimation(side)}
+                            {...getPanelAnimation(finalPosition.side)}
                         >
                             {children}
                         </motion.div>
