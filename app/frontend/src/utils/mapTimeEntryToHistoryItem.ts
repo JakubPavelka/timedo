@@ -12,6 +12,10 @@ export const mapTimeEntryToHistoryItem = (
     locale: string
 ): FocusTimeEntryHistoryItemProps => {
     const startedAt = toLocalDateTime(entry.startedAt, locale);
+    const endedAt = entry.endedAt ? toLocalDateTime(entry.endedAt, locale) : undefined;
+    const endDayOffset = endedAt
+        ? Math.round(endedAt.startOf('day').diff(startedAt.startOf('day'), 'days').days)
+        : 0;
 
     return {
         id: entry.id,
@@ -21,12 +25,8 @@ export const mapTimeEntryToHistoryItem = (
         project: entry.task?.project ?? undefined,
         date: formatDateGroup(startedAt, t),
         timeStartedAt: startedAt.toLocaleString(DateTime.TIME_SIMPLE),
-        timeTracked: `+${formatDurationShort(entry.duration ?? 0)}`,
-        taskTotalTime: entry.task
-            ? formatDurationShort(entry.task.workedTime)
-            : undefined,
-        taskEstimatedTime: entry.task?.estimatedTime
-            ? formatDurationShort(entry.task.estimatedTime)
-            : undefined,
+        timeEndedAt: endedAt?.toLocaleString(DateTime.TIME_SIMPLE),
+        endDayOffset,
+        timeTracked: formatDurationShort(entry.duration ?? 0),
     };
 };
