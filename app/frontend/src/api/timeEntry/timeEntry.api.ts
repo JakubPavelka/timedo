@@ -2,9 +2,21 @@ import axios from 'axios';
 import { apiClient } from '../client';
 import { ApiError } from '../ApiError';
 import type {
+    EntryType,
     TimeEntryData,
     UpdateTimeEntryData,
 } from '@timedo/shared/src/schemas/timeEntrySchema';
+
+export type ActiveTimeEntry = {
+    id: string;
+    taskId: string | null;
+    description: string | null;
+    type: EntryType;
+    plannedDuration: number | null;
+    startedAt: string;
+    endedAt: string | null;
+    duration: number | null;
+};
 
 export type TimeEntryWithTask = {
     id: string;
@@ -22,7 +34,7 @@ export type TimeEntryWithTask = {
 };
 
 export const timeEntryApi = {
-    createTimeEntry: async (data: TimeEntryData) => {
+    createTimeEntry: async (data: TimeEntryData): Promise<{ data: ActiveTimeEntry }> => {
         try {
             const response = await apiClient.post('/api/time-entry/start', data);
             return response.data;
@@ -55,7 +67,7 @@ export const timeEntryApi = {
             throw err;
         }
     },
-    getActiveTimeEntry: async () => {
+    getActiveTimeEntry: async (): Promise<ActiveTimeEntry | null> => {
         try {
             const response = await apiClient.get('/api/time-entry/active');
             return response.data.data;
