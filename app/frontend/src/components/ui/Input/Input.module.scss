@@ -37,6 +37,18 @@
     padding: 0;
 }
 
+.Input--ghost .Input__input--withPrefixIcon {
+    padding-left: 8px;
+}
+
+.Input--ghost .Input__prefixIcon {
+    padding-left: 0;
+}
+
+.Input--ghost .Input__suffixIcon {
+    padding-right: 0;
+}
+
 .Input--ghost .Input__input:disabled {
     opacity: 1;
     background-color: transparent;
@@ -85,6 +97,10 @@
         -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset;
         box-shadow: 0 0 0 1000px var(--surface-2) inset;
     }
+}
+
+.Input--compact .Input__input {
+    padding: 8px 12px;
 }
 
 .Input__input--withPrefixIcon {
