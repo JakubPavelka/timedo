@@ -10,18 +10,14 @@ export default defineConfig([
     globalIgnores(['**/dist', '**/node_modules']),
     {
         files: ['**/*.{ts,tsx}'],
-        extends: [
-            js.configs.recommended,
-            tseslint.configs.recommended,
-            prettier,
-        ],
+        extends: [js.configs.recommended, tseslint.configs.recommended, prettier],
+        rules: {
+            '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+        },
     },
     {
         files: ['app/frontend/**/*.{ts,tsx}'],
-        extends: [
-            reactHooks.configs.flat.recommended,
-            reactRefresh.configs.vite,
-        ],
+        extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
         languageOptions: { globals: globals.browser },
     },
     {
