@@ -14,6 +14,9 @@ import type {
 } from '@timedo/shared/src/schemas/taskSchema';
 
 type LinkInput = NonNullable<UpdateTaskData['links']>[number];
+type TasksPage = Awaited<ReturnType<typeof taskApi.getTasks>>;
+
+const TASKS_KEY = ['tasks'];
 
 const resolveProject = (
     projectId: string | null,
@@ -51,6 +54,30 @@ const resolveLinks = (links: LinkInput[], oldLinks: Task['links']): Task['links'
         const [match] = unmatched.splice(index, 1);
         return match;
     });
+};
+
+const applyTaskUpdate = (
+    task: Task,
+    data: UpdateTaskData,
+    projects: Project[] | undefined,
+    allTags: Tag[] | undefined
+): Task => {
+    const { projectId, tags, links, ...simpleFields } = data;
+    const next: Task = { ...task, ...simpleFields };
+
+    if (projectId !== undefined) {
+        next.project = resolveProject(projectId, projects);
+    }
+
+    if (tags !== undefined) {
+        next.tags = resolveTags(tags, allTags);
+    }
+
+    if (links !== undefined) {
+        next.links = resolveLinks(links, task.links);
+    }
+
+    return next;
 };
 
 export const useCreateTask = () => {
@@ -99,44 +126,40 @@ export const useUpdateTask = (taskId: string) => {
     return useMutation({
         mutationFn: (data: UpdateTaskData) => taskApi.updateTask(taskId, data),
         onMutate: async (data) => {
-            await queryClient.cancelQueries({ queryKey: taskKey });
+            await Promise.all([
+                queryClient.cancelQueries({ queryKey: taskKey }),
+                queryClient.cancelQueries({ queryKey: TASKS_KEY }),
+            ]);
 
             const previousTask = queryClient.getQueryData<Task>(taskKey);
-
-            const { projectId, tags, links, ...simpleFields } = data;
-
-            queryClient.setQueryData<Task>(taskKey, (old) => {
-                if (!old) {
-                    return old;
-                }
-
-                const next: Task = { ...old, ...simpleFields };
-
-                if (projectId !== undefined) {
-                    next.project = resolveProject(
-                        projectId,
-                        queryClient.getQueryData<Project[]>(['projects'])
-                    );
-                }
-
-                if (tags !== undefined) {
-                    next.tags = resolveTags(
-                        tags,
-                        queryClient.getQueryData<Tag[]>(['tags'])
-                    );
-                }
-
-                if (links !== undefined) {
-                    next.links = resolveLinks(links, old.links);
-                }
-
-                return next;
+            const previousTaskLists = queryClient.getQueriesData<TasksPage>({
+                queryKey: TASKS_KEY,
             });
 
-            return { previousTask };
+            const projects = queryClient.getQueryData<Project[]>(['projects']);
+            const allTags = queryClient.getQueryData<Tag[]>(['tags']);
+            const update = (task: Task) => applyTaskUpdate(task, data, projects, allTags);
+
+            queryClient.setQueryData<Task>(taskKey, (old) => (old ? update(old) : old));
+
+            queryClient.setQueriesData<TasksPage>({ queryKey: TASKS_KEY }, (old) =>
+                old
+                    ? {
+                          ...old,
+                          tasks: old.tasks.map((task) =>
+                              task.id === taskId ? update(task) : task
+                          ),
+                      }
+                    : old
+            );
+
+            return { previousTask, previousTaskLists };
         },
         onError: (_err, _data, context) => {
             queryClient.setQueryData(taskKey, context?.previousTask);
+            context?.previousTaskLists.forEach(([key, list]) =>
+                queryClient.setQueryData(key, list)
+            );
         },
         onSettled: () => {
             queryClient.invalidateQueries({ queryKey: taskKey });
