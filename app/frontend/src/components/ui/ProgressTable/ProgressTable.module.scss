@@ -184,6 +184,10 @@
     grid-area: actions;
     justify-self: end;
     display: flex;
+
+    &:has([aria-expanded='true']) {
+        z-index: 2;
+    }
 }
 
 .ProgressTable__actionButton {
