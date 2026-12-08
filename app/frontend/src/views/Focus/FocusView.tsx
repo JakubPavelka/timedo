@@ -14,9 +14,11 @@ import { getErrorMessage } from '@/utils/getErrorMessage';
 import { toast } from 'sonner';
 import { useCallback, useState } from 'react';
 import { FocusTimeEntryHistory } from '@/components/features/Focus/FocusTimeEntryHistory/FocusTimeEntryHistory';
+import type { FocusTimeEntryHistoryItemProps } from '@/components/features/Focus/FocusTimeEntryHistory/FocusTimeEntryHistoryItem';
 import { mapTimeEntryToHistoryItem } from '@/utils/mapTimeEntryToHistoryItem';
-import styles from './FocusView.module.scss';
 import { FocusTimeTrack } from '@/components/features/Focus/FocusTimeTrack/FocusTimeTrack';
+import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
+import styles from './FocusView.module.scss';
 
 const PAGE_SIZE = 5;
 const TASK_OPTIONS_LIMIT = 100;
@@ -71,12 +73,16 @@ export const FocusView = () => {
     const tasks: Task[] = tasksData?.tasks ?? [];
     const isCurrentTaskMissing =
         !!currentTask && !tasks.some((task) => task.id === currentTask.id);
-    const taskOptions = (isCurrentTaskMissing ? [currentTask, ...tasks] : tasks).map(
-        (task) => ({
-            value: task.id,
-            label: task.title,
-        })
-    );
+    const taskOptionSource = isCurrentTaskMissing ? [currentTask, ...tasks] : tasks;
+    const taskOptions = taskOptionSource.map((task) => ({
+        value: task.id,
+        label: task.title,
+    }));
+    const historyTaskOptions = taskOptionSource.map((task) => ({
+        value: task.id,
+        label: task.project ? `${task.title} · ${task.project.label}` : task.title,
+        color: task.project?.color,
+    }));
 
     const handleSearchChange = useCallback((value: string) => {
         setSearch(value);
@@ -159,6 +165,15 @@ export const FocusView = () => {
         );
     };
 
+    const handleEntryContinue = (entry: FocusTimeEntryHistoryItemProps) => {
+        setExpandedEntryId(undefined);
+        createTimeEntry({
+            type: timerMode,
+            taskId: entry.taskId,
+            description: entry.description,
+        });
+    };
+
     const handleDeleteTimeEntry = async (id: string) => {
         try {
             await deleteTimeEntry(id);
@@ -171,32 +186,37 @@ export const FocusView = () => {
 
     return (
         <div className={styles.FocusView}>
-            <FocusTimeTrack
-                onTrackClick={isRunning ? handleStopTimeEntry : handleCreateTimeEntry}
-                timerRunning={isRunning}
-                startedAt={activeEntry?.startedAt}
-                description={
-                    isRunning ? (activeEntry.description ?? '') : pendingDescription
-                }
-                onDescriptionSubmit={handleDescriptionSubmit}
-                taskId={currentTaskId}
-                taskOptions={taskOptions}
-                onTaskChange={handleTaskChange}
-            />
-            <FocusTimeEntryHistory
-                timeEntries={timeEntryHistoryItems}
-                hasMore={hasMore}
-                entriesSum={timeEntriesData?.totalUnfiltered}
-                emptySearch={emptySearch}
-                onSearchChange={handleSearchChange}
-                onLoadMoreClick={handleLoadMoreClick}
-                onDeleteClick={handleDeleteTimeEntry}
-                onItemClick={handleEntryClick}
-                expandedEntryId={expandedEntryId}
-                taskOptions={taskOptions}
-                onEntryTaskChange={handleEntryTaskChange}
-                onEntryDescriptionSubmit={handleEntryDescriptionSubmit}
-            />
+            <PageHeader title={t('Sidebar.focus')} />
+            <div className={styles.FocusView__content}>
+                <FocusTimeTrack
+                    onTrackClick={isRunning ? handleStopTimeEntry : handleCreateTimeEntry}
+                    timerRunning={isRunning}
+                    startedAt={activeEntry?.startedAt}
+                    description={
+                        isRunning ? (activeEntry.description ?? '') : pendingDescription
+                    }
+                    onDescriptionSubmit={handleDescriptionSubmit}
+                    taskId={currentTaskId}
+                    taskOptions={taskOptions}
+                    onTaskChange={handleTaskChange}
+                />
+                <FocusTimeEntryHistory
+                    timeEntries={timeEntryHistoryItems}
+                    hasMore={hasMore}
+                    entriesSum={timeEntriesData?.totalUnfiltered}
+                    emptySearch={emptySearch}
+                    onSearchChange={handleSearchChange}
+                    onLoadMoreClick={handleLoadMoreClick}
+                    onDeleteClick={handleDeleteTimeEntry}
+                    onItemClick={handleEntryClick}
+                    expandedEntryId={expandedEntryId}
+                    taskOptions={historyTaskOptions}
+                    onEntryTaskChange={handleEntryTaskChange}
+                    onEntryDescriptionSubmit={handleEntryDescriptionSubmit}
+                    onEntryContinue={handleEntryContinue}
+                    canContinue={!isRunning}
+                />
+            </div>
         </div>
     );
 };
