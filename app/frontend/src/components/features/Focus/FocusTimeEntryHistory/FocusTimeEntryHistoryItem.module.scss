@@ -16,17 +16,12 @@
     &--expanded {
         margin-block: 6px;
     }
-
-    &:hover,
-    &:focus-within {
-        --actions-trigger-opacity: 1;
-    }
 }
 
 .FocusTimeEntryHistoryItem__row {
     display: grid;
     grid-template-columns: 140px minmax(0, 1fr) auto;
-    grid-template-areas: 'when main side';
+    grid-template-areas: 'when main duration';
     align-items: start;
     column-gap: 16px;
     padding: 14px 12px;
@@ -40,17 +35,11 @@
     @include breakpoints.mobile {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
-            'when side'
+            'when duration'
             'main main';
         row-gap: 6px;
         align-items: center;
     }
-}
-
-.FocusTimeEntryHistoryItem__side {
-    @include layout.centerY;
-    grid-area: side;
-    gap: 8px;
 }
 
 .FocusTimeEntryHistoryItem__when {
@@ -130,27 +119,10 @@
 
 .FocusTimeEntryHistoryItem__duration {
     @include typography.text-sm-numeric;
+    grid-area: duration;
     font-weight: 700;
     white-space: nowrap;
     text-align: right;
-}
-
-.FocusTimeEntryHistoryItem__deleteIcon {
-    @include components.reveal-icon-button(var(--danger));
-    margin-block: -4px;
-
-    @media (hover: none) {
-        display: none;
-    }
-}
-
-.FocusTimeEntryHistoryItem__deleteSpacer {
-    width: 28px;
-    flex-shrink: 0;
-
-    @media (hover: none) {
-        display: none;
-    }
 }
 
 .FocusTimeEntryHistoryItem__expandedHeader {

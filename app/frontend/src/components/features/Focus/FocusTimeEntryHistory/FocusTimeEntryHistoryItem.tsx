@@ -158,12 +158,6 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
     const [isDeleting, setIsDeleting] = useState(false);
     const hasMeta = !!props.project || !!props.description;
 
-    const handleDeleteIconClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-        e.preventDefault();
-        e.stopPropagation();
-        setShowDeleteModal(true);
-    };
-
     const handleShowDeleteModal = () => setShowDeleteModal(true);
 
     const handleItemClick = () => props.onItemClick?.(props.id);
@@ -241,15 +235,9 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
                             <span aria-hidden> · </span>
                             {timeRange}
                         </p>
-                        <div className={styles.FocusTimeEntryHistoryItem__side}>
-                            <p className={styles.FocusTimeEntryHistoryItem__duration}>
-                                {props.timeTracked}
-                            </p>
-                            <span
-                                className={styles.FocusTimeEntryHistoryItem__deleteSpacer}
-                                aria-hidden
-                            />
-                        </div>
+                        <p className={styles.FocusTimeEntryHistoryItem__duration}>
+                            {props.timeTracked}
+                        </p>
                     </div>
                 ) : (
                     <div
@@ -309,19 +297,9 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
                                 </p>
                             )}
                         </div>
-                        <div className={styles.FocusTimeEntryHistoryItem__side}>
-                            <p className={styles.FocusTimeEntryHistoryItem__duration}>
-                                {props.timeTracked}
-                            </p>
-                            <button
-                                type={'button'}
-                                className={styles.FocusTimeEntryHistoryItem__deleteIcon}
-                                onClick={handleDeleteIconClick}
-                                aria-label={t('General.delete')}
-                            >
-                                <Trash2 width={16} height={16} />
-                            </button>
-                        </div>
+                        <p className={styles.FocusTimeEntryHistoryItem__duration}>
+                            {props.timeTracked}
+                        </p>
                     </div>
                 )}
                 {props.isExpanded && (
