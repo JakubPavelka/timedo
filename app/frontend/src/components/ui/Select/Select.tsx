@@ -16,6 +16,7 @@ type SelectVariant = 'default' | 'ghost';
 
 type SelectBaseProps = {
     variant?: SelectVariant;
+    compact?: boolean;
     options: SelectOption[];
     placeholder?: string;
     id?: string;
@@ -129,7 +130,8 @@ export const Select = (props: SelectProps) => {
         <div
             className={clsx(
                 styles.Select,
-                styles[`Select--${props.variant ?? 'default'}`]
+                styles[`Select--${props.variant ?? 'default'}`],
+                props.compact && styles['Select--compact']
             )}
             ref={wrapperRef}
         >
