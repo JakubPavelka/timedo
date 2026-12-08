@@ -53,14 +53,8 @@ export const TaskDetailView = () => {
 
     const handleTimerClick = (taskId: string) => {
         setTimerMode(EntryType.STOPWATCH);
-        createTimeEntry(
-            { taskId, type: EntryType.STOPWATCH },
-            {
-                onSuccess: () => navigate({ to: '/dashboard/focus' }),
-                onError: (err) =>
-                    toast.error(getErrorMessage(err, 'Focus.startError', t)),
-            }
-        );
+        createTimeEntry({ taskId, type: EntryType.STOPWATCH });
+        navigate({ to: '/dashboard/focus' });
     };
 
     const handleOpenDeleteModal = () => setShowDeleteModal(true);

@@ -4,8 +4,6 @@ import { NewTaskDialog } from '@/components/features/Task/NewTaskDialog/NewTaskD
 import { useEffect, useState } from 'react';
 import { useGetTasks } from '@/hooks/api/useTask';
 import { useNewTaskModal } from '@/hooks/useNewTaskModal';
-import { toast } from 'sonner';
-import { getErrorMessage } from '@/utils/getErrorMessage';
 import { useTranslation } from 'react-i18next';
 import { TaskListItem } from '@/components/features/Task/TaskListItem/TaskListItem';
 import { TaskListItemSkeleton } from '@/components/features/Task/TaskListItemSkeleton/TaskListItemSkeleton';
@@ -116,14 +114,8 @@ export const TaskView = () => {
 
     const handleTrackClick = (taskId: string) => {
         setTimerMode(EntryType.STOPWATCH);
-        createTimeEntry(
-            { taskId, type: EntryType.STOPWATCH },
-            {
-                onSuccess: () => navigateGlobal({ to: '/dashboard/focus' }),
-                onError: (err) =>
-                    toast.error(getErrorMessage(err, 'Focus.startError', t)),
-            }
-        );
+        createTimeEntry({ taskId, type: EntryType.STOPWATCH });
+        navigateGlobal({ to: '/dashboard/focus' });
     };
 
     return (

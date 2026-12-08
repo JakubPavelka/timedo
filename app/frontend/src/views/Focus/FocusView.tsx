@@ -97,16 +97,12 @@ export const FocusView = () => {
                     setPendingDescription('');
                     setPendingTaskId(undefined);
                 },
-                onError: (err) =>
-                    toast.error(getErrorMessage(err, 'Focus.startError', t)),
             }
         );
     };
 
     const handleStopTimeEntry = () => {
-        return stopTimeEntry(undefined, {
-            onError: (err) => toast.error(getErrorMessage(err, 'Focus.stopError', t)),
-        });
+        return stopTimeEntry();
     };
 
     const handleTaskChange = (taskId: string | null) => {
