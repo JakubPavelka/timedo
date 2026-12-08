@@ -211,11 +211,42 @@ export const useUpdateTasks = () => {
             taskIds: string[];
             data: Omit<UpdateTasksData, 'taskIds'>;
         }) => taskApi.updateTasks(taskIds, data),
-        onSuccess: (_, { taskIds }) => {
+        onMutate: async ({ taskIds, data }) => {
+            await queryClient.cancelQueries({ queryKey: TASKS_KEY });
+
+            const previousTaskLists = queryClient.getQueriesData<TasksPage>({
+                queryKey: TASKS_KEY,
+            });
+
+            const projects = queryClient.getQueryData<Project[]>(['projects']);
+            const allTags = queryClient.getQueryData<Tag[]>(['tags']);
+            const selectedIds = new Set(taskIds);
+
+            queryClient.setQueriesData<TasksPage>({ queryKey: TASKS_KEY }, (old) =>
+                old
+                    ? {
+                          ...old,
+                          tasks: old.tasks.map((task) =>
+                              selectedIds.has(task.id)
+                                  ? applyTaskUpdate(task, data, projects, allTags)
+                                  : task
+                          ),
+                      }
+                    : old
+            );
+
+            return { previousTaskLists };
+        },
+        onError: (_err, _data, context) => {
+            context?.previousTaskLists.forEach(([key, list]) =>
+                queryClient.setQueryData(key, list)
+            );
+        },
+        onSettled: (_response, _err, { taskIds }) => {
             taskIds.forEach((taskId) =>
                 queryClient.invalidateQueries({ queryKey: ['task', taskId] })
             );
-            queryClient.invalidateQueries({ queryKey: ['tasks'] });
+            queryClient.invalidateQueries({ queryKey: TASKS_KEY });
             queryClient.invalidateQueries({ queryKey: ['tags'] });
             queryClient.invalidateQueries({ queryKey: ['projects'] });
         },
