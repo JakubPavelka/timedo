@@ -377,8 +377,10 @@
         "timeEntryDeleteError": "Nepodařilo se smazat záznam, zkuste to prosím znovu",
         "timeEntryDeleteSuccess": "Záznam byl smazán",
         "History": {
-            "historyTracking": "Historie sledování",
-            "searchPlaceholder": "Hledat v historii...",
+            "searchPlaceholder": "Hledat v historii",
+            "task": "Úkol",
+            "continue": "Pokračovat",
+            "editHint": "Ukládá se průběžně · Esc sbalí",
             "untrackedTime": "Čas bez úkolu",
             "today": "Dnes",
             "yesterday": "Včera",

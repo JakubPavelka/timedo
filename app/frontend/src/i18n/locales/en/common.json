@@ -377,8 +377,10 @@
         "timeEntryDeleteError": "Failed to delete the time entry, please try again",
         "timeEntryDeleteSuccess": "Time entry deleted",
         "History": {
-            "historyTracking": "Tracking history",
-            "searchPlaceholder": "Search history...",
+            "searchPlaceholder": "Search history",
+            "task": "Task",
+            "continue": "Continue",
+            "editHint": "Saves automatically · Esc to collapse",
             "untrackedTime": "Time without task",
             "today": "Today",
             "yesterday": "Yesterday",
