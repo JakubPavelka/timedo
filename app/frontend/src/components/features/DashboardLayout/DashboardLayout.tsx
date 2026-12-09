@@ -1,4 +1,5 @@
-import { Outlet, useNavigate } from '@tanstack/react-router';
+import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router';
+import { motion } from 'motion/react';
 import { Sidebar } from '../Sidebar/Sidebar';
 import { useGetProjects } from '@/hooks/api/useProject';
 import { useGetTags } from '@/hooks/api/useTag';
@@ -11,6 +12,7 @@ import styles from './DashboardLayout.module.scss';
 
 export const DashboardLayout = () => {
     const navigate = useNavigate();
+    const pageKey = useRouterState({ select: (s) => s.matches.at(-1)?.pathname });
     const { isPending: isProjectsPending } = useGetProjects();
     const { isPending: isTagsPending } = useGetTags();
     const isGlobalDataPending = isProjectsPending || isTagsPending;
@@ -39,7 +41,15 @@ export const DashboardLayout = () => {
             <Sidebar onTimerClick={handleTimerClick} />
             <div className={styles.DashboardLayout__rightSide}>
                 <div className={styles.DashboardLayout__content}>
-                    <Outlet />
+                    <motion.div
+                        key={pageKey}
+                        className={styles.DashboardLayout__page}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
+                    >
+                        <Outlet />
+                    </motion.div>
                 </div>
             </div>
         </div>
