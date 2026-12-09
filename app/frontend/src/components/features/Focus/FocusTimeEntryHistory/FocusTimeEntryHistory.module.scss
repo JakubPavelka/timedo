@@ -12,6 +12,12 @@
     @include layout.flexColumn;
     gap: 2px;
     list-style: none;
+    transition: opacity 0.2s;
+}
+
+.FocusTimeEntryHistory__list--refreshing {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 .FocusTimeEntryHistory__searchInput {

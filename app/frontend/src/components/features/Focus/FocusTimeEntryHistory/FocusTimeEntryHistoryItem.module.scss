@@ -16,6 +16,10 @@
     &--expanded {
         margin-block: 6px;
     }
+
+    &--skeleton {
+        pointer-events: none;
+    }
 }
 
 .FocusTimeEntryHistoryItem__row {
@@ -123,6 +127,11 @@
     font-weight: 700;
     white-space: nowrap;
     text-align: right;
+}
+
+.FocusTimeEntryHistoryItem__durationSkeleton {
+    grid-area: duration;
+    justify-self: end;
 }
 
 .FocusTimeEntryHistoryItem__expandedHeader {

@@ -20,7 +20,7 @@ import { FocusTimeTrack } from '@/components/features/Focus/FocusTimeTrack/Focus
 import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
 import styles from './FocusView.module.scss';
 
-const PAGE_SIZE = 5;
+const PAGE_SIZE = 10;
 const TASK_OPTIONS_LIMIT = 100;
 
 export const FocusView = () => {
@@ -36,8 +36,12 @@ export const FocusView = () => {
     const { data: activeEntry } = useActiveTimeEntry();
     const [search, setSearch] = useState('');
     const [limit, setLimit] = useState(PAGE_SIZE);
-    const { data: timeEntriesData, isFetching: timeEntriesIsFetching } =
-        useGetTimeEntries(limit, search || undefined);
+    const {
+        data: timeEntriesData,
+        isFetching: timeEntriesIsFetching,
+        isPending: timeEntriesIsFirstLoad,
+        isPlaceholderData: timeEntriesIsPlaceholder,
+    } = useGetTimeEntries(limit, search || undefined);
     const isRunning = !!activeEntry;
 
     const [resolvedSearch, setResolvedSearch] = useState('');
@@ -55,6 +59,8 @@ export const FocusView = () => {
         ) ?? [];
     const hasMore = timeEntryHistoryItems.length < (timeEntriesData?.total ?? 0);
     const emptySearch = timeEntryHistoryItems.length === 0 && resolvedSearch.length > 0;
+    const isSearchRefreshing = timeEntriesIsPlaceholder && search !== resolvedSearch;
+    const isLoadingMore = timeEntriesIsPlaceholder && search === resolvedSearch;
 
     const currentTaskId: string | undefined = isRunning
         ? (activeEntry.taskId ?? undefined)
@@ -202,6 +208,9 @@ export const FocusView = () => {
                 />
                 <FocusTimeEntryHistory
                     timeEntries={timeEntryHistoryItems}
+                    isLoading={timeEntriesIsFirstLoad}
+                    isRefreshing={isSearchRefreshing}
+                    isLoadingMore={isLoadingMore}
                     hasMore={hasMore}
                     entriesSum={timeEntriesData?.totalUnfiltered}
                     emptySearch={emptySearch}

@@ -10,11 +10,24 @@ import {
     FocusTimeEntryHistoryItem,
     type FocusTimeEntryHistoryItemProps,
 } from './FocusTimeEntryHistoryItem';
+import { FocusTimeEntryHistoryItemSkeleton } from './FocusTimeEntryHistoryItemSkeleton';
+import clsx from 'clsx';
 import styles from './FocusTimeEntryHistory.module.scss';
+
+const SKELETON_ROWS = [
+    { titleWidth: '35%', hasMeta: true },
+    { titleWidth: '50%', hasMeta: false },
+    { titleWidth: '28%', hasMeta: true },
+    { titleWidth: '42%', hasMeta: true },
+    { titleWidth: '32%', hasMeta: false },
+];
 
 type FocusTimeEntryHistoryProps = {
     timeEntries: FocusTimeEntryHistoryItemProps[];
     hasMore?: boolean;
+    isLoading?: boolean;
+    isRefreshing?: boolean;
+    isLoadingMore?: boolean;
     entriesSum?: number;
     emptySearch?: boolean;
     onSearchChange?: (search: string) => void;
@@ -72,7 +85,13 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
                     />
                 </div>
             )}
-            {isEmpty ? (
+            {props.isLoading ? (
+                <ul className={styles.FocusTimeEntryHistory__list} aria-busy>
+                    {SKELETON_ROWS.map((row, index) => (
+                        <FocusTimeEntryHistoryItemSkeleton key={index} {...row} />
+                    ))}
+                </ul>
+            ) : isEmpty ? (
                 <div className={styles.FocusTimeEntryHistory__emptyWrapper}>
                     <div className={styles.FocusTimeEntryHistory__emptyIcon}>
                         <History width={24} height={24} />
@@ -89,7 +108,14 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
                 </div>
             ) : (
                 <>
-                    <ul className={styles.FocusTimeEntryHistory__list}>
+                    <ul
+                        className={clsx(
+                            styles.FocusTimeEntryHistory__list,
+                            props.isRefreshing &&
+                                styles['FocusTimeEntryHistory__list--refreshing']
+                        )}
+                        aria-busy={props.isRefreshing}
+                    >
                         {props.timeEntries?.map((entry) => (
                             <FocusTimeEntryHistoryItem
                                 key={entry.id}
@@ -126,6 +152,7 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
                         <Button
                             variant={'outline'}
                             fullWidth
+                            isLoading={props.isLoadingMore}
                             onClick={props.onLoadMoreClick}
                             className={styles.FocusTimeEntryHistory__loadMoreButton}
                         >
