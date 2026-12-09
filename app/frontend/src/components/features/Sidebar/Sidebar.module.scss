@@ -210,6 +210,11 @@
     transition: color 0.2s;
 }
 
+.Sidebar__subTitle--active .Sidebar__subTitle,
+.Sidebar__subTitle--active:hover .Sidebar__subTitle {
+    color: var(--text);
+}
+
 .Sidebar__subTitleToggle {
     @include layout.centerXY;
     flex-shrink: 0;

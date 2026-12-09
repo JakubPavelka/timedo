@@ -176,6 +176,10 @@ export const Sidebar = (props: SidebarProps) => {
                                         <Link
                                             to={'/dashboard/projects'}
                                             className={styles.Sidebar__subTitleStatic}
+                                            activeProps={{
+                                                className:
+                                                    styles['Sidebar__subTitle--active'],
+                                            }}
                                             onClick={closeSidebar}
                                         >
                                             <span className={styles.Sidebar__subTitle}>
@@ -197,6 +201,12 @@ export const Sidebar = (props: SidebarProps) => {
                                             <Link
                                                 to={'/dashboard/projects'}
                                                 className={styles.Sidebar__subTitleLink}
+                                                activeProps={{
+                                                    className:
+                                                        styles[
+                                                            'Sidebar__subTitle--active'
+                                                        ],
+                                                }}
                                                 onClick={closeSidebar}
                                             >
                                                 <span
@@ -328,6 +338,10 @@ export const Sidebar = (props: SidebarProps) => {
                                         <Link
                                             to={'/dashboard/tags'}
                                             className={styles.Sidebar__subTitleStatic}
+                                            activeProps={{
+                                                className:
+                                                    styles['Sidebar__subTitle--active'],
+                                            }}
                                             onClick={closeSidebar}
                                         >
                                             <span className={styles.Sidebar__subTitle}>
@@ -349,6 +363,12 @@ export const Sidebar = (props: SidebarProps) => {
                                             <Link
                                                 to={'/dashboard/tags'}
                                                 className={styles.Sidebar__subTitleLink}
+                                                activeProps={{
+                                                    className:
+                                                        styles[
+                                                            'Sidebar__subTitle--active'
+                                                        ],
+                                                }}
                                                 onClick={closeSidebar}
                                             >
                                                 <span
