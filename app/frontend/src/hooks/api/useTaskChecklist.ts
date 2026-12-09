@@ -1,4 +1,7 @@
-import { taskChecklistApi } from '@/api/taskChecklist/taskChecklist.api';
+import {
+    taskChecklistApi,
+    type TaskChecklistItem,
+} from '@/api/taskChecklist/taskChecklist.api';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import type {
     TaskChecklistData,
@@ -20,12 +23,26 @@ export const useCreateTaskChecklist = (taskId: string) => {
 
 export const useUpdateTaskChecklist = (taskId: string) => {
     const queryClient = useQueryClient();
+    const queryKey = ['task-checklist', taskId];
 
     return useMutation({
         mutationFn: (data: UpdateTaskChecklistData) =>
             taskChecklistApi.updateChecklist(data),
-        onSuccess: () =>
-            queryClient.invalidateQueries({ queryKey: ['task-checklist', taskId] }),
+        onMutate: async (data) => {
+            await queryClient.cancelQueries({ queryKey });
+
+            const previousItems = queryClient.getQueryData<TaskChecklistItem[]>(queryKey);
+
+            queryClient.setQueryData<TaskChecklistItem[]>(queryKey, (old) =>
+                old?.map((item) => (item.id === data.id ? { ...item, ...data } : item))
+            );
+
+            return { previousItems };
+        },
+        onError: (_err, _data, context) => {
+            queryClient.setQueryData(queryKey, context?.previousItems);
+        },
+        onSettled: () => queryClient.invalidateQueries({ queryKey }),
     });
 };
 

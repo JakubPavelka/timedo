@@ -5,31 +5,53 @@
 
 .FocusTimeEntryHistoryItem {
     @include layout.flexColumn;
-    gap: 16px;
-    padding-block: 24px;
-    border-bottom: 1px solid var(--border);
-    transition: border-color 0.2s;
+    border-radius: 10px;
+    transition:
+        background-color 0.2s,
+        margin 0.2s ease-out;
 
-    &:hover {
-        border-bottom-color: var(--border-strong);
-        --actions-trigger-opacity: 1;
+    &:hover,
+    &--expanded {
+        background-color: var(--surface);
+    }
+
+    &--expanded {
+        margin-block: 6px;
+    }
+
+    &--skeleton {
+        pointer-events: none;
     }
 }
 
 .FocusTimeEntryHistoryItem__row {
-    @include layout.spaceBetweenY;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr) auto;
+    grid-template-areas: 'when main duration';
+    align-items: start;
+    column-gap: 16px;
+    padding: 14px 12px;
     cursor: pointer;
 
+    @include breakpoints.tablet {
+        grid-template-columns: 120px minmax(0, 1fr) auto;
+        padding: 12px;
+    }
+
     @include breakpoints.mobile {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'when duration'
+            'main main';
+        row-gap: 6px;
+        align-items: center;
     }
 }
 
-.FocusTimeEntryHistoryItem__dateWrapper {
+.FocusTimeEntryHistoryItem__when {
     @include layout.flexColumn;
+    grid-area: when;
+    gap: 2px;
 
     @include breakpoints.mobile {
         flex-direction: row;
@@ -39,146 +61,183 @@
 }
 
 .FocusTimeEntryHistoryItem__date {
-    @include typography.text-sm(var(--text-2));
+    @include typography.text-xs(var(--text-2));
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .FocusTimeEntryHistoryItem__time {
-    @include typography.text-sm-numeric(var(--text-3));
+    @include typography.text-sm-numeric(var(--text-2));
+    white-space: nowrap;
+}
+
+.FocusTimeEntryHistoryItem__dayOffset {
+    margin-left: 4px;
+    color: var(--text-3);
+}
+
+.FocusTimeEntryHistoryItem__main {
+    @include layout.flexColumn;
+    grid-area: main;
+    gap: 4px;
+    min-width: 0;
 }
 
 .FocusTimeEntryHistoryItem__title {
     @include typography.text-sm;
-    font-weight: 700;
+    font-weight: 600;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    &--empty {
+        color: var(--text-2);
+        font-weight: 400;
+    }
+}
+
+.FocusTimeEntryHistoryItem__meta {
+    @include layout.centerY;
+    @include typography.text-xs(var(--text-2));
+    gap: 6px;
+    min-width: 0;
+}
+
+.FocusTimeEntryHistoryItem__project {
+    @include layout.centerY;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.FocusTimeEntryHistoryItem__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    flex-shrink: 0;
 }
 
 .FocusTimeEntryHistoryItem__description {
-    @include typography.text-sm(var(--text-2));
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
-.FocusTimeEntryHistoryItem__pillWrapper {
-    @include layout.centerY;
-    gap: 16px;
-
-    @include breakpoints.mobile {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-}
-
-.FocusTimeEntryHistoryItem__titleWrapper {
-    @include layout.flexColumn;
-    gap: 2px;
-    min-width: 0;
-}
-
-.FocusTimeEntryHistoryItem__statsWrapper {
-    @include layout.flexColumn;
-    align-items: flex-end;
-    gap: 4px;
-    flex-shrink: 0;
-    text-align: right;
-
-    @include breakpoints.mobile {
-        align-items: flex-start;
-        text-align: left;
-    }
-}
-
-.FocusTimeEntryHistoryItem__trackedTime {
-    @include typography.text-sm-numeric(var(--accent-text));
+.FocusTimeEntryHistoryItem__duration {
+    @include typography.text-sm-numeric;
+    grid-area: duration;
     font-weight: 700;
+    white-space: nowrap;
+    text-align: right;
 }
 
-.FocusTimeEntryHistoryItem__progressLabel {
-    @include typography.text-sm-numeric(var(--text-3));
+.FocusTimeEntryHistoryItem__durationSkeleton {
+    grid-area: duration;
+    justify-self: end;
 }
 
-.FocusTimeEntryHistoryItem__flex {
-    @include layout.centerY;
-    gap: 32px;
-    min-width: 0;
-
-    @include breakpoints.mobile {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-        width: 100%;
-    }
-}
-
-.FocusTimeEntryHistoryItem__deleteModalIcon {
-    color: var(--danger);
-}
-
-.FocusTimeEntryHistoryItem__rightSide {
-    @include layout.centerY;
+.FocusTimeEntryHistoryItem__expandedHeader {
+    @include layout.spaceBetweenY;
     gap: 16px;
-
-    @include breakpoints.mobile {
-        width: 100%;
-        justify-content: space-between;
-    }
-}
-
-.FocusTimeEntryHistoryItem__deleteIcon {
-    @include layout.centerXY;
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    color: var(--text-2);
+    padding: 14px 12px 0;
     cursor: pointer;
-    opacity: var(--actions-trigger-opacity, 0);
-    transition:
-        opacity 0.15s,
-        background-color 0.2s,
-        color 0.2s;
 
-    &:hover {
-        background-color: var(--surface-3);
-        color: var(--danger);
+    .FocusTimeEntryHistoryItem__date {
+        @include typography.text-sm(var(--text-2));
+        font-weight: 600;
     }
 
-    &:focus-visible {
-        opacity: 1;
-    }
-
-    @include breakpoints.mobile {
-        opacity: 1;
+    @include breakpoints.tablet {
+        padding-top: 12px;
     }
 }
 
 .FocusTimeEntryHistoryItem__edit {
-    @include layout.centerY;
+    @include layout.flexColumn;
+    gap: 14px;
+    padding: 16px 12px 14px;
+
+    @include breakpoints.tablet {
+        padding-bottom: 12px;
+    }
+}
+
+.FocusTimeEntryHistoryItem__field {
+    @include layout.flexColumn;
+    gap: 6px;
+}
+
+.FocusTimeEntryHistoryItem__fieldHeader {
+    @include layout.spaceBetweenY;
     gap: 12px;
-
-    @include breakpoints.mobile {
-        flex-direction: column;
-        align-items: stretch;
-    }
 }
 
-.FocusTimeEntryHistoryItem__editSelect {
-    flex: 0 0 280px;
-    min-width: 0;
-
-    @include breakpoints.mobile {
-        flex-basis: auto;
-    }
-}
-
-.FocusTimeEntryHistoryItem__editInput {
-    flex: 1;
-    min-width: 0;
+.FocusTimeEntryHistoryItem__label {
+    @include typography.text-xs(var(--text-2));
 }
 
 .FocusTimeEntryHistoryItem__taskLink {
     @include layout.centerY;
-    @include typography.text-sm(var(--accent-text));
-    flex-shrink: 0;
+    @include typography.text-xs(var(--accent-text));
     gap: 2px;
-    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.FocusTimeEntryHistoryItem__footer {
+    @include layout.spaceBetweenY;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.FocusTimeEntryHistoryItem__footerLeft {
+    @include layout.centerY;
+    gap: 24px;
+    min-width: 0;
+
+    @include breakpoints.mobile {
+        gap: 12px;
+    }
+}
+
+.FocusTimeEntryHistoryItem__continue {
+    @include components.button-reset;
+    @include components.focus-ring;
+    @include layout.centerY;
+    @include typography.text-sm(var(--accent-text));
+    font-weight: 500;
+    gap: 6px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    cursor: pointer;
+
+    svg {
+        fill: currentColor;
+    }
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+.FocusTimeEntryHistoryItem__hint {
+    @include typography.text-xs(var(--text-3));
+
+    @include breakpoints.mobile {
+        display: none;
+    }
+}
+
+.FocusTimeEntryHistoryItem__delete {
+    @include components.button-reset;
+    @include components.focus-ring;
+    @include typography.text-sm(var(--danger));
+    font-weight: 500;
+    flex-shrink: 0;
+    border-radius: 6px;
+    cursor: pointer;
 
     &:hover {
         text-decoration: underline;

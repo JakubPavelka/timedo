@@ -2,44 +2,39 @@
 @use 'styles/typography';
 @use 'styles/mixins/breakpoints';
 
+$input-padding-y: 6px;
+$input-padding-x: 10px;
+$input-padding-x-mobile: 6px;
+$input-border: 1px;
+$error-spacing: 6px;
+
 .ProfileForm {
     @include layout.flexColumn;
 }
 
 .ProfileForm__row {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 140px minmax(0, 1fr);
     align-items: start;
     gap: 16px;
-    padding: 12px 16px;
+    padding-block: 10px;
 
-    & + & {
-        border-top: 1px solid var(--border);
+    &:first-child {
+        padding-top: 0;
     }
 
     @include breakpoints.mobile {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4px;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: 12px;
     }
 }
 
 .ProfileForm__label {
     @include typography.text-sm(var(--text-2));
-    display: flex;
-    align-items: center;
-    // stejná výška jako hodnota/input, aby byl popisek vycentrovaný k prvnímu řádku
-    min-height: 36px;
-
-    @include breakpoints.mobile {
-        min-height: 0;
-    }
 }
 
 .ProfileForm__valueWrapper {
     @include layout.flexColumn;
-    justify-content: center;
-    min-height: 36px;
-    gap: 4px;
     min-width: 0;
     max-width: 400px;
 }
@@ -51,36 +46,48 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
+    transition: color 0.2s;
+
     &.--empty {
         color: var(--text-2);
         font-weight: 400;
     }
+
+    &.--disabled {
+        color: var(--text-3);
+        cursor: not-allowed;
+    }
 }
 
 .ProfileForm__input {
-    margin-left: -13px;
+    margin: calc(-1 * ($input-padding-y + $input-border))
+        calc(-1 * ($input-padding-x + $input-border));
+    border-radius: 8px;
 
     input {
-        padding: 7px 12px;
+        padding: $input-padding-y $input-padding-x;
+        font-weight: 600;
+
+        &::placeholder {
+            font-weight: 400;
+        }
     }
 
     @include breakpoints.mobile {
-        margin-left: 0;
+        margin-inline: calc(-1 * ($input-padding-x-mobile + $input-border));
+
+        input {
+            padding-inline: $input-padding-x-mobile;
+        }
     }
-}
-
-.ProfileForm__actions {
-    display: flex;
-    justify-content: flex-end;
-    padding: 12px 16px;
-    border-top: 1px solid var(--border);
-}
-
-.ProfileForm__submitButtonText {
-    @include layout.centerXY;
-    gap: 8px;
 }
 
 .ProfileForm__errorText {
     @include typography.text-error;
+    margin-top: calc($input-padding-y + $input-border + $error-spacing);
+    margin-left: calc(-1 * ($input-padding-x + $input-border));
+
+    @include breakpoints.mobile {
+        margin-left: calc(-1 * ($input-padding-x-mobile + $input-border));
+    }
 }

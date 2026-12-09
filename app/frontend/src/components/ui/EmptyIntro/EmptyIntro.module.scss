@@ -1,0 +1,65 @@
+@use 'styles/mixins/breakpoints';
+@use 'styles/mixins/layout';
+@use 'styles/typography';
+
+.EmptyIntro {
+    @include layout.flexColumn;
+    gap: 6px;
+}
+
+.EmptyIntro__symbols {
+    @include layout.centerY;
+    gap: 8px;
+    min-height: 20px;
+    margin-bottom: 6px;
+    user-select: none;
+}
+
+.EmptyIntro__symbol--orange {
+    --symbol-color: var(--warning);
+}
+
+.EmptyIntro__symbol--purple {
+    --symbol-color: var(--highlight);
+}
+
+.EmptyIntro__symbol--green {
+    --symbol-color: var(--info);
+}
+
+.EmptyIntro__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    display: inline-block;
+    background-color: var(--symbol-color);
+}
+
+.EmptyIntro__hash {
+    @include typography.text-lg(var(--symbol-color));
+    font-weight: 700;
+    line-height: 1;
+}
+
+.EmptyIntro__title {
+    @include typography.text-lg;
+    font-weight: 700;
+}
+
+.EmptyIntro__description {
+    @include typography.text-md(var(--text-2));
+    max-width: 500px;
+}
+
+.EmptyIntro__button {
+    margin-top: 12px;
+
+    @include breakpoints.tablet {
+        margin-top: 10px;
+    }
+}
+
+.EmptyIntro__buttonWrap {
+    @include layout.centerXY;
+    gap: 8px;
+}

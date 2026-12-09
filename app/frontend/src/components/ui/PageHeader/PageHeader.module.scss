@@ -1,0 +1,17 @@
+@use 'styles/mixins/layout';
+@use 'styles/mixins/breakpoints';
+@use 'styles/typography';
+
+.PageHeader {
+    @include layout.spaceBetweenY;
+    margin-bottom: 32px;
+
+    @include breakpoints.mobile {
+        margin-bottom: 24px;
+    }
+}
+
+.PageHeader__title {
+    @include typography.text-xl;
+    font-weight: 700;
+}

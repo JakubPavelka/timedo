@@ -6,6 +6,9 @@ import type {
     UpdateTaskData,
     UpdateTasksData,
 } from '@timedo/shared/src/schemas/taskSchema';
+import type { Task } from '@/store/taskStore';
+
+export type StatusCounts = Record<'ACTIVE' | 'TODO' | 'DONE', number>;
 
 export const taskApi = {
     createTask: async (data: TaskData) => {
@@ -32,7 +35,11 @@ export const taskApi = {
             const response = await apiClient.get('/api/task', {
                 params: { limit, offset, priority, status, project, search, tag },
             });
-            return { tasks: response.data.data, total: response.data.total as number };
+            return {
+                tasks: response.data.data as Task[],
+                total: response.data.total as number,
+                statusCounts: response.data.statusCounts as StatusCounts,
+            };
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 throw new ApiError(err.response?.data?.code ?? 'UNKNOWN_ERROR');

@@ -20,7 +20,7 @@ export const TaskListItemActions = (props: TaskListItemActionsProps) => {
     const { t } = useTranslation();
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const actionsPopoverRef = useRef<PopoverHandle>(null);
-    const { mutate: deleteTask } = useDeleteTask(props.taskId);
+    const { mutate: deleteTask, isPending: isDeleting } = useDeleteTask(props.taskId);
 
     const handleAreaClick = (e: MouseEvent) => {
         e.preventDefault();
@@ -74,12 +74,12 @@ export const TaskListItemActions = (props: TaskListItemActionsProps) => {
                     isOpen={showDeleteModal}
                     onClose={handleCloseDeleteModal}
                     onConfirm={handleDeleteTask}
+                    isLoading={isDeleting}
+                    confirmIcon={<Trash2 width={16} height={16} />}
                     variant={'danger'}
                     title={t('TaskDetail.deleteTaskModalTitle')}
                     description={t('TaskDetail.deleteTaskModalDescription')}
-                    icon={<Trash2 width={18} height={18} />}
                     confirmText={t('General.delete')}
-                    confirmIcon={<Trash2 width={16} height={16} />}
                 />
             )}
         </div>

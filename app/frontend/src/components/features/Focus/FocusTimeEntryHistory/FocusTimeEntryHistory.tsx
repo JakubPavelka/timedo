@@ -10,11 +10,24 @@ import {
     FocusTimeEntryHistoryItem,
     type FocusTimeEntryHistoryItemProps,
 } from './FocusTimeEntryHistoryItem';
+import { FocusTimeEntryHistoryItemSkeleton } from './FocusTimeEntryHistoryItemSkeleton';
+import clsx from 'clsx';
 import styles from './FocusTimeEntryHistory.module.scss';
+
+const SKELETON_ROWS = [
+    { titleWidth: '35%', hasMeta: true },
+    { titleWidth: '50%', hasMeta: false },
+    { titleWidth: '28%', hasMeta: true },
+    { titleWidth: '42%', hasMeta: true },
+    { titleWidth: '32%', hasMeta: false },
+];
 
 type FocusTimeEntryHistoryProps = {
     timeEntries: FocusTimeEntryHistoryItemProps[];
     hasMore?: boolean;
+    isLoading?: boolean;
+    isRefreshing?: boolean;
+    isLoadingMore?: boolean;
     entriesSum?: number;
     emptySearch?: boolean;
     onSearchChange?: (search: string) => void;
@@ -25,6 +38,8 @@ type FocusTimeEntryHistoryProps = {
     taskOptions: SelectOption[];
     onEntryTaskChange: (id: string, taskId: string | null) => void;
     onEntryDescriptionSubmit: (id: string, description: string) => void;
+    onEntryContinue: (entry: FocusTimeEntryHistoryItemProps) => void;
+    canContinue: boolean;
 };
 
 export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
@@ -46,36 +61,37 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
 
     const handleClearSearch = () => setSearchText('');
 
+    const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+        setSearchText(e.target.value);
+
     const handleGoToTasksClick = () => navigate({ to: '/dashboard/tasks' });
 
     return (
         <div className={styles.FocusTimeEntryHistory}>
-            <div className={styles.FocusTimeEntryHistory__headerWrapper}>
-                <p className={styles.FocusTimeEntryHistory__title}>
-                    {t('Focus.History.historyTracking')}
-                </p>
-                {!isEmpty && (
-                    <div className={styles.FocusTimeEntryHistory__searchInput}>
-                        <Input
-                            id={'task-search'}
-                            placeholder={t('Focus.History.searchPlaceholder')}
-                            prefixIcon={<Search width={16} height={16} />}
-                            value={searchText}
-                            onChange={(e) => setSearchText(e.target.value)}
-                            suffixIcon={
-                                searchText.length > 0 && (
-                                    <X
-                                        width={12}
-                                        height={12}
-                                        onClick={handleClearSearch}
-                                    />
-                                )
-                            }
-                        />
-                    </div>
-                )}
-            </div>
-            {isEmpty ? (
+            {!isEmpty && (
+                <div className={styles.FocusTimeEntryHistory__searchInput}>
+                    <Input
+                        id={'time-entry-search'}
+                        variant={'ghost'}
+                        placeholder={t('Focus.History.searchPlaceholder')}
+                        prefixIcon={<Search width={16} height={16} />}
+                        value={searchText}
+                        onChange={handleSearchChange}
+                        suffixIcon={
+                            searchText.length > 0 && (
+                                <X width={12} height={12} onClick={handleClearSearch} />
+                            )
+                        }
+                    />
+                </div>
+            )}
+            {props.isLoading ? (
+                <ul className={styles.FocusTimeEntryHistory__list} aria-busy>
+                    {SKELETON_ROWS.map((row, index) => (
+                        <FocusTimeEntryHistoryItemSkeleton key={index} {...row} />
+                    ))}
+                </ul>
+            ) : isEmpty ? (
                 <div className={styles.FocusTimeEntryHistory__emptyWrapper}>
                     <div className={styles.FocusTimeEntryHistory__emptyIcon}>
                         <History width={24} height={24} />
@@ -92,22 +108,33 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
                 </div>
             ) : (
                 <>
-                    {props.timeEntries?.map((entry) => (
-                        <FocusTimeEntryHistoryItem
-                            key={entry.id}
-                            {...entry}
-                            onDeleteClick={handleDeleteClick(entry.id)}
-                            onItemClick={() => props.onItemClick?.(entry.id)}
-                            isExpanded={props.expandedEntryId === entry.id}
-                            taskOptions={props.taskOptions}
-                            onTaskChange={(taskId) =>
-                                props.onEntryTaskChange(entry.id, taskId)
-                            }
-                            onDescriptionSubmit={(description) =>
-                                props.onEntryDescriptionSubmit(entry.id, description)
-                            }
-                        />
-                    ))}
+                    <ul
+                        className={clsx(
+                            styles.FocusTimeEntryHistory__list,
+                            props.isRefreshing &&
+                                styles['FocusTimeEntryHistory__list--refreshing']
+                        )}
+                        aria-busy={props.isRefreshing}
+                    >
+                        {props.timeEntries?.map((entry) => (
+                            <FocusTimeEntryHistoryItem
+                                key={entry.id}
+                                {...entry}
+                                onDeleteClick={handleDeleteClick(entry.id)}
+                                onItemClick={() => props.onItemClick?.(entry.id)}
+                                isExpanded={props.expandedEntryId === entry.id}
+                                canContinue={props.canContinue}
+                                onContinueClick={() => props.onEntryContinue(entry)}
+                                taskOptions={props.taskOptions}
+                                onTaskChange={(taskId) =>
+                                    props.onEntryTaskChange(entry.id, taskId)
+                                }
+                                onDescriptionSubmit={(description) =>
+                                    props.onEntryDescriptionSubmit(entry.id, description)
+                                }
+                            />
+                        ))}
+                    </ul>
                     {emptySearch && (
                         <div className={styles.FocusTimeEntryHistory__emptyWrapper}>
                             <div className={styles.FocusTimeEntryHistory__emptyIcon}>
@@ -125,6 +152,7 @@ export const FocusTimeEntryHistory = (props: FocusTimeEntryHistoryProps) => {
                         <Button
                             variant={'outline'}
                             fullWidth
+                            isLoading={props.isLoadingMore}
                             onClick={props.onLoadMoreClick}
                             className={styles.FocusTimeEntryHistory__loadMoreButton}
                         >

@@ -30,7 +30,7 @@ export const loginLimiter = rateLimit({
 export const meGetLimiter = rateLimit({
     ...commonOptions,
     windowMs: 15 * 60 * 1000, // 15min
-    limit: 100,
+    limit: 300,
 });
 
 export const mePutLimiter = rateLimit({

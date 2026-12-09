@@ -4,6 +4,7 @@
 
 .Button {
     @include layout.centerXY;
+    position: relative;
     cursor: pointer;
     border-radius: 10px;
     padding: 10px 24px;
@@ -39,6 +40,17 @@
     background-color: transparent;
     color: var(--text);
     border: 1px solid var(--border);
+    transition: background-color 0.2s;
+
+    &:hover {
+        background-color: var(--surface-2);
+    }
+}
+
+.Button--ghost {
+    background-color: transparent;
+    color: var(--text);
+    padding-inline: 12px;
     transition: background-color 0.2s;
 
     &:hover {
@@ -84,6 +96,10 @@
     @include typography.text-sm;
     font-weight: 700;
     color: inherit;
+
+    &.--hidden {
+        visibility: hidden;
+    }
 }
 
 .Button__chevronRight {
@@ -96,5 +112,12 @@
 }
 
 .Button__spinner {
-    margin-left: 10px;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+.Button .Button__spinner {
+    border-color: color-mix(in srgb, currentColor 30%, transparent);
+    border-top-color: currentColor;
 }

@@ -6,97 +6,50 @@
     @include layout.centerY;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 16px;
-
-    @include breakpoints.tablet {
-        justify-content: flex-start;
-    }
-
-    @media (min-width: 641px) and (max-width: 723px) {
-        display: grid;
-        grid-template-columns: 1fr auto;
-    }
+    gap: 16px 24px;
 
     @include breakpoints.mobile {
         gap: 12px;
     }
 }
 
-.TaskHeader__leftSide {
+.TaskHeader__rightSide {
     @include layout.centerY;
-    justify-content: flex-start;
-    flex: 1;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 4px;
+    margin-left: auto;
 
     @include breakpoints.tablet {
-        display: contents;
+        width: 100%;
+    }
+
+    @include breakpoints.mobile {
+        flex-wrap: wrap;
     }
 }
 
 .TaskHeader__searchInput {
-    max-width: 250px;
-    width: 100%;
+    width: 200px;
     min-width: 0;
+    margin-right: 8px;
 
-    @media (min-width: 641px) and (max-width: 723px) {
-        grid-column: 1;
-        grid-row: 1;
-        max-width: none;
-        width: auto;
+    > div {
+        height: 36px;
     }
 
-    @include breakpoints.mobile {
-        max-width: none;
+    @include breakpoints.tablet {
         width: auto;
         flex: 1;
-        order: -1;
-    }
-}
-
-.TaskHeader__filterWrapper {
-    @media (min-width: 641px) and (max-width: 723px) {
-        grid-column: 2;
-        grid-row: 1;
     }
 
     @include breakpoints.mobile {
-        flex-shrink: 0;
-        order: -1;
-    }
-}
-
-.TaskHeader__statusWrapper {
-    @media (min-width: 641px) and (max-width: 723px) {
-        grid-column: 1;
-        grid-row: 2;
-        justify-self: center;
-    }
-
-    @include breakpoints.mobile {
-        width: 100%;
-    }
-}
-
-.TaskHeader__newTaskButton {
-    @media (min-width: 641px) and (max-width: 723px) {
-        grid-column: 2;
-        grid-row: 2;
+        flex-basis: 100%;
+        margin-right: 0;
     }
 }
 
 .TaskHeader__buttonWrapper {
     @include layout.centerXY;
     gap: 8px;
-}
-
-.TaskHeader__rightSide {
-    @include layout.centerY;
-    gap: 8px;
-
-    @include breakpoints.tablet {
-        display: contents;
-    }
 }
 
 .TaskHeader__filterMenu {

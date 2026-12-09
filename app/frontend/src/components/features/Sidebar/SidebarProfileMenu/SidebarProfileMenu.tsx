@@ -34,7 +34,9 @@ export const SidebarProfileMenu = (props: SidebarProfileMenuProps) => {
     const { t } = useTranslation();
     const [modalOpen, setModalOpen] = useState(false);
     const [languageView, setLanguageView] = useState(false);
-    const { mutate: logout } = useLogout();
+    const { mutate: logout, isPending: isLoggingOut } = useLogout();
+
+    const handleLogout = () => logout();
     const { theme, setTheme } = useTheme();
     const { language, setLanguage } = useLanguage();
     const czLang = language === 'cs-CZ';
@@ -129,13 +131,13 @@ export const SidebarProfileMenu = (props: SidebarProfileMenuProps) => {
                     <ConfirmModal
                         isOpen={modalOpen}
                         onClose={handleCloseModal}
-                        onConfirm={logout}
+                        onConfirm={handleLogout}
+                        isLoading={isLoggingOut}
+                        confirmIcon={<LogOut width={16} height={16} />}
                         title={`${t('Profile.logout')}?`}
                         description={t('Profile.logoutModalText')}
                         variant={'danger'}
-                        icon={<LogOut width={18} height={18} />}
                         confirmText={t('Profile.logout')}
-                        confirmIcon={<LogOut width={16} height={16} />}
                     />
                 </>
             ) : (

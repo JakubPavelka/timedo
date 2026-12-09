@@ -1,10 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { ComingSoon } from '@/components/ui/ComingSoon/ComingSoon';
+import { Construction } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
 
 export const OverviewView = () => {
     const { t } = useTranslation();
 
     return (
-        <ComingSoon title={t('Overview.title')} description={t('Overview.description')} />
+        <EmptyState
+            icon={<Construction width={24} height={24} />}
+            title={t('Overview.title')}
+            description={t('Overview.description')}
+        />
     );
 };

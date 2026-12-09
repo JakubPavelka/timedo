@@ -1,0 +1,72 @@
+@use 'styles/mixins/layout';
+@use 'styles/mixins/components';
+@use 'styles/typography';
+@use 'styles/mixins/breakpoints';
+
+.Tabs {
+    @include layout.centerY;
+    gap: 24px;
+
+    @include breakpoints.mobile {
+        width: calc(100% + 8px);
+        gap: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 4px;
+        margin: -4px;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+
+.Tabs__tab {
+    @include components.button-reset;
+    display: flex;
+    align-items: baseline;
+    padding-block: 4px;
+    gap: 4px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    border-radius: 2px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: border-color 0.3s;
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &--active {
+        border-bottom-color: var(--accent-text);
+    }
+}
+
+.Tabs__label {
+    @include typography.text-md(var(--text-2));
+    display: inline-flex;
+    flex-direction: column;
+    transition: color 0.3s;
+
+    &::after {
+        content: attr(data-label);
+        font-weight: 500;
+        height: 0;
+        visibility: hidden;
+        overflow: hidden;
+        user-select: none;
+        pointer-events: none;
+    }
+
+    &--active {
+        color: var(--text);
+        font-weight: 500;
+    }
+}
+
+.Tabs__count {
+    @include typography.text-sm(var(--text-2));
+    font-variant-numeric: tabular-nums;
+}

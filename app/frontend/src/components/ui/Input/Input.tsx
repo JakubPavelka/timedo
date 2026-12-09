@@ -10,6 +10,7 @@ type InputProps = {
     prefixIcon?: React.ReactNode;
     suffixIcon?: React.ReactNode;
     variant?: InputVariant;
+    compact?: boolean;
 } & React.InputHTMLAttributes<HTMLInputElement>;
 
 const ICON_SIZE = 16;
@@ -18,6 +19,7 @@ export const Input = ({
     prefixIcon,
     suffixIcon,
     variant = 'default',
+    compact = false,
     type,
     disabled,
     className,
@@ -31,7 +33,14 @@ export const Input = ({
     const inputType = type === 'password' && showPassword ? 'text' : type;
 
     return (
-        <div className={clsx(styles.Input, styles[`Input--${variant}`], className)}>
+        <div
+            className={clsx(
+                styles.Input,
+                styles[`Input--${variant}`],
+                compact && styles['Input--compact'],
+                className
+            )}
+        >
             {prefixIcon && <div className={styles.Input__prefixIcon}>{prefixIcon}</div>}
             <input
                 className={clsx(

@@ -1,25 +1,15 @@
 @use 'styles/mixins/layout';
-@use 'styles/mixins/breakpoints';
 @use 'styles/typography';
 
-.ComingSoon {
+.EmptyState {
     @include layout.flexColumn;
     align-items: center;
     justify-content: center;
     min-height: 100%;
-    padding: 32px;
     text-align: center;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
 }
 
-.ComingSoon__icon {
+.EmptyState__icon {
     @include layout.centerXY;
     background-color: var(--accent-soft);
     color: var(--accent-text);
@@ -29,12 +19,16 @@
     margin-bottom: 16px;
 }
 
-.ComingSoon__title {
+.EmptyState__title {
     @include typography.text-xl;
     margin-bottom: 8px;
 }
 
-.ComingSoon__description {
+.EmptyState__description {
     @include typography.text-md(var(--text-2));
     max-width: 360px;
+}
+
+.EmptyState__action {
+    margin-top: 24px;
 }

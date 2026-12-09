@@ -1,11 +1,10 @@
-import { Card } from '@/components/ui/Card/Card';
-import { Edit, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ProfileForm } from '../../Forms/ProfileForm/ProfileForm';
-import styles from './ProfilePersonalInfo.module.scss';
 import { useState } from 'react';
 import type { ProfileData } from '@timedo/shared/src/schemas/profileSchema';
-import { SectionHeader } from '@/components/ui/SectionHeader/SectionHeader';
+import { SettingsSection } from '@/components/ui/SettingsSection/SettingsSection';
+import { Button } from '@/components/ui/Button/Button';
+import { ProfileForm, PROFILE_FORM_ID } from '../../Forms/ProfileForm/ProfileForm';
+import styles from './ProfilePersonalInfo.module.scss';
 
 type ProfilePersonalInfoProps = {
     onSubmit: (data: ProfileData) => Promise<unknown>;
@@ -13,40 +12,63 @@ type ProfilePersonalInfoProps = {
 
 export const ProfilePersonalInfo = (props: ProfilePersonalInfoProps) => {
     const [isEditing, setIsEditing] = useState(false);
+    const [isSaving, setIsSaving] = useState(false);
     const { t } = useTranslation();
 
-    const handleClickEditing = () => setIsEditing((prev) => !prev);
+    const handleStartEditing = () => setIsEditing(true);
+    const handleCancelEditing = () => setIsEditing(false);
 
     const handleSubmit = async (data: ProfileData) => {
+        setIsSaving(true);
         try {
             await props.onSubmit(data);
             setIsEditing(false);
         } catch {
             //
+        } finally {
+            setIsSaving(false);
         }
     };
 
     return (
-        <section className={styles.ProfilePersonalInfo}>
-            <div className={styles.ProfilePersonalInfo__topWrapper}>
-                <SectionHeader title={t('Profile.PersonalInfo.title')} />
-                <button
-                    className={styles.ProfilePersonalInfo__button}
-                    onClick={handleClickEditing}
-                >
-                    {isEditing ? (
-                        <X width={16} height={16} />
-                    ) : (
-                        <Edit width={16} height={16} />
-                    )}
-                    <span className={styles.ProfilePersonalInfo__editText}>
-                        {t(isEditing ? 'General.cancel' : 'General.edit')}
-                    </span>
-                </button>
+        <SettingsSection title={t('Profile.PersonalInfo.title')}>
+            <div className={styles.ProfilePersonalInfo__layout}>
+                <div className={styles.ProfilePersonalInfo__form}>
+                    <ProfileForm
+                        onSubmit={handleSubmit}
+                        onCancel={handleCancelEditing}
+                        isEditing={isEditing}
+                    />
+                </div>
+                {!isEditing && (
+                    <Button
+                        className={styles.ProfilePersonalInfo__button}
+                        variant={'outline'}
+                        onClick={handleStartEditing}
+                    >
+                        {t('General.edit')}
+                    </Button>
+                )}
             </div>
-            <Card flush>
-                <ProfileForm onSubmit={handleSubmit} isEditing={isEditing} />
-            </Card>
-        </section>
+            {isEditing && (
+                <div className={styles.ProfilePersonalInfo__formActions}>
+                    <Button
+                        className={styles.ProfilePersonalInfo__button}
+                        variant={'outline'}
+                        onClick={handleCancelEditing}
+                    >
+                        {t('General.cancel')}
+                    </Button>
+                    <Button
+                        className={styles.ProfilePersonalInfo__button}
+                        type={'submit'}
+                        form={PROFILE_FORM_ID}
+                        isLoading={isSaving}
+                    >
+                        {t('General.save')}
+                    </Button>
+                </div>
+            )}
+        </SettingsSection>
     );
 };

@@ -2,19 +2,12 @@
 @use 'styles/mixins/breakpoints';
 
 .FocusView {
+    @include layout.pageContainer;
+}
+
+.FocusView__content {
     @include layout.flexColumn;
     gap: 24px;
-    padding: 32px;
-    max-width: 920px;
-    margin-inline: auto;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
 }
 
 .FocusView__topWrapper {

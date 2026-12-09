@@ -4,11 +4,11 @@
 
 .OptionItem {
     @include layout.spaceBetweenY;
-    padding: 16px;
+    padding-block: 12px;
     gap: 16px;
 
-    & + & {
-        border-top: 1px solid var(--border);
+    &:first-child {
+        padding-top: 0;
     }
 
     &.--stackMobile {
@@ -22,11 +22,13 @@
 
 .OptionItem__textWrapper {
     @include layout.flexColumn;
+    gap: 2px;
+    min-width: 0;
 }
 
 .OptionItem__title {
     @include typography.text-sm;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .OptionItem__description {

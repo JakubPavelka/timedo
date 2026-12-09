@@ -1,16 +1,12 @@
+import clsx from 'clsx';
 import { TaskHeader } from '@/components/features/Task/TaskHeader/TaskHeader';
 import { NewTaskDialog } from '@/components/features/Task/NewTaskDialog/NewTaskDialog';
 import { useEffect, useState } from 'react';
 import { useGetTasks } from '@/hooks/api/useTask';
-import { useDelayedPending } from '@/hooks/useDelayedPending';
 import { useNewTaskModal } from '@/hooks/useNewTaskModal';
-import { toast } from 'sonner';
-import { getErrorMessage } from '@/utils/getErrorMessage';
 import { useTranslation } from 'react-i18next';
-import { useTaskStore } from '@/store/taskStore';
 import { TaskListItem } from '@/components/features/Task/TaskListItem/TaskListItem';
 import { TaskListItemSkeleton } from '@/components/features/Task/TaskListItemSkeleton/TaskListItemSkeleton';
-import { Checkbox } from '@/components/ui/Checkbox/Checkbox';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Route } from '@/routes/dashboard/tasks/index';
 import { FilePlus2, Plus } from 'lucide-react';
@@ -19,6 +15,8 @@ import { Pagination } from '@/components/ui/Pagination/Pagination';
 import { useCreateTimeEntry } from '@/hooks/api/useTimeEntry';
 import { EntryType } from '@timedo/shared/src/schemas/timeEntrySchema';
 import { useTimerMode } from '@/hooks/useTimerMode';
+import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
 import styles from './TaskView.module.scss';
 
 export const TaskView = () => {
@@ -30,7 +28,6 @@ export const TaskView = () => {
         handleCreateTask,
     } = useNewTaskModal();
     const [selectedTaskIds, setSelectedTaskIds] = useState<Set<string>>(new Set());
-    const tasks = useTaskStore((s) => s.tasks);
     const { mutate: createTimeEntry } = useCreateTimeEntry();
     const { priority, status, project, search, tag, offset, limit } = Route.useSearch();
     const priorityFilter = priority ? priority.split(',') : undefined;
@@ -41,7 +38,11 @@ export const TaskView = () => {
     const setTimerMode = useTimerMode((s) => s.setTimerMode);
     const currentLimit = limit ?? 10;
     const currentOffset = offset ?? 0;
-    const { isPending, data } = useGetTasks(
+    const {
+        isPending: isFirstLoad,
+        isPlaceholderData,
+        data,
+    } = useGetTasks(
         currentLimit,
         currentOffset,
         priorityFilter,
@@ -50,18 +51,20 @@ export const TaskView = () => {
         search,
         tagFilter
     );
-    const showSkeleton = useDelayedPending(isPending);
+    const tasks = data?.tasks ?? [];
+    const isRefreshingList = isPlaceholderData;
     const total = data?.total ?? 0;
+    const statusCounts = data?.statusCounts;
     const currentPage = Math.floor(currentOffset / currentLimit) + 1;
     const maxPage = Math.max(Math.ceil(total / currentLimit), 1);
     const lastPageOffset = (maxPage - 1) * currentLimit;
 
     useEffect(() => {
-        if (isPending || currentOffset <= lastPageOffset) {
+        if (isFirstLoad || isRefreshingList || currentOffset <= lastPageOffset) {
             return;
         }
         navigate({ search: (prev) => ({ ...prev, offset: lastPageOffset }) });
-    }, [isPending, currentOffset, lastPageOffset, navigate]);
+    }, [isFirstLoad, isRefreshingList, currentOffset, lastPageOffset, navigate]);
 
     const visibleSelectedTaskIds = new Set(
         tasks.filter((task) => selectedTaskIds.has(task.id)).map((task) => task.id)
@@ -111,78 +114,83 @@ export const TaskView = () => {
 
     const handleTrackClick = (taskId: string) => {
         setTimerMode(EntryType.STOPWATCH);
-        createTimeEntry(
-            { taskId, type: EntryType.STOPWATCH },
-            {
-                onSuccess: () => navigateGlobal({ to: '/dashboard/focus' }),
-                onError: (err) =>
-                    toast.error(getErrorMessage(err, 'Focus.startError', t)),
-            }
-        );
+        createTimeEntry({ taskId, type: EntryType.STOPWATCH });
+        navigateGlobal({ to: '/dashboard/focus' });
     };
 
     return (
         <div className={styles.TaskView}>
-            <TaskHeader
-                onNewTaskClick={openModal}
-                selectedTasks={visibleSelectedTaskIds}
-                onUnselectAll={handleUnselectAll}
-            />
-            {showSkeleton ? (
-                <div className={styles.TaskView__tasksWrapper}>
-                    {Array.from({ length: currentLimit }).map((_, index) => (
-                        <TaskListItemSkeleton key={index} />
-                    ))}
-                </div>
-            ) : isPending ? null : tasks.length > 0 ? (
-                <>
-                    <Checkbox
-                        className={styles.TaskView__selectAllWrapper}
-                        label={t('Task.selectAll')}
-                        checked={allTasksSelected}
-                        onChange={handleToggleSelectAll}
-                    />
-                    <div className={styles.TaskView__tasksWrapper}>
-                        {tasks.map((task) => (
-                            <Link
-                                className={styles.TaskView__taskLink}
-                                key={task.id}
-                                to={task.id}
-                                search={(prev) => prev}
-                            >
-                                <TaskListItem
-                                    id={task.id}
-                                    priority={task.priority}
-                                    status={task.status}
-                                    title={task.title}
-                                    project={task.project ?? undefined}
-                                    tags={task.tags}
-                                    selected={selectedTaskIds.has(task.id)}
-                                    isTracked={task.isTracked}
-                                    workedTime={task.workedTime}
-                                    estimatedTime={task.estimatedTime}
-                                    onSelectChange={handleSelectChange}
-                                    onTrackClick={handleTrackClick}
-                                />
-                            </Link>
-                        ))}
-                    </div>
-                </>
-            ) : (
-                <div className={styles.TaskView__emptyWrapper}>
-                    <div className={styles.TaskView__emptyIcon}>
-                        <FilePlus2 width={24} height={24} />
-                    </div>
-                    <p className={styles.TaskView__noTaskTitle}>{t('Task.noTasks')}</p>
-                    <p className={styles.TaskView__noTaskDescription}>
-                        {t('Task.noTasksDescription')}
-                    </p>
+            <PageHeader
+                title={t('Sidebar.tasks')}
+                rightActions={
                     <Button onClick={openModal}>
                         <span className={styles.TaskView__buttonWrapper}>
                             <Plus width={16} height={16} />
                             <span>{t('Task.newTask')}</span>
                         </span>
                     </Button>
+                }
+            />
+            <TaskHeader
+                selectedTasks={visibleSelectedTaskIds}
+                allTasksSelected={allTasksSelected}
+                onToggleSelectAll={handleToggleSelectAll}
+                onUnselectAll={handleUnselectAll}
+                statusCounts={statusCounts}
+            />
+            {isFirstLoad ? (
+                <div className={styles.TaskView__tasksWrapper}>
+                    {Array.from({ length: currentLimit }).map((_, index) => (
+                        <TaskListItemSkeleton key={index} />
+                    ))}
+                </div>
+            ) : tasks.length > 0 ? (
+                <div
+                    className={clsx(
+                        styles.TaskView__tasksWrapper,
+                        isRefreshingList && styles['TaskView__tasksWrapper--refreshing']
+                    )}
+                    aria-busy={isRefreshingList}
+                >
+                    {tasks.map((task) => (
+                        <Link
+                            className={styles.TaskView__taskLink}
+                            key={task.id}
+                            to={task.id}
+                            search={(prev) => prev}
+                        >
+                            <TaskListItem
+                                id={task.id}
+                                priority={task.priority}
+                                status={task.status}
+                                title={task.title}
+                                project={task.project ?? undefined}
+                                tags={task.tags}
+                                selected={selectedTaskIds.has(task.id)}
+                                isTracked={task.isTracked}
+                                workedTime={task.workedTime}
+                                estimatedTime={task.estimatedTime}
+                                onSelectChange={handleSelectChange}
+                                onTrackClick={handleTrackClick}
+                            />
+                        </Link>
+                    ))}
+                </div>
+            ) : (
+                <div className={styles.TaskView__emptyWrapper}>
+                    <EmptyState
+                        icon={<FilePlus2 width={24} height={24} />}
+                        title={t('Task.noTasks')}
+                        description={t('Task.noTasksDescription')}
+                        action={
+                            <Button onClick={openModal}>
+                                <span className={styles.TaskView__buttonWrapper}>
+                                    <Plus width={16} height={16} />
+                                    <span>{t('Task.newTask')}</span>
+                                </span>
+                            </Button>
+                        }
+                    />
                 </div>
             )}
             <div className={styles.TaskView__paginationWrapper}>

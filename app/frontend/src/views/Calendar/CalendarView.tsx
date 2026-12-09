@@ -1,10 +1,15 @@
 import { useTranslation } from 'react-i18next';
-import { ComingSoon } from '@/components/ui/ComingSoon/ComingSoon';
+import { Construction } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState/EmptyState';
 
 export const CalendarView = () => {
     const { t } = useTranslation();
 
     return (
-        <ComingSoon title={t('Calendar.title')} description={t('Calendar.description')} />
+        <EmptyState
+            icon={<Construction width={24} height={24} />}
+            title={t('Calendar.title')}
+            description={t('Calendar.description')}
+        />
     );
 };

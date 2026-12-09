@@ -4,35 +4,35 @@
 @use 'styles/mixins/breakpoints';
 
 .FocusTimeEntryHistory {
-    @include components.box-base;
+    @include layout.flexColumn;
+    gap: 16px;
+}
+
+.FocusTimeEntryHistory__list {
+    @include layout.flexColumn;
+    gap: 2px;
+    list-style: none;
+    transition: opacity 0.2s;
+}
+
+.FocusTimeEntryHistory__list--refreshing {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 .FocusTimeEntryHistory__searchInput {
-    max-width: 250px;
+    max-width: 320px;
     width: 100%;
     min-width: 0;
+    padding-inline: 12px;
 
     @include breakpoints.mobile {
         max-width: 100%;
     }
 }
 
-.FocusTimeEntryHistory__title {
-    @include typography.text-md;
-    font-weight: 700;
-}
-
-.FocusTimeEntryHistory__headerWrapper {
-    @include layout.spaceBetweenY;
-
-    @include breakpoints.mobile {
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-}
-
 .FocusTimeEntryHistory__loadMoreButton {
-    margin-top: 16px;
+    margin-top: 8px;
     width: fit-content;
     margin-inline: auto;
 }

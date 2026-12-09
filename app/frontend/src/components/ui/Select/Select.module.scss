@@ -21,6 +21,10 @@
     }
 }
 
+.Select--compact .Select__trigger {
+    padding: 8px 12px;
+}
+
 .Select__trigger--hasPills {
     padding-top: 9px;
     padding-bottom: 9px;

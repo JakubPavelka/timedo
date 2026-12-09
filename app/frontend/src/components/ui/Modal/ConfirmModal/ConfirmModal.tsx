@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Modal } from '../Modal';
 import { Button } from '../../Button/Button';
 import { Input } from '../../Input/Input';
@@ -15,9 +15,10 @@ type ConfirmModalProps = {
     variant: 'danger' | 'primary';
     confirmText: string;
     confirmIcon?: React.ReactNode;
-    icon?: React.ReactNode;
     confirmationWord?: string;
     confirmationLabel?: string;
+    isLoading?: boolean;
+    showDivider?: boolean;
 };
 
 export const ConfirmModal = (props: ConfirmModalProps) => {
@@ -37,29 +38,32 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
         props.confirmationWord !== undefined &&
         confirmationInput !== props.confirmationWord;
 
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (isConfirmDisabled || props.isLoading) {
+            return;
+        }
+        props.onConfirm();
+    };
+
     return (
         <Modal isOpen={props.isOpen} onClose={props.onClose}>
-            <div className={styles.ConfirmModal}>
-                {props.icon && (
-                    <div
-                        className={clsx(
-                            styles.ConfirmModal__iconWrapper,
-                            styles[`--${props.variant}`]
-                        )}
-                    >
-                        {props.icon}
-                    </div>
-                )}
+            <form className={styles.ConfirmModal} onSubmit={handleSubmit}>
                 <p className={styles.ConfirmModal__title}>{props.title}</p>
-                <p className={styles.ConfirmModal__text}>{props.description}</p>
+                <p className={styles.ConfirmModal__description}>{props.description}</p>
                 {props.confirmationWord && (
-                    <div className={styles.ConfirmModal__confirmationWrapper}>
+                    <div className={styles.ConfirmModal__field}>
                         {props.confirmationLabel && (
-                            <label className={styles.ConfirmModal__confirmationLabel}>
+                            <label
+                                className={styles.ConfirmModal__label}
+                                htmlFor={'confirmModalConfirmation'}
+                            >
                                 {props.confirmationLabel}
                             </label>
                         )}
                         <Input
+                            id={'confirmModalConfirmation'}
+                            className={styles.ConfirmModal__input}
                             value={confirmationInput}
                             onChange={handleConfirmationInputChange}
                             placeholder={props.confirmationWord}
@@ -67,25 +71,38 @@ export const ConfirmModal = (props: ConfirmModalProps) => {
                             autoCorrect={'off'}
                             autoCapitalize={'off'}
                             spellCheck={false}
+                            autoFocus
                         />
                     </div>
                 )}
-                <div className={styles.ConfirmModal__buttonsWrapper}>
-                    <Button onClick={props.onClose} variant={'outline'}>
-                        <p>{t('General.cancel')}</p>
+                <div
+                    className={clsx(
+                        styles.ConfirmModal__buttonsWrapper,
+                        props.showDivider && styles['--divider']
+                    )}
+                >
+                    <Button
+                        className={clsx(styles.ConfirmModal__button, styles['--outline'])}
+                        variant={'outline'}
+                        onClick={props.onClose}
+                        type={'button'}
+                    >
+                        {t('General.cancel')}
                     </Button>
                     <Button
-                        onClick={props.onConfirm}
+                        className={styles.ConfirmModal__button}
                         variant={props.variant}
+                        type={'submit'}
                         disabled={isConfirmDisabled}
+                        isLoading={props.isLoading}
                     >
                         <span className={styles.ConfirmModal__buttonText}>
-                            {props?.confirmIcon}
+                            {props.confirmIcon}
                             <span>{props.confirmText}</span>
                         </span>
                     </Button>
                 </div>
-            </div>
+            </form>
         </Modal>
     );
 };

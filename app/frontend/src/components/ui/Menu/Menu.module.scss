@@ -1,0 +1,74 @@
+@use 'styles/typography';
+@use 'styles/mixins/layout';
+@use 'styles/mixins/components';
+@use 'styles/mixins/breakpoints';
+
+.Menu {
+    @include layout.flexColumn;
+    gap: 2px;
+    min-width: 180px;
+    padding: 4px;
+}
+
+.Menu__item {
+    @include components.button-reset;
+    @include typography.text-sm;
+    @include layout.centerY;
+    gap: 8px;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--surface-2);
+        outline: none;
+    }
+
+    @include breakpoints.tablet {
+        padding: 6px;
+    }
+}
+
+.Menu__item--danger {
+    color: var(--danger);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--danger-soft);
+    }
+}
+
+.Menu__item--bold {
+    font-weight: 600;
+}
+
+.Menu__label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.Menu__suffix {
+    @include layout.centerXY;
+    margin-left: auto;
+    flex-shrink: 0;
+    color: var(--text-2);
+}
+
+.Menu__icon {
+    @include layout.centerXY;
+    flex-shrink: 0;
+}
+
+.Menu__divider {
+    height: 1px;
+    margin-block: 6px;
+    background-color: var(--border);
+}

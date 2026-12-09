@@ -8,6 +8,7 @@ type ButtonVariant =
     | 'primary'
     | 'secondary'
     | 'outline'
+    | 'ghost'
     | 'danger'
     | 'outline-danger'
     | 'outline-success';
@@ -42,16 +43,16 @@ export const Button = (props: ButtonProps) => {
             )}
             type={type ?? 'button'}
             disabled={isLoading || disabled}
+            aria-busy={isLoading}
             {...rest}
         >
             {havePlayIcon && (
                 <Play className={styles.Button_playIcon} width={10} height={10} />
             )}
-            {isLoading ? (
-                <Spinner size={'md'} className={styles.Button__spinner} />
-            ) : (
-                <span className={styles.Button__text}>{children}</span>
-            )}
+            <span className={clsx(styles.Button__text, isLoading && styles['--hidden'])}>
+                {children}
+            </span>
+            {isLoading && <Spinner size={'md'} className={styles.Button__spinner} />}
         </button>
     );
 };

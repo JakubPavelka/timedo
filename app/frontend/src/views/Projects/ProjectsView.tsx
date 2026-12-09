@@ -1,16 +1,15 @@
-import { ProgressCard } from '@/components/ui/ProgressCard/ProgressCard';
 import {
     useCreateProject,
     useDeleteProject,
     useGetProjectsWithTasks,
     useUpdateProject,
 } from '@/hooks/api/useProject';
-import { AddCard } from '@/components/ui/AddCard/AddCard';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { Plus, Trash } from 'lucide-react';
+import { Button } from '@/components/ui/Button/Button';
 import { ConfirmModal } from '@/components/ui/Modal/ConfirmModal/ConfirmModal';
-import { Trash } from 'lucide-react';
 import { toast } from 'sonner';
 import { getErrorMessage } from '@/utils/getErrorMessage';
 import { LabelColorModal } from '@/components/ui/Modal/LabelColorModal/LabelColorModal';
@@ -20,6 +19,9 @@ import {
 } from '@timedo/shared/src/schemas/projectSchema';
 import type { ProjectWithTasks } from '@/api/project/project.api';
 import { PRESET_COLORS } from '@/data/labelColorData';
+import { PageHeader } from '@/components/ui/PageHeader/PageHeader';
+import { EmptyIntro } from '@/components/ui/EmptyIntro/EmptyIntro';
+import { ProgressTable } from '@/components/ui/ProgressTable/ProgressTable';
 import styles from './ProjectsView.module.scss';
 
 export const ProjectsView = () => {
@@ -28,10 +30,11 @@ export const ProjectsView = () => {
     const [deletingProjectId, setDeletingProjectId] = useState<string | null>(null);
     const [editingProject, setEditingProject] = useState<ProjectWithTasks | null>(null);
     const [showCreateModal, setShowCreateModal] = useState(false);
-    const { data: projects } = useGetProjectsWithTasks();
-    const { mutate: deleteProject } = useDeleteProject();
+    const { data: projects, isPending } = useGetProjectsWithTasks();
+    const { mutate: deleteProject, isPending: isDeleting } = useDeleteProject();
     const { mutate: updateProject } = useUpdateProject();
     const { mutate: createProject } = useCreateProject();
+    const isEmpty = projects?.length === 0;
 
     const handleShowEditModal = (project: ProjectWithTasks) => setEditingProject(project);
     const handleHideEditModal = () => setEditingProject(null);
@@ -89,25 +92,37 @@ export const ProjectsView = () => {
     return (
         <>
             <div className={styles.ProjectsView}>
-                <div className={styles.ProjectsView__grid}>
-                    {projects?.map((project) => (
-                        <ProgressCard
-                            key={project.id}
-                            title={project.label}
-                            color={project.color}
-                            tasksDone={project.tasksDone}
-                            totalTasks={project.totalTasks}
-                            duration={project.duration}
-                            onDelete={() => handleShowDeleteModal(project.id)}
-                            onEdit={() => handleShowEditModal(project)}
-                            onClick={() => handleProjectClick(project.id)}
-                        />
-                    ))}
-                    <AddCard
-                        text={t('Projects.newProject')}
+                <PageHeader
+                    title={t('Projects.projects')}
+                    rightActions={
+                        !isEmpty && (
+                            <Button onClick={handleShowCreateModal}>
+                                <span className={styles.ProjectsView__buttonWrapper}>
+                                    <Plus width={16} height={16} />
+                                    <span>{t('Projects.newProject')}</span>
+                                </span>
+                            </Button>
+                        )
+                    }
+                />
+                {isEmpty ? (
+                    <EmptyIntro
+                        title={t('Projects.Empty.title')}
+                        description={t('Projects.Empty.description')}
+                        buttonText={t('Projects.Empty.button')}
                         onClick={handleShowCreateModal}
                     />
-                </div>
+                ) : (
+                    <ProgressTable
+                        isLoading={isPending}
+                        items={projects ?? []}
+                        usedIn={'projects'}
+                        onItemClick={(p) => handleProjectClick(p.id)}
+                        onItemEdit={handleShowEditModal}
+                        onItemDelete={(p) => handleShowDeleteModal(p.id)}
+                        onAddClick={handleShowCreateModal}
+                    />
+                )}
             </div>
             {!!deletingProjectId && (
                 <ConfirmModal
@@ -117,15 +132,9 @@ export const ProjectsView = () => {
                     description={t('Projects.DeleteModal.description')}
                     confirmText={t('General.delete')}
                     onConfirm={handleProjectDelete}
-                    variant={'danger'}
+                    isLoading={isDeleting}
                     confirmIcon={<Trash width={16} height={16} />}
-                    icon={
-                        <Trash
-                            className={styles.ProjectsView__deleteIcon}
-                            width={18}
-                            height={18}
-                        />
-                    }
+                    variant={'danger'}
                 />
             )}
             {!!editingProject && (

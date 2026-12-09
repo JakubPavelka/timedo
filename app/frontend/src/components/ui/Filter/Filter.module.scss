@@ -4,11 +4,9 @@
 .Filter__buttonWrapper {
     @include layout.centerXY;
     gap: 8px;
-    font-weight: 400;
 }
 
 .Filter__activeButton {
-    border-color: var(--accent-text);
     color: var(--accent-text);
 }
 
@@ -19,4 +17,29 @@
     height: 20px;
     background-color: var(--accent);
     border-radius: 999px;
+}
+
+.Filter__footer {
+    margin: 2px 8px 0;
+    padding-block: 4px;
+    border-top: 1px solid var(--border);
+}
+
+.Filter__footer .Filter__clearButton {
+    width: calc(100% + 8px);
+    max-width: none;
+    margin-inline: -4px;
+    padding: 8px 4px;
+    justify-content: flex-start;
+    color: var(--text-2);
+
+    &:hover {
+        color: var(--text);
+    }
+}
+
+.Filter__clearLabel {
+    @include layout.centerY;
+    @include typography.text-sm(inherit);
+    gap: 8px;
 }

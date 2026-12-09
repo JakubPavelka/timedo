@@ -4,33 +4,8 @@
 
 .TaskView {
     @include layout.flexColumn;
+    @include layout.pageContainer;
     min-height: 100%;
-    padding: 32px;
-
-    @include breakpoints.tablet {
-        padding: 24px;
-    }
-
-    @include breakpoints.mobile {
-        padding: 16px;
-    }
-}
-
-.TaskView__selectAllWrapper {
-    max-width: fit-content;
-    padding: 14px;
-    border-radius: 10px;
-    margin-top: 16px;
-    transition: background-color 0.2s;
-
-    &:hover {
-        background-color: var(--surface-2);
-    }
-
-    @include breakpoints.mobile {
-        padding: 8px;
-        margin-top: 8px;
-    }
 }
 
 .TaskView__tasksWrapper {
@@ -38,9 +13,16 @@
     gap: 4px;
     margin-block: 16px;
 
+    transition: opacity 0.2s;
+
     @include breakpoints.mobile {
         margin-block: 8px;
     }
+}
+
+.TaskView__tasksWrapper--refreshing {
+    opacity: 0.5;
+    pointer-events: none;
 }
 
 .TaskView__taskLink:hover {
@@ -54,36 +36,9 @@
     margin-top: 120px;
 }
 
-.TaskView__emptyIcon {
-    @include layout.centerXY;
-    background-color: var(--accent-soft);
-    border-radius: 16px;
-    margin-inline: auto;
-    width: 58px;
-    height: 58px;
-    margin-bottom: 16px;
-
-    svg {
-        color: var(--accent-text);
-    }
-}
-
-.TaskView__noTaskTitle {
-    @include typography.text-lg;
-}
-
-.TaskView__noTaskDescription {
-    @include typography.text-md(var(--text-2));
-}
-
 .TaskView__buttonWrapper {
     @include layout.centerXY;
     gap: 8px;
-}
-
-.TaskView__emptyWrapper button {
-    margin-inline: auto;
-    margin-top: 24px;
 }
 
 .TaskView__paginationWrapper {
