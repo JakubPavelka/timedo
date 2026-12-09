@@ -6,6 +6,7 @@ import { Select, type SelectOption } from '@/components/ui/Select/Select';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
+import { AnimatePresence, motion } from 'motion/react';
 import styles from './FocusTimeEntryHistoryItem.module.scss';
 
 export type FocusTimeEntryHistoryItemProps = {
@@ -302,22 +303,34 @@ export const FocusTimeEntryHistoryItem = (props: FocusTimeEntryHistoryItemProps)
                         </p>
                     </div>
                 )}
-                {props.isExpanded && (
-                    <div ref={editRef}>
-                        <FocusTimeEntryHistoryItemEdit
-                            id={props.id}
-                            taskId={props.taskId}
-                            title={props.title}
-                            description={props.description}
-                            taskOptions={props.taskOptions ?? []}
-                            canContinue={props.canContinue}
-                            onTaskChange={props.onTaskChange}
-                            onDescriptionSubmit={props.onDescriptionSubmit}
-                            onContinueClick={props.onContinueClick}
-                            onDeleteClick={handleShowDeleteModal}
-                        />
-                    </div>
-                )}
+                <AnimatePresence initial={false}>
+                    {props.isExpanded && (
+                        <motion.div
+                            ref={editRef}
+                            initial={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                            animate={{
+                                height: 'auto',
+                                opacity: 1,
+                                transitionEnd: { overflow: 'visible' },
+                            }}
+                            exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
+                            transition={{ duration: 0.2, ease: 'easeOut' }}
+                        >
+                            <FocusTimeEntryHistoryItemEdit
+                                id={props.id}
+                                taskId={props.taskId}
+                                title={props.title}
+                                description={props.description}
+                                taskOptions={props.taskOptions ?? []}
+                                canContinue={props.canContinue}
+                                onTaskChange={props.onTaskChange}
+                                onDescriptionSubmit={props.onDescriptionSubmit}
+                                onContinueClick={props.onContinueClick}
+                                onDeleteClick={handleShowDeleteModal}
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </li>
             {showDeleteModal && (
                 <ConfirmModal

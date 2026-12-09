@@ -6,7 +6,9 @@
 .FocusTimeEntryHistoryItem {
     @include layout.flexColumn;
     border-radius: 10px;
-    transition: background-color 0.2s;
+    transition:
+        background-color 0.2s,
+        margin 0.2s ease-out;
 
     &:hover,
     &--expanded {
