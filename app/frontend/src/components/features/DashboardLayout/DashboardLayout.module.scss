@@ -28,5 +28,8 @@
 }
 
 .DashboardLayout__page {
-    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    min-height: 100%;
 }
