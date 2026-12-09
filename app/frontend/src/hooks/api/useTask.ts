@@ -122,8 +122,12 @@ export const useGetTask = (taskId: string | null | undefined) => {
 export const useUpdateTask = (taskId: string) => {
     const queryClient = useQueryClient();
     const taskKey = ['task', taskId];
+    const mutationKey = ['updateTask', taskId];
+    const isLastPendingMutation = () => queryClient.isMutating({ mutationKey }) === 1;
 
     return useMutation({
+        mutationKey,
+        scope: { id: `updateTask-${taskId}` },
         mutationFn: (data: UpdateTaskData) => taskApi.updateTask(taskId, data),
         onMutate: async (data) => {
             await Promise.all([
@@ -156,12 +160,18 @@ export const useUpdateTask = (taskId: string) => {
             return { previousTask, previousTaskLists };
         },
         onError: (_err, _data, context) => {
+            if (!isLastPendingMutation()) {
+                return;
+            }
             queryClient.setQueryData(taskKey, context?.previousTask);
             context?.previousTaskLists.forEach(([key, list]) =>
                 queryClient.setQueryData(key, list)
             );
         },
         onSettled: () => {
+            if (!isLastPendingMutation()) {
+                return;
+            }
             queryClient.invalidateQueries({ queryKey: taskKey });
             queryClient.invalidateQueries({ queryKey: ['tasks'] });
             queryClient.invalidateQueries({ queryKey: ['tags'] });
