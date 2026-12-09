@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { ListFilter, X } from 'lucide-react';
 import { Button } from '../Button/Button';
-import { Popover } from '../Popover/Popover';
+import { Popover, type PopoverHandle } from '../Popover/Popover';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import styles from './Filter.module.scss';
@@ -22,10 +22,17 @@ export const Filter = ({
     onClear,
 }: FilterProps) => {
     const { t } = useTranslation();
+    const popoverRef = useRef<PopoverHandle>(null);
     const hasActiveFilters = activeFilters > 0;
+
+    const handleClear = () => {
+        onClear?.();
+        popoverRef.current?.close();
+    };
 
     return (
         <Popover
+            ref={popoverRef}
             align={align}
             className={className}
             trigger={
@@ -52,7 +59,7 @@ export const Filter = ({
                         fullWidth
                         variant={'ghost'}
                         className={styles.Filter__clearButton}
-                        onClick={onClear}
+                        onClick={handleClear}
                     >
                         <span className={styles.Filter__clearLabel}>
                             <X width={14} height={14} />
